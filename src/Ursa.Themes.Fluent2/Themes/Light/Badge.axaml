@@ -1,0 +1,9 @@
+<ResourceDictionary x:ClassModifier="internal" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StaticResource x:Key="BadgeBorderBrush" ResourceKey="LayerFillColorDefault" />
+    <StaticResource x:Key="BadgeForeground" ResourceKey="TextOnAccentFillColorPrimary" />
+    <StaticResource x:Key="BadgeContentForeground" ResourceKey="TextFillColorPrimary" />
+    <!-- Solid -->
+    <StaticResource x:Key="BadgePrimaryBadgeBackground" ResourceKey="AccentFillColorDefaultBrush" />
+    <!-- Light -->
+    <!-- Inverted -->
+</ResourceDictionary>

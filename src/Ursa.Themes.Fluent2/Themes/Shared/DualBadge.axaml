@@ -1,0 +1,5 @@
+<ResourceDictionary x:ClassModifier="internal" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <CornerRadius x:Key="DualBadgeDefaultCornerRadius">3</CornerRadius>
+    <x:Double x:Key="DualBadgeDefaultFontSize">12</x:Double>
+    <Thickness x:Key="DualBadgeDefaultPadding">4 2</Thickness>
+</ResourceDictionary>

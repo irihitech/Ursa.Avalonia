@@ -1,0 +1,64 @@
+<ResourceDictionary x:ClassModifier="internal" xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ControlTheme x:Key="InnerIconButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="MinWidth" Value="24" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </ControlTheme>
+  <ControlTheme x:Key="InnerPathIcon" TargetType="PathIcon" BasedOn="{StaticResource {x:Type PathIcon}}">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+  </ControlTheme>
+  <DataTemplate x:Key="UrsaFluent2GeometryIconTemplate" DataType="Geometry">
+    <PathIcon Data="{Binding}" Width="12" Height="12" />
+  </DataTemplate>
+  <DataTemplate x:Key="UrsaFluent2SmallGeometryIconTemplate" DataType="Geometry">
+    <PathIcon Data="{Binding}" Width="8" Height="8" />
+  </DataTemplate>
+  <DataTemplate x:Key="UrsaFluent2CalendarNavigationIconTemplate" DataType="Geometry">
+    <PathIcon
+        Data="{Binding}"
+        Width="{DynamicResource CalendarViewPathIconWidth}"
+        Height="{DynamicResource CalendarViewPathIconHeight}" />
+  </DataTemplate>
+  <ControlTheme x:Key="LooklessTextBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Style Selector="^ /template/ Border#PART_BorderElement">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="UrsaFluent2SubtleButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTransparentBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="8,4" />
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SubtleFillColorDisabledBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+  </ControlTheme>
+  <ControlTheme x:Key="UrsaFluent2CardBorder" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+  </ControlTheme>
+  <ControlTheme x:Key="ToggleButtonTreeViewItemIconButton" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </ControlTheme>
+</ResourceDictionary>

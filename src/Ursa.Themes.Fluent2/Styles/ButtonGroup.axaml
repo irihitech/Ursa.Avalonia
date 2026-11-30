@@ -1,0 +1,24 @@
+<Styles x:ClassModifier="internal" xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:u="https://irihi.tech/ursa">
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <u:ButtonGroup>
+                <Button Content="Hello" />
+                <Button Content="Avalonia" />
+                <Button Content="Hello" />
+                <Button Content="IRIHI" />
+            </u:ButtonGroup>
+        </Border>
+    </Design.PreviewWith>
+
+    <Style Selector="u|ButtonGroup Button:nth-last-child(1) /template/ Rectangle#PART_Separator">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="u|ButtonGroup Button:pointerover">
+        <Setter Property="Background" Value="{DynamicResource ButtonGroupDefaultPointeroverBackground}" />
+    </Style>
+    <Style Selector="u|ButtonGroup Button:pressed">
+        <Setter Property="Background" Value="{DynamicResource ButtonGroupDefaultPressedBackground}" />
+    </Style>
+</Styles>
