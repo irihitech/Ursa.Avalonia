@@ -14,4 +14,5 @@
     <StaticResource x:Key="LoadingSmallStrokeThickness" ResourceKey="{x:Static semi:SemiTokens.SpacingSuperTight}" />
     <x:Double x:Key="LoadingStartAngle">0</x:Double>
     <x:Double x:Key="LoadingSweepAngle">300</x:Double>
+    <IEffect x:Key="LoadingContentBlurEffect">blur(5)</IEffect>
 </ResourceDictionary>

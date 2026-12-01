@@ -5,11 +5,11 @@
     <StaticResource x:Key="DualBadgeDefaultFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeSmall}" />
     <StaticResource x:Key="DualBadgeDefaultForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlightText}" />
     <LinearGradientBrush x:Key="DualBadgeDefaultHeaderBackground" StartPoint="0%,0%" EndPoint="0%,100%">
-        <GradientStop Color="{StaticResource HighlightColor}" Offset="0" />
-        <GradientStop Color="{StaticResource HighlightColor}" Offset="1" />
+        <GradientStop Color="{StaticResource ButtonFaceColor}" Offset="0" />
+        <GradientStop Color="{StaticResource ButtonFaceColor}" Offset="1" />
     </LinearGradientBrush>
-    <StaticResource x:Key="DualBadgeDefaultHeaderForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlightText}" />
-    <StaticResource x:Key="DualBadgeDefaultIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlightText}" />
+    <StaticResource x:Key="DualBadgeDefaultHeaderForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
+    <StaticResource x:Key="DualBadgeDefaultIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
     <iri:ThicknessMixerExtension x:Key="DualBadgeDefaultPadding"
         Left="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
         Top="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}"
@@ -112,8 +112,8 @@
         <GradientStop Color="{StaticResource HighlightColor}" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="DualBadgePlasticHeaderBackground" StartPoint="0%,0%" EndPoint="0%,100%">
-        <GradientStop Color="{StaticResource HighlightColor}" Offset="0" />
-        <GradientStop Color="{StaticResource HighlightColor}" Offset="1" />
+        <GradientStop Color="{StaticResource ButtonFaceColor}" Offset="0" />
+        <GradientStop Color="{StaticResource ButtonFaceColor}" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="DualBadgePlasticIndigoBackground" StartPoint="0%,0%" EndPoint="0%,100%">
         <GradientStop Color="{StaticResource HighlightColor}" Offset="0" />

@@ -121,7 +121,7 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:loading /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Effect" Value="blur(5)" />
+            <Setter Property="Effect" Value="{DynamicResource LoadingContentBlurEffect}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

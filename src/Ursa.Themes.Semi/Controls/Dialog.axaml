@@ -19,7 +19,7 @@
         </Setter>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-        <Setter Property="RenderTransform" Value="scale(1.0)" />
+        <Setter Property="RenderTransform" Value="{DynamicResource DialogRestingTransform}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:CustomDialogControl">
                 <Panel>

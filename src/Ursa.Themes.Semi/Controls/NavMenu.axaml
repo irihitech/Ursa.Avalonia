@@ -162,16 +162,15 @@
         <Style Selector="^:vertical-collapsed /template/ ItemsPresenter#PART_ItemsPresenter">
             <Setter Property="Height" Value="{DynamicResource NavMenuItemsPresenterHeight}" />
             <Setter Property="Opacity" Value="{DynamicResource ControlHiddenOpacity}" />
-            <!--<Setter Property="RenderTransform" Value="scale(1,0.9)" />-->
         </Style>
         <Style Selector="^:vertical-collapsed /template/ LayoutTransformControl">
             <!-- Keep the transform invertible: a singular transform (e.g. scale(1,0)) makes
                  LayoutTransformControl measure and arrange the whole submenu at 0x0, and
                  headers arranged during that window keep a zero-width arrange afterwards. -->
-            <Setter Property="LayoutTransform" Value="scale(1,0.001)" />
+            <Setter Property="LayoutTransform" Value="{DynamicResource NavMenuCollapsedLayoutTransform}" />
         </Style>
         <Style Selector="^:vertical-collapsed /template/ PathIcon#PART_ExpanderIcon">
-            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconHalfTurnTransform}" />
         </Style>
         <Style Selector="^:empty /template/ PathIcon#PART_ExpanderIcon">
             <Setter Property="IsVisible" Value="False" />
@@ -226,7 +225,7 @@
         </Style>
         <Style Selector="^:horizontal-collapsed:not(:first-level)">
             <Style Selector="^ /template/ PathIcon#PART_ExpanderIcon">
-                <Setter Property="RenderTransform" Value="rotate(90deg)" />
+                <Setter Property="RenderTransform" Value="{DynamicResource IconQuarterTurnTransform}" />
             </Style>
         </Style>
         <Style Selector="^:horizontal-collapsed:first-level">

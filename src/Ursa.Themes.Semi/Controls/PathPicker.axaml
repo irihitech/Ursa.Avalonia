@@ -141,7 +141,7 @@
         </Setter>
 
         <Style Selector="^:expanded /template/ PathIcon#PART_PathIcon">
-            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconHalfTurnTransform}" />
         </Style>
 
     </ControlTheme>

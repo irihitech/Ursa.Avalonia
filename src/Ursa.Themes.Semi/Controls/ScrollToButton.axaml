@@ -31,13 +31,13 @@
             <Setter Property="Background" Value="{DynamicResource ButtonDefaultPressedBackground}" />
         </Style>
         <Style Selector="^[Direction=Right] /template/ PathIcon#PART_Icon">
-            <Setter Property="RenderTransform" Value="rotate(90deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconQuarterTurnTransform}" />
         </Style>
         <Style Selector="^[Direction=Bottom] /template/ PathIcon#PART_Icon">
-            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconHalfTurnTransform}" />
         </Style>
         <Style Selector="^[Direction=Left] /template/ PathIcon#PART_Icon">
-            <Setter Property="RenderTransform" Value="rotate(270deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconThreeQuarterTurnTransform}" />
         </Style>
     </ControlTheme>
 
@@ -71,13 +71,13 @@
             <Setter Property="BorderBrush" Value="{DynamicResource ButtonSolidPrimaryPressedBorderBrush}" />
         </Style>
         <Style Selector="^[Direction=Right] /template/ PathIcon#PART_Icon">
-            <Setter Property="RenderTransform" Value="rotate(90deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconQuarterTurnTransform}" />
         </Style>
         <Style Selector="^[Direction=Bottom] /template/ PathIcon#PART_Icon">
-            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconHalfTurnTransform}" />
         </Style>
         <Style Selector="^[Direction=Left] /template/ PathIcon#PART_Icon">
-            <Setter Property="RenderTransform" Value="rotate(270deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconThreeQuarterTurnTransform}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

@@ -211,7 +211,7 @@
             <Setter Property="Data" Value="{DynamicResource ExpanderIcon}" />
         </Style>
         <Style Selector="^:has-detail:expanded /template/ PathIcon#PART_Chevron">
-            <Setter Property="RenderTransform" Value="rotate(-180deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource SettingsCardExpandedChevronTransform}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>
