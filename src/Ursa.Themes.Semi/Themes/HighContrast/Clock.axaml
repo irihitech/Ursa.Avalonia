@@ -1,7 +1,8 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ClockHandBrush" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="ClockHourTickForeground" ResourceKey="SemiColorHotlight" />
-    <StaticResource x:Key="ClockMinuteTickForeground" ResourceKey="SemiColorHotlight" />
-    <StaticResource x:Key="ClockArborFill" ResourceKey="SemiColorButtonFace" />
-    <StaticResource x:Key="ClockArborStroke" ResourceKey="SemiColorButtonText" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="ClockHandBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="ClockHourTickForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="ClockMinuteTickForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="ClockArborFill" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="ClockArborStroke" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
 </ResourceDictionary>

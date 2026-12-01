@@ -1,33 +1,34 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="BadgeBorderBrush" ResourceKey="SemiColorBackground1" />
-    <StaticResource x:Key="BadgeForeground" ResourceKey="SemiColorBackground2" />
-    <StaticResource x:Key="BadgeContentForeground" ResourceKey="SemiColorText0" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="BadgeBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorBackground1}" />
+    <StaticResource x:Key="BadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground2}" />
+    <StaticResource x:Key="BadgeContentForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
     <!-- Solid -->
-    <StaticResource x:Key="BadgePrimaryBadgeBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="BadgeSecondaryBadgeBackground" ResourceKey="SemiColorSecondary" />
-    <StaticResource x:Key="BadgeTertiaryBadgeBackground" ResourceKey="SemiColorTertiary" />
-    <StaticResource x:Key="BadgeSuccessBadgeBackground" ResourceKey="SemiColorSuccess" />
-    <StaticResource x:Key="BadgeWarningBadgeBackground" ResourceKey="SemiColorWarning" />
-    <StaticResource x:Key="BadgeDangerBadgeBackground" ResourceKey="SemiColorDanger" />
+    <StaticResource x:Key="BadgePrimaryBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="BadgeSecondaryBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorSecondary}" />
+    <StaticResource x:Key="BadgeTertiaryBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorTertiary}" />
+    <StaticResource x:Key="BadgeSuccessBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorSuccess}" />
+    <StaticResource x:Key="BadgeWarningBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorWarning}" />
+    <StaticResource x:Key="BadgeDangerBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorDanger}" />
     <!-- Light -->
-    <StaticResource x:Key="BadgeLightPrimaryBadgeForeground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="BadgeLightPrimaryBadgeBackground" ResourceKey="SemiBlue0" />
-    <StaticResource x:Key="BadgeLightSecondaryBadgeForeground" ResourceKey="SemiColorSecondary" />
-    <StaticResource x:Key="BadgeLightSecondaryBadgeBackground" ResourceKey="SemiLightBlue0" />
-    <StaticResource x:Key="BadgeLightTertiaryBadgeForeground" ResourceKey="SemiColorTertiary" />
-    <StaticResource x:Key="BadgeLightTertiaryBadgeBackground" ResourceKey="SemiGrey0" />
-    <StaticResource x:Key="BadgeLightSuccessBadgeForeground" ResourceKey="SemiColorSuccess" />
-    <StaticResource x:Key="BadgeLightSuccessBadgeBackground" ResourceKey="SemiGreen0" />
-    <StaticResource x:Key="BadgeLightWarningBadgeForeground" ResourceKey="SemiColorWarning" />
-    <StaticResource x:Key="BadgeLightWarningBadgeBackground" ResourceKey="SemiOrange0" />
-    <StaticResource x:Key="BadgeLightDangerBadgeForeground" ResourceKey="SemiColorDanger" />
-    <StaticResource x:Key="BadgeLightDangerBadgeBackground" ResourceKey="SemiRed0" />
+    <StaticResource x:Key="BadgeLightPrimaryBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="BadgeLightPrimaryBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.Blue0}" />
+    <StaticResource x:Key="BadgeLightSecondaryBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorSecondary}" />
+    <StaticResource x:Key="BadgeLightSecondaryBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.LightBlue0}" />
+    <StaticResource x:Key="BadgeLightTertiaryBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorTertiary}" />
+    <StaticResource x:Key="BadgeLightTertiaryBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.Grey0}" />
+    <StaticResource x:Key="BadgeLightSuccessBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorSuccess}" />
+    <StaticResource x:Key="BadgeLightSuccessBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.Green0}" />
+    <StaticResource x:Key="BadgeLightWarningBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorWarning}" />
+    <StaticResource x:Key="BadgeLightWarningBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.Orange0}" />
+    <StaticResource x:Key="BadgeLightDangerBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorDanger}" />
+    <StaticResource x:Key="BadgeLightDangerBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.Red0}" />
     <!-- Inverted -->
-    <StaticResource x:Key="BadgeInvertedBadgeBackground" ResourceKey="SemiColorBackground1" />
-    <StaticResource x:Key="BadgeInvertedPrimaryBadgeForeground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="BadgeInvertedSecondaryBadgeForeground" ResourceKey="SemiColorSecondary" />
-    <StaticResource x:Key="BadgeInvertedTertiaryBadgeForeground" ResourceKey="SemiColorTertiary" />
-    <StaticResource x:Key="BadgeInvertedSuccessBadgeForeground" ResourceKey="SemiColorSuccess" />
-    <StaticResource x:Key="BadgeInvertedWarningBadgeForeground" ResourceKey="SemiColorWarning" />
-    <StaticResource x:Key="BadgeInvertedDangerBadgeForeground" ResourceKey="SemiColorDanger" />
+    <StaticResource x:Key="BadgeInvertedBadgeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground1}" />
+    <StaticResource x:Key="BadgeInvertedPrimaryBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="BadgeInvertedSecondaryBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorSecondary}" />
+    <StaticResource x:Key="BadgeInvertedTertiaryBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorTertiary}" />
+    <StaticResource x:Key="BadgeInvertedSuccessBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorSuccess}" />
+    <StaticResource x:Key="BadgeInvertedWarningBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorWarning}" />
+    <StaticResource x:Key="BadgeInvertedDangerBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorDanger}" />
 </ResourceDictionary>

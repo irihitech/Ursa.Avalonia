@@ -1,4 +1,5 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ToolBarHeaderForeground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="ToolBarSeparatorForeground" ResourceKey="SemiColorButtonText" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="ToolBarHeaderForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="ToolBarSeparatorForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
 </ResourceDictionary>

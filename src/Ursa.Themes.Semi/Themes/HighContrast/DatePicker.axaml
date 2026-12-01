@@ -1,41 +1,42 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
     <!--CalenderDayButton-->
     <SolidColorBrush x:Key="CalenderDayBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalenderDayBorderBrush" Color="Transparent" />
-    <StaticResource x:Key="CalenderDayInRangeBackground" ResourceKey="SemiColorHotlight" />
-    <StaticResource x:Key="CalenderDayTodayBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDayTodayForeground" ResourceKey="SemiColorButtonText" />
-    <StaticResource x:Key="CalenderDayNotCurrentMonthForeground" ResourceKey="SemiColorGrayText" />
-    <StaticResource x:Key="CalenderDayPointeroverBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDayPressedBackground" ResourceKey="SemiColorHighlight" />
+    <StaticResource x:Key="CalenderDayInRangeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="CalenderDayTodayBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDayTodayForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
+    <StaticResource x:Key="CalenderDayNotCurrentMonthForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorGrayText}" />
+    <StaticResource x:Key="CalenderDayPointeroverBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDayPressedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
 
-    <StaticResource x:Key="CalenderDaySelectedBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDaySelectedForeground" ResourceKey="SemiColorHighlightText" />
-    <StaticResource x:Key="CalenderDaySelectedPointeroverBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDaySelectedPressedBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalendarDayInRangeForeground" ResourceKey="SemiColorHighlightText" />
+    <StaticResource x:Key="CalenderDaySelectedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDaySelectedForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlightText}" />
+    <StaticResource x:Key="CalenderDaySelectedPointeroverBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDaySelectedPressedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalendarDayInRangeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlightText}" />
 
-    <StaticResource x:Key="CalenderDayStartEndDateBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDayStartEndDateBorderBrush" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDayStartEndDatePointeroverBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDayStartEndDatePressedBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDayStartEndDateInRangeBackground" ResourceKey="SemiColorHighlight" />
+    <StaticResource x:Key="CalenderDayStartEndDateBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDayStartEndDateBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDayStartEndDatePointeroverBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDayStartEndDatePressedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDayStartEndDateInRangeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
 
-    <StaticResource x:Key="CalenderDayPreviewStartEndDateBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderDayPreviewStartEndDatePressedBackground" ResourceKey="SemiColorHighlight" />
+    <StaticResource x:Key="CalenderDayPreviewStartEndDateBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderDayPreviewStartEndDatePressedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
 
-    <StaticResource x:Key="CalenderDayBlackoutForeground" ResourceKey="SemiColorGrayText" />
+    <StaticResource x:Key="CalenderDayBlackoutForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorGrayText}" />
     <SolidColorBrush x:Key="CalenderDayBlackoutBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalenderDayBlackoutTodayBackground" Color="Transparent" />
 
     <!--CalenderYearButton-->
     <SolidColorBrush x:Key="CalenderYearBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalenderYearBorderBrush" Color="Transparent" />
-    <StaticResource x:Key="CalenderYearPointeroverBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderYearPressedBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderYearSelectedBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="CalenderYearSelectedForeground" ResourceKey="SemiColorHighlightText" />
-    <StaticResource x:Key="CalenderYearSelectedPointeroverBackground" ResourceKey="SemiColorHighlight" />
+    <StaticResource x:Key="CalenderYearPointeroverBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderYearPressedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderYearSelectedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="CalenderYearSelectedForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlightText}" />
+    <StaticResource x:Key="CalenderYearSelectedPointeroverBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
 
     <!--CalenderView-->
     <SolidColorBrush x:Key="CalenderViewBackground" Color="Transparent" />

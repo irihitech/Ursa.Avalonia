@@ -1,9 +1,10 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="TimelineHeaderForeground" ResourceKey="SemiColorText0" />
-    <StaticResource x:Key="TimelineLineBrush" ResourceKey="SemiColorFill2" />
-    <StaticResource x:Key="TimelineDefaultDotFill" ResourceKey="SemiColorTertiary" />
-    <StaticResource x:Key="TimelineOngoingDotFill" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="TimelineSuccessDotFill" ResourceKey="SemiColorSuccess" />
-    <StaticResource x:Key="TimelineWarningDotFill" ResourceKey="SemiColorWarning" />
-    <StaticResource x:Key="TimelineErrorDotFill" ResourceKey="SemiColorDanger" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="TimelineHeaderForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="TimelineLineBrush" ResourceKey="{x:Static semi:SemiTokens.ColorFill2}" />
+    <StaticResource x:Key="TimelineDefaultDotFill" ResourceKey="{x:Static semi:SemiTokens.ColorTertiary}" />
+    <StaticResource x:Key="TimelineOngoingDotFill" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="TimelineSuccessDotFill" ResourceKey="{x:Static semi:SemiTokens.ColorSuccess}" />
+    <StaticResource x:Key="TimelineWarningDotFill" ResourceKey="{x:Static semi:SemiTokens.ColorWarning}" />
+    <StaticResource x:Key="TimelineErrorDotFill" ResourceKey="{x:Static semi:SemiTokens.ColorDanger}" />
 </ResourceDictionary>

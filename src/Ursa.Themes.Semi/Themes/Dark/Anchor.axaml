@@ -1,8 +1,9 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="AnchorPipeBackground" ResourceKey="SemiColorBorder" />
-    <StaticResource x:Key="AnchorForeground" ResourceKey="SemiColorText2" />
-    <StaticResource x:Key="AnchorSelectedForeground" ResourceKey="SemiColorText0" />
-    <StaticResource x:Key="AnchorPipeSelectedBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="AnchorPipeSelectedPrimaryBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="AnchorPipeSelectedTertiaryBackground" ResourceKey="SemiColorTertiary" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="AnchorPipeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBorder}" />
+    <StaticResource x:Key="AnchorForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
+    <StaticResource x:Key="AnchorSelectedForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="AnchorPipeSelectedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="AnchorPipeSelectedPrimaryBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="AnchorPipeSelectedTertiaryBackground" ResourceKey="{x:Static semi:SemiTokens.ColorTertiary}" />
 </ResourceDictionary>

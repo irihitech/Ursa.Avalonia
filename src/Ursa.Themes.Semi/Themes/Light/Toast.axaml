@@ -1,4 +1,5 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ToastCardContentForeground" ResourceKey="SemiColorText0" />
-    <StaticResource x:Key="ToastCardBackground" ResourceKey="SemiColorBackground3" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="ToastCardContentForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="ToastCardBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground3}" />
 </ResourceDictionary>

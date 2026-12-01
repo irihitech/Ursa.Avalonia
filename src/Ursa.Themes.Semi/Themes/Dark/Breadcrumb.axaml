@@ -1,7 +1,8 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="BreadcrumbItemForeground" ResourceKey="SemiColorText2" />
-    <StaticResource x:Key="BreadcrumbItemSeparatorForeground" ResourceKey="SemiColorDisabledText" />
-    <StaticResource x:Key="BreadcrumbItemLastForeground" ResourceKey="SemiColorText0" />
-    <StaticResource x:Key="BreadcrumbItemPointeroverForeground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="BreadcrumbItemPressedForeground" ResourceKey="SemiColorPrimaryActive" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="BreadcrumbItemForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
+    <StaticResource x:Key="BreadcrumbItemSeparatorForeground" ResourceKey="{x:Static semi:SemiTokens.ColorDisabledText}" />
+    <StaticResource x:Key="BreadcrumbItemLastForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="BreadcrumbItemPointeroverForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="BreadcrumbItemPressedForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryActive}" />
 </ResourceDictionary>

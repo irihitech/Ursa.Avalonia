@@ -1,19 +1,20 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="AvatarForeground" ResourceKey="SemiColorWhite" />
-    <StaticResource x:Key="AvatarRedBackground" ResourceKey="SemiRed3" />
-    <StaticResource x:Key="AvatarPinkBackground" ResourceKey="SemiPink3" />
-    <StaticResource x:Key="AvatarPurpleBackground" ResourceKey="SemiPurple3" />
-    <StaticResource x:Key="AvatarVioletBackground" ResourceKey="SemiViolet3" />
-    <StaticResource x:Key="AvatarIndigoBackground" ResourceKey="SemiIndigo3" />
-    <StaticResource x:Key="AvatarBlueBackground" ResourceKey="SemiBlue3" />
-    <StaticResource x:Key="AvatarLightBlueBackground" ResourceKey="SemiLightBlue3" />
-    <StaticResource x:Key="AvatarCyanBackground" ResourceKey="SemiCyan3" />
-    <StaticResource x:Key="AvatarTealBackground" ResourceKey="SemiTeal3" />
-    <StaticResource x:Key="AvatarGreenBackground" ResourceKey="SemiGreen3" />
-    <StaticResource x:Key="AvatarLightGreenBackground" ResourceKey="SemiLightGreen3" />
-    <StaticResource x:Key="AvatarLimeBackground" ResourceKey="SemiLime3" />
-    <StaticResource x:Key="AvatarYellowBackground" ResourceKey="SemiYellow3" />
-    <StaticResource x:Key="AvatarAmberBackground" ResourceKey="SemiAmber3" />
-    <StaticResource x:Key="AvatarOrangeBackground" ResourceKey="SemiOrange3" />
-    <StaticResource x:Key="AvatarGreyBackground" ResourceKey="SemiGrey3" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="AvatarForeground" ResourceKey="{x:Static semi:SemiTokens.ColorWhite}" />
+    <StaticResource x:Key="AvatarRedBackground" ResourceKey="{x:Static semi:SemiTokens.Red3}" />
+    <StaticResource x:Key="AvatarPinkBackground" ResourceKey="{x:Static semi:SemiTokens.Pink3}" />
+    <StaticResource x:Key="AvatarPurpleBackground" ResourceKey="{x:Static semi:SemiTokens.Purple3}" />
+    <StaticResource x:Key="AvatarVioletBackground" ResourceKey="{x:Static semi:SemiTokens.Violet3}" />
+    <StaticResource x:Key="AvatarIndigoBackground" ResourceKey="{x:Static semi:SemiTokens.Indigo3}" />
+    <StaticResource x:Key="AvatarBlueBackground" ResourceKey="{x:Static semi:SemiTokens.Blue3}" />
+    <StaticResource x:Key="AvatarLightBlueBackground" ResourceKey="{x:Static semi:SemiTokens.LightBlue3}" />
+    <StaticResource x:Key="AvatarCyanBackground" ResourceKey="{x:Static semi:SemiTokens.Cyan3}" />
+    <StaticResource x:Key="AvatarTealBackground" ResourceKey="{x:Static semi:SemiTokens.Teal3}" />
+    <StaticResource x:Key="AvatarGreenBackground" ResourceKey="{x:Static semi:SemiTokens.Green3}" />
+    <StaticResource x:Key="AvatarLightGreenBackground" ResourceKey="{x:Static semi:SemiTokens.LightGreen3}" />
+    <StaticResource x:Key="AvatarLimeBackground" ResourceKey="{x:Static semi:SemiTokens.Lime3}" />
+    <StaticResource x:Key="AvatarYellowBackground" ResourceKey="{x:Static semi:SemiTokens.Yellow3}" />
+    <StaticResource x:Key="AvatarAmberBackground" ResourceKey="{x:Static semi:SemiTokens.Amber3}" />
+    <StaticResource x:Key="AvatarOrangeBackground" ResourceKey="{x:Static semi:SemiTokens.Orange3}" />
+    <StaticResource x:Key="AvatarGreyBackground" ResourceKey="{x:Static semi:SemiTokens.Grey3}" />
 </ResourceDictionary>

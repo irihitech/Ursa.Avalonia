@@ -1,10 +1,11 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia"
         xmlns:u="https://irihi.tech/ursa">
     <Style Selector="u|ToolBar Button">
         <Setter Property="Theme" Value="{DynamicResource BorderlessButton}" />
         <Setter Property="FontWeight" Value="Regular" />
-        <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static semi:SemiTokens.ColorText0}}" />
     </Style>
     <Style Selector="u|ToolBar CheckBox">
         <Setter Property="Margin" Value="8 0" />
@@ -12,7 +13,7 @@
     <Style Selector="u|ToolBar ToggleButton">
         <Setter Property="FontWeight" Value="Regular" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{DynamicResource SemiColorText0}" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static semi:SemiTokens.ColorText0}}" />
     </Style>
     <Style Selector="u|ToolBar ComboBox">
         <Setter Property="HorizontalAlignment" Value="Stretch" />

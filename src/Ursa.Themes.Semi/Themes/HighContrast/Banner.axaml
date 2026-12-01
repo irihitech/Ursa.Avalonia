@@ -1,6 +1,7 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="BannerInformationBackground" ResourceKey="SemiColorWindow" />
-    <StaticResource x:Key="BannerBorderBrush" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="BannerInformationBorderBrush" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="BannerCloseButtonForeground" ResourceKey="SemiColorWindowText" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="BannerInformationBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindow}" />
+    <StaticResource x:Key="BannerBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BannerInformationBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BannerCloseButtonForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
 </ResourceDictionary>

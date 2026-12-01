@@ -1,4 +1,5 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="RatingCharacterForeground" ResourceKey="SemiYellow5" />
-    <StaticResource x:Key="RatingCharacterBackground" ResourceKey="SemiColorFill0" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="RatingCharacterForeground" ResourceKey="{x:Static semi:SemiTokens.Yellow5}" />
+    <StaticResource x:Key="RatingCharacterBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill0}" />
 </ResourceDictionary>

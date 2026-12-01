@@ -1,11 +1,12 @@
 ﻿<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:converters="using:Ursa.Themes.Semi.Converters">
     <Design.PreviewWith>
         <ThemeVariantScope RequestedThemeVariant="Dark">
-            <StackPanel Spacing="16" Background="{DynamicResource SemiColorBackground0}">
+            <StackPanel Spacing="16" Background="{DynamicResource {x:Static semi:SemiTokens.ColorBackground0}}">
                 <Control.Styles>
                     <Style Selector="Label">
                         <Setter Property="Classes.Tertiary" Value="True" />

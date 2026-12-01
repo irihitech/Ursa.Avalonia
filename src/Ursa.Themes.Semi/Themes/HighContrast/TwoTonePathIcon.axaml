@@ -1,6 +1,7 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="TwoTonePathIconForeground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="TwoTonePathIconStrokeBrush" ResourceKey="SemiColorButtonText" />
-    <StaticResource x:Key="TwoTonePathIconActiveForeground" ResourceKey="SemiColorButtonText" />
-    <StaticResource x:Key="TwoTonePathIconActiveStrokeBrush" ResourceKey="SemiColorButtonText" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="TwoTonePathIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="TwoTonePathIconStrokeBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
+    <StaticResource x:Key="TwoTonePathIconActiveForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
+    <StaticResource x:Key="TwoTonePathIconActiveStrokeBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
 </ResourceDictionary>

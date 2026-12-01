@@ -1,8 +1,9 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ClosableTagForeground" ResourceKey="SemiColorText0" />
-    <StaticResource x:Key="ClosableTagBackground" ResourceKey="SemiColorBackground4" />
-    <SolidColorBrush x:Key="ClosableTagBorder" Opacity="0.7" Color="{StaticResource SemiGrey2Color}" />
-    <StaticResource x:Key="ClosableTagCloseButtonForeground" ResourceKey="SemiColorText2" />
-    <StaticResource x:Key="ClosableTagCloseButtonPointeroverForeground" ResourceKey="SemiColorText1" />
-    <StaticResource x:Key="ClosableTagCloseButtonPressedForeground" ResourceKey="SemiColorText0" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="ClosableTagForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="ClosableTagBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground4}" />
+    <SolidColorBrush x:Key="ClosableTagBorder" Opacity="0.7" Color="{StaticResource {x:Static semi:SemiTokens.Grey2Color}}" />
+    <StaticResource x:Key="ClosableTagCloseButtonForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
+    <StaticResource x:Key="ClosableTagCloseButtonPointeroverForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText1}" />
+    <StaticResource x:Key="ClosableTagCloseButtonPressedForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
 </ResourceDictionary>

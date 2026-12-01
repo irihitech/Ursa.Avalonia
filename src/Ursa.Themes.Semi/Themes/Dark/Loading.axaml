@@ -1,4 +1,5 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="LoadingIconForeground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="LoadingMaskBackground" ResourceKey="SemiColorFill0" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="LoadingIconForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="LoadingMaskBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill0}" />
 </ResourceDictionary>
