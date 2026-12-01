@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
@@ -28,14 +28,14 @@
             <ControlTemplate TargetType="u:FormGroup">
                 <StackPanel>
                     <ContentPresenter
-                        Margin="0,28,0,0"
+                        Margin="{DynamicResource FormGroupHeaderMargin}"
                         Content="{TemplateBinding Header}"
-                        FontSize="18"
+                        FontSize="{DynamicResource TextBlockTitleH5FontSize}"
                         FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                         IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <Rectangle
-                        Height="1"
-                        Margin="0,8"
+                        Height="{DynamicResource FormGroupSeparatorThickness}"
+                        Margin="{DynamicResource FormGroupSeparatorMargin}"
                         HorizontalAlignment="Stretch"
                         Fill="{DynamicResource FormGroupForeground}"
                         IsVisible="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
@@ -48,19 +48,19 @@
 
     <ControlTheme x:Key="{x:Type u:FormItem}"
                   TargetType="u:FormItem">
-        <Setter Property="Margin" Value="0 8" />
+        <Setter Property="Margin" Value="{DynamicResource FormItemMargin}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:FormItem">
                 <StackPanel>
                     <StackPanel
                         Name="PART_LabelPanel"
-                        Margin="0,0,0,4"
+                        Margin="{DynamicResource FormLabelPanelMargin}"
                         HorizontalAlignment="{TemplateBinding LabelAlignment}"
                         Orientation="Horizontal">
                         <Label
                             Name="PART_Label"
                             Content="{TemplateBinding Label}"
-                            Background="Transparent"
+                            Background="{DynamicResource ControlTransparentBrush}"
                             FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                             Target="{Binding #PART_ContentPresenter.Content}" />
                         <TextBlock
@@ -96,7 +96,7 @@
                                 <Label
                                     Name="PART_Label"
                                     Content="{TemplateBinding Label}"
-                                    Background="Transparent"
+                                    Background="{DynamicResource ControlTransparentBrush}"
                                     FontWeight="{DynamicResource TextBlockTitleFontWeight}" />
                                 <TextBlock
                                     Foreground="{DynamicResource FormAsteriskForeground}"

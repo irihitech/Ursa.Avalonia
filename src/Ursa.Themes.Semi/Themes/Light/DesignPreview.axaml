@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:semi="using:Semi.Avalonia">
+    <x:Double x:Key="DesignPreviewButtonMinWidth">140</x:Double>
     <StaticResource x:Key="DesignPreviewCompactPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessExtraTight}" />
     <StaticResource x:Key="DesignPreviewCompactSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
     <x:Double x:Key="DesignPreviewExpandedHeight">400</x:Double>
@@ -9,6 +10,7 @@
     <StaticResource x:Key="DesignPreviewPanelPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessBaseLoose}" />
     <Thickness x:Key="DesignPreviewRoomyPadding">10</Thickness>
     <x:Double x:Key="DesignPreviewRowSpacing">10</x:Double>
+    <StaticResource x:Key="DesignPreviewSectionSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingBase}" />
     <x:Double x:Key="DesignPreviewStandardWidth">300</x:Double>
     <x:Double x:Key="DesignPreviewWideWidth">500</x:Double>
 </ResourceDictionary>

@@ -14,7 +14,7 @@
         TargetType="Button">
         <Setter Property="Height" Value="{DynamicResource DialogCloseButtonSize}" />
         <Setter Property="Width" Value="{DynamicResource DialogCloseButtonSize}" />
-        <Setter Property="Content" Value="{StaticResource SemiIconClose}" />
+        <Setter Property="Content" Value="{StaticResource WindowCloseIconGlyph}" />
     </ControlTheme>
 
     <ControlTheme

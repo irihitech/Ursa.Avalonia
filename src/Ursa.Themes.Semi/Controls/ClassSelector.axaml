@@ -65,7 +65,7 @@
                             Height="{DynamicResource CheckBoxBoxGlyphHeight}"
                             Margin="{DynamicResource SelectionIndicatorMargin}"
                             VerticalAlignment="Center"
-                            Data="{DynamicResource SemiIconTick}"
+                            Data="{DynamicResource MenuCheckGlyph}"
                             Opacity="{DynamicResource ControlHiddenOpacity}"
                             Theme="{DynamicResource InnerPathIcon}" />
                         <ContentPresenter

@@ -1,5 +1,16 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="FormGroupForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
     <StaticResource x:Key="FormAsteriskForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <Thickness x:Key="FormGroupHeaderMargin">0,28,0,0</Thickness>
+    <iri:ThicknessMixerExtension x:Key="FormItemMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <iri:ThicknessMixerExtension x:Key="FormLabelPanelMargin"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <StaticResource x:Key="FormGroupSeparatorThickness" ResourceKey="{x:Static semi:SemiTokens.BorderSpacingControl}" />
+    <iri:ThicknessMixerExtension x:Key="FormGroupSeparatorMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
 </ResourceDictionary>

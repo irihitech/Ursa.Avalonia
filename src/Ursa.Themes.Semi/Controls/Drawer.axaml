@@ -6,8 +6,8 @@
     <ControlTheme x:Key="{x:Type u:CustomDrawerControl}" TargetType="u:CustomDrawerControl">
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="MinWidth" Value="96" />
-        <Setter Property="MinHeight" Value="96" />
+        <Setter Property="MinWidth" Value="{DynamicResource DrawerMinWidth}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DrawerMinHeight}" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="Padding" Value="{DynamicResource DrawerMargin}" />
@@ -20,7 +20,7 @@
                         Name="PART_Root"
                         Margin="{TemplateBinding Padding,
                                                  Converter={iri:ThicknessMixerConverter Left}}"
-                        Padding="0"
+                        Padding="{DynamicResource ControlEmptyInsets}"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
                         Background="{DynamicResource DrawerBackground}"
@@ -47,11 +47,11 @@
                                         Name="{x:Static u:DialogControlBase.PART_TitleArea}"
                                         Grid.Column="0"
                                         Grid.ColumnSpan="2"
-                                        Background="Transparent" />
+                                        Background="{DynamicResource ControlTransparentBrush}" />
                                     <Button
                                         Name="{x:Static u:MessageBoxWindow.PART_CloseButton}"
                                         Grid.Column="1"
-                                        Margin="0,24,24,0"
+                                        Margin="{DynamicResource DialogCloseButtonMargin}"
                                         DockPanel.Dock="Right"
                                         Theme="{DynamicResource OverlayCloseButton}" />
                                 </Grid>
@@ -103,8 +103,8 @@
     <ControlTheme x:Key="{x:Type u:StandardDrawerControl}" TargetType="u:StandardDrawerControl">
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="MinWidth" Value="96" />
-        <Setter Property="MinHeight" Value="96" />
+        <Setter Property="MinWidth" Value="{DynamicResource DrawerMinWidth}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DrawerMinHeight}" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="Padding" Value="{DynamicResource DrawerMargin}" />
@@ -117,7 +117,7 @@
                         Name="PART_Root"
                         Margin="{TemplateBinding Padding,
                                                  Converter={iri:ThicknessMixerConverter Left}}"
-                        Padding="0"
+                        Padding="{DynamicResource ControlEmptyInsets}"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch"
                         Background="{DynamicResource DrawerBackground}"
@@ -138,16 +138,16 @@
                                     VerticalScrollBarVisibility="{Binding (ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}">
                                     <ContentPresenter
                                         Name="PART_ContentPresenter"
-                                        Margin="24,8"
+                                        Margin="{DynamicResource DialogBodyMargin}"
                                         Content="{TemplateBinding Content}" />
                                 </ScrollViewer>
                                 <Grid Grid.Row="0" ColumnDefinitions=" *, Auto">
                                     <TextBlock
                                         Name="PART_Title"
                                         Grid.Column="0"
-                                        Margin="24,24,0,0"
+                                        Margin="{DynamicResource DialogTitleMargin}"
                                         VerticalAlignment="Center"
-                                        FontSize="16"
+                                        FontSize="{DynamicResource DialogHeadingFontSize}"
                                         FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                         IsHitTestVisible="False"
                                         IsVisible="{TemplateBinding Title,
@@ -157,19 +157,19 @@
                                     <Button
                                         Name="{x:Static u:DrawerControlBase.PART_CloseButton}"
                                         Grid.Column="1"
-                                        Margin="0,24,24,0"
+                                        Margin="{DynamicResource DialogCloseButtonMargin}"
                                         DockPanel.Dock="Right"
                                         Theme="{DynamicResource OverlayCloseButton}" />
                                 </Grid>
                                 <StackPanel
                                     Grid.Row="2"
-                                    Margin="24,0,24,24"
+                                    Margin="{DynamicResource DialogFooterMargin}"
                                     HorizontalAlignment="Right"
                                     Orientation="Horizontal">
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_CancelButton}" Margin="8,0,0,0" />
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_NoButton}" Margin="8,0,0,0" />
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_YesButton}" Margin="8,0,0,0" />
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_OKButton}" Margin="8,0,0,0" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_CancelButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_NoButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_YesButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_OKButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
                                 </StackPanel>
                             </Grid>
                         </Border>

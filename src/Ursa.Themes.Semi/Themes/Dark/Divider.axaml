@@ -1,4 +1,21 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="DividerBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorFill2}" />
+    <StaticResource x:Key="SizeDividerLeftMinWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingBaseLoose}" />
+    <StaticResource x:Key="SizeDividerLeftWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingSuperLoose}" />
+    <StaticResource x:Key="SizeDividerRightMinWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingBaseLoose}" />
+    <StaticResource x:Key="SizeDividerRightWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingSuperLoose}" />
+    <StaticResource x:Key="SizeDividerVerticaMinHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingNone}" />
+    <StaticResource x:Key="SizeDividerVerticalHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingBaseLoose}" />
+    <StaticResource x:Key="SizeDividerWidth" ResourceKey="{x:Static semi:SemiTokens.BorderSpacingControl}" />
+    <iri:ThicknessMixerExtension x:Key="ThicknessDividerHorizontalMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}" />
+    <iri:ThicknessMixerExtension x:Key="ThicknessDividerTextMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <iri:ThicknessMixerExtension x:Key="ThicknessDividerVerticalMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}" />
 </ResourceDictionary>
