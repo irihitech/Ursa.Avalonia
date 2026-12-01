@@ -1,4 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:Ursa.Common;assembly=Ursa"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="BadgeBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorBackground1}" />
     <StaticResource x:Key="BadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground2}" />
@@ -31,4 +33,15 @@
     <StaticResource x:Key="BadgeInvertedSuccessBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorSuccess}" />
     <StaticResource x:Key="BadgeInvertedWarningBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorWarning}" />
     <StaticResource x:Key="BadgeInvertedDangerBadgeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorDanger}" />
+    <StaticResource x:Key="BadgeBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <common:CornerPosition x:Key="BadgeCornerPosition">TopRight</common:CornerPosition>
+    <CornerRadius x:Key="BadgeCornerRadius">100</CornerRadius>
+    <StaticResource x:Key="BadgeDotHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
+    <StaticResource x:Key="BadgeDotWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
+    <StaticResource x:Key="BadgeFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeSmall}" />
+    <x:Double x:Key="BadgeMinHeight">18</x:Double>
+    <x:Double x:Key="BadgeMinWidth">18</x:Double>
+    <iri:ThicknessMixerExtension x:Key="BadgePadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
 </ResourceDictionary>

@@ -5,7 +5,7 @@
     xmlns:iri="https://irihi.tech/shared"
     xmlns:converters="using:Ursa.Themes.Semi.Converters">
     <ControlTheme x:Key="{x:Type u:Anchor}" TargetType="{x:Type u:Anchor}">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Template">
             <ControlTemplate>
@@ -24,12 +24,12 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^.Muted /template/ Rectangle#PART_Pipe">
-            <Setter Property="Fill" Value="Transparent" />
+            <Setter Property="Fill" Value="{DynamicResource ControlTransparentBrush}" />
         </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type u:AnchorItem}" TargetType="u:AnchorItem">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="iri:ClassHelper.ClassSource" Value="{Binding $parent[u:Anchor]}" />
         <Setter Property="Template">
@@ -83,7 +83,7 @@
                 <Setter Property="Background" Value="{DynamicResource AnchorPipeSelectedTertiaryBackground}" />
             </Style>
             <Style Selector="^.Muted /template/ Border#PART_Pipe">
-                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
         </Style>
     </ControlTheme>

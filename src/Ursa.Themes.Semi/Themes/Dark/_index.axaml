@@ -31,5 +31,11 @@
         <ResourceInclude Source="Toast.axaml" />
         <ResourceInclude Source="ToolBar.axaml" />
         <ResourceInclude Source="TwoTonePathIcon.axaml" />
+        <ResourceInclude Source="Calendar.axaml" />
+        <ResourceInclude Source="ClassSelector.axaml" />
+        <ResourceInclude Source="Common.axaml" />
+        <ResourceInclude Source="DesignPreview.axaml" />
+        <ResourceInclude Source="Motion.axaml" />
+        <ResourceInclude Source="Selection.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

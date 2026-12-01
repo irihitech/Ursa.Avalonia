@@ -1,7 +1,20 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="BreadcrumbItemForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
     <StaticResource x:Key="BreadcrumbItemSeparatorForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
     <StaticResource x:Key="BreadcrumbItemLastForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
     <StaticResource x:Key="BreadcrumbItemPointeroverForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <iri:ThicknessMixerExtension x:Key="BreadcrumbCompactItemMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}" />
+    <iri:ThicknessMixerExtension x:Key="BreadcrumbCompactSeparatorMargin"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}" />
+    <iri:ThicknessMixerExtension x:Key="BreadcrumbDefaultItemMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <iri:ThicknessMixerExtension x:Key="BreadcrumbDefaultSeparatorMargin"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <StaticResource x:Key="BreadcrumbFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeSmall}" />
+    <StaticResource x:Key="BreadcrumbItemPressedForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
 </ResourceDictionary>

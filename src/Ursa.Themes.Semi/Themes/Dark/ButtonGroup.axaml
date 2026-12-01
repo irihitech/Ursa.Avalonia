@@ -1,4 +1,5 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="ButtonGroupSeparatorForeground" ResourceKey="{x:Static semi:SemiTokens.ColorBorder}" />
     <!--  Light  -->
@@ -57,4 +58,23 @@
     <StaticResource x:Key="ButtonGroupSolidDangerPointeroverBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorDangerPointerover}" />
     <StaticResource x:Key="ButtonGroupSolidDangerPressedBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorDangerActive}" />
     <!--  end Solid  -->
+    <StaticResource x:Key="ButtonGroupCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusSmall}" />
+    <StaticResource x:Key="ButtonGroupDefaultFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeRegular}" />
+    <StaticResource x:Key="ButtonGroupDefaultFontWeight" ResourceKey="{x:Static semi:SemiTokens.FontWeightBold}" />
+    <StaticResource x:Key="ButtonGroupDefaultMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlDefault}" />
+    <iri:ThicknessMixerExtension x:Key="ButtonGroupDefaultPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <StaticResource x:Key="ButtonGroupLargeMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlLarge}" />
+    <iri:ThicknessMixerExtension x:Key="ButtonGroupLargePadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBase}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBase}}" />
+    <StaticResource x:Key="ButtonGroupSeparatorHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingBaseLoose}" />
+    <StaticResource x:Key="ButtonGroupSeparatorWidth" ResourceKey="{x:Static semi:SemiTokens.BorderSpacingControl}" />
+    <StaticResource x:Key="ButtonGroupSmallMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlSmall}" />
+    <iri:ThicknessMixerExtension x:Key="ButtonGroupSmallPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <StaticResource x:Key="ButtonGroupSolidDisabledBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorBorder}" />
+    <StaticResource x:Key="ButtonGroupSolidDisabledForeground" ResourceKey="{x:Static semi:SemiTokens.ColorDisabledText}" />
 </ResourceDictionary>

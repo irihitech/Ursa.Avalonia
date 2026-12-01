@@ -1,12 +1,12 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <StackPanel Margin="20" Orientation="Horizontal" Spacing="8">
+        <StackPanel Margin="{DynamicResource DesignPreviewOuterMargin}" Orientation="Horizontal" Spacing="{DynamicResource DesignPreviewCompactSpacing}">
             <u:Avatar Content="AS" />
-            <u:Avatar Content="Semi" Padding="4" />
-            <u:Avatar Content="Semi" Padding="10" />
+            <u:Avatar Content="Semi" Padding="{DynamicResource DesignPreviewCompactPadding}" />
+            <u:Avatar Content="Semi" Padding="{DynamicResource DesignPreviewRoomyPadding}" />
         </StackPanel>
     </Design.PreviewWith>
     <ControlTheme x:Key="{x:Type u:Avatar}" TargetType="{x:Type u:Avatar}">
@@ -14,7 +14,7 @@
         <Setter Property="Background" Value="{DynamicResource AvatarGreyBackground}" />
         <Setter Property="FontSize" Value="{DynamicResource AvatarMediumFontSize}" />
         <Setter Property="FontWeight" Value="{DynamicResource AvatarFontWeight}" />
-        <Setter Property="Padding" Value="3" />
+        <Setter Property="Padding" Value="{DynamicResource AvatarPadding}" />
         <Setter Property="Width" Value="{DynamicResource AvatarMediumWidth}" />
         <Setter Property="Height" Value="{Binding $self.Width}" />
         <Setter Property="Cursor" Value="Hand" />
