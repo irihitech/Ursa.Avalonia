@@ -1,5 +1,24 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="ToastCardContentForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
     <StaticResource x:Key="ToastCardBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground3}" />
+    <StaticResource x:Key="ToastCardBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <StaticResource x:Key="ToastCardContentFontWeight" ResourceKey="{x:Static semi:SemiTokens.FontWeightBold}" />
+    <iri:ThicknessMixerExtension x:Key="ToastCardContentMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <x:Double x:Key="ToastCardContentMaxWidth">450</x:Double>
+    <StaticResource x:Key="ToastCardCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusMedium}" />
+    <x:Double x:Key="ToastCardIconHeight">18</x:Double>
+    <iri:ThicknessMixerExtension x:Key="ToastCardIconMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}" />
+    <x:Double x:Key="ToastCardIconWidth">18</x:Double>
+    <StaticResource x:Key="ToastCardMargin" ResourceKey="{x:Static semi:SemiTokens.ThicknessBaseTight}" />
+    <StaticResource x:Key="ToastCardMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlLarge}" />
+    <iri:ThicknessMixerExtension x:Key="ToastCardPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
 </ResourceDictionary>

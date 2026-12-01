@@ -17,6 +17,7 @@
     <x:Double x:Key="NotificationCollapsedScaleY">0</x:Double>
     <x:Double x:Key="NotificationExpandedScaleY">1</x:Double>
     <KeySpline x:Key="NotificationMotionEnterSpline">0.62,0.63,0,1.13</KeySpline>
+    <KeySpline x:Key="NotificationMotionExitSpline">0.22,0.57,0.02,1.2</KeySpline>
     <x:Double x:Key="NotificationNegativeTranslateX">-500</x:Double>
     <x:Double x:Key="NotificationNegativeTranslateY">-100</x:Double>
     <x:Double x:Key="NotificationPositiveTranslateX">500</x:Double>

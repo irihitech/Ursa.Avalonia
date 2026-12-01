@@ -14,7 +14,7 @@
             <ControlTemplate TargetType="u:TagInput">
                 <Border
                     Name="PART_RootBorder"
-                    MinHeight="30"
+                    MinHeight="{DynamicResource TagInputRootBorderMinHeight}"
                     VerticalAlignment="Stretch"
                     Background="{DynamicResource TextBoxDefaultBackground}"
                     BorderBrush="{DynamicResource TextBoxDefaultBorderBrush}"
@@ -36,9 +36,9 @@
                             ItemsSource="{TemplateBinding Tags}">
                             <u:MultiComboBoxSelectedItemList.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <u:WrapPanelWithTrailingItem TrailingWrapWidth="24" >
+                                    <u:WrapPanelWithTrailingItem TrailingWrapWidth="{DynamicResource TagInputItemsControlTrailingWrapWidth}" >
                                         <u:WrapPanelWithTrailingItem.TrailingItem>
-                                            <TextBox VerticalAlignment="Center" MinHeight="24" Margin="{DynamicResource TextBoxContentPadding}" Theme="{DynamicResource TagInputTextBoxTheme}" />
+                                            <TextBox VerticalAlignment="Center" MinHeight="{DynamicResource TagInputItemsControlMinHeight}" Margin="{DynamicResource TextBoxContentPadding}" Theme="{DynamicResource TagInputTextBoxTheme}" />
                                         </u:WrapPanelWithTrailingItem.TrailingItem>
                                     </u:WrapPanelWithTrailingItem>
                                 </ItemsPanelTemplate>
@@ -110,25 +110,25 @@
         <Setter Property="Foreground" Value="{DynamicResource ClosableTagForeground}" />
         <Setter Property="Background" Value="{DynamicResource ClosableTagBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ClosableTagBorder}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="{DynamicResource TagInputClosableTagBorderThickness}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:ClosableTag">
                 <Border
-                    Margin="1"
-                    Padding="8,4,4,4"
+                    Margin="{DynamicResource TagInputBorderMargin}"
+                    Padding="{DynamicResource TagInputBorderPadding}"
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="3">
+                    CornerRadius="{DynamicResource TagInputBorderCornerRadius}">
                     <DockPanel LastChildFill="True">
                         <Button
                             Name="{x:Static u:ClosableTag.PART_CloseButton}"
                             Theme="{DynamicResource InnerIconButton}"
                             DockPanel.Dock="Right"
-                            Width="12"
-                            Height="12"
-                            Margin="4,0,0,0"
+                            Width="{DynamicResource TagInputCloseIconSize}"
+                            Height="{DynamicResource TagInputCloseIconSize}"
+                            Margin="{DynamicResource TagInputCloseButtonMargin}"
                             Foreground="{DynamicResource ClosableTagCloseButtonForeground}"
                             Command="{TemplateBinding Command}"
                             CommandParameter="{TemplateBinding}"
@@ -137,7 +137,7 @@
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}"
-                            FontSize="12"
+                            FontSize="{DynamicResource TagInputContentPresenterFontSize}"
                             Foreground="{TemplateBinding Foreground}"
                             TextTrimming="CharacterEllipsis" />
                     </DockPanel>

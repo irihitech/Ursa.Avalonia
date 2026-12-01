@@ -14,10 +14,6 @@
             </ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="Controls/_index.axaml" />
-                <ResourceInclude Source="Themes/Shared/TagInput.axaml" />
-                <ResourceInclude Source="Themes/Shared/ThemeSelector.axaml" />
-                <ResourceInclude Source="Themes/Shared/Toast.axaml" />
-                <ResourceInclude Source="Themes/Shared/ToolBar.axaml" />
                 <ResourceInclude Source="Themes/Shared/UrsaWindow.axaml" />
                 <ResourceInclude Source="Locale/zh-cn.axaml" />
             </ResourceDictionary.MergedDictionaries>

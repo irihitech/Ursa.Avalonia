@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
@@ -20,7 +20,7 @@
     </Design.PreviewWith>
 
     <ControlTheme x:Key="{x:Type u:WindowToastManager}" TargetType="u:WindowToastManager">
-        <Setter Property="Margin" Value="0" />
+        <Setter Property="Margin" Value="{DynamicResource ControlEmptyInsets}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <ReversibleStackPanel Name="PART_Items" />
@@ -104,32 +104,32 @@
                 <Animation
                     Easing="QuadraticEaseIn"
                     FillMode="Forward"
-                    Duration="0:0:0.3">
-                    <KeyFrame Cue="0%">
-                        <Setter Property="Opacity" Value="0" />
+                    Duration="{StaticResource ControlMotionSlowDuration}">
+                    <KeyFrame Cue="{StaticResource ControlMotionStartCue}">
+                        <Setter Property="Opacity" Value="{StaticResource ControlHiddenOpacity}" />
                     </KeyFrame>
-                    <KeyFrame Cue="100%">
-                        <Setter Property="Opacity" Value="1" />
+                    <KeyFrame Cue="{StaticResource ControlMotionEndCue}">
+                        <Setter Property="Opacity" Value="{StaticResource ControlVisibleOpacity}" />
                     </KeyFrame>
-                    <KeyFrame KeySpline="0.22,0.57,0.02,1.2" Cue="0%">
-                        <Setter Property="TranslateTransform.Y" Value="-100" />
+                    <KeyFrame KeySpline="{StaticResource NotificationMotionExitSpline}" Cue="{StaticResource ControlMotionStartCue}">
+                        <Setter Property="TranslateTransform.Y" Value="{StaticResource NotificationNegativeTranslateY}" />
                     </KeyFrame>
-                    <KeyFrame KeySpline="0.22,0.57,0.02,1.2" Cue="100%">
-                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    <KeyFrame KeySpline="{StaticResource NotificationMotionExitSpline}" Cue="{StaticResource ControlMotionEndCue}">
+                        <Setter Property="TranslateTransform.Y" Value="{StaticResource NotificationRestingTranslateY}" />
                     </KeyFrame>
                 </Animation>
                 <Animation
                     Easing="QuadraticEaseIn"
                     FillMode="Forward"
-                    Duration="0:0:0.15">
-                    <KeyFrame Cue="0%">
-                        <Setter Property="ScaleTransform.ScaleY" Value="0" />
+                    Duration="{StaticResource ControlMotionShortDuration}">
+                    <KeyFrame Cue="{StaticResource ControlMotionStartCue}">
+                        <Setter Property="ScaleTransform.ScaleY" Value="{StaticResource NotificationCollapsedScaleY}" />
                     </KeyFrame>
-                    <KeyFrame Cue="70%">
-                        <Setter Property="ScaleTransform.ScaleY" Value="0" />
+                    <KeyFrame Cue="{StaticResource ControlMotionOvershootCue}">
+                        <Setter Property="ScaleTransform.ScaleY" Value="{StaticResource NotificationCollapsedScaleY}" />
                     </KeyFrame>
-                    <KeyFrame Cue="100%">
-                        <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                    <KeyFrame Cue="{StaticResource ControlMotionEndCue}">
+                        <Setter Property="ScaleTransform.ScaleY" Value="{StaticResource NotificationExpandedScaleY}" />
                     </KeyFrame>
                 </Animation>
             </Style.Animations>
@@ -140,32 +140,32 @@
                 <Animation
                     Easing="QuadraticEaseOut"
                     FillMode="Forward"
-                    Duration="0:0:0.3">
-                    <KeyFrame Cue="0%">
-                        <Setter Property="Opacity" Value="1" />
+                    Duration="{StaticResource ControlMotionSlowDuration}">
+                    <KeyFrame Cue="{StaticResource ControlMotionStartCue}">
+                        <Setter Property="Opacity" Value="{StaticResource ControlVisibleOpacity}" />
                     </KeyFrame>
-                    <KeyFrame Cue="100%">
-                        <Setter Property="Opacity" Value="0" />
+                    <KeyFrame Cue="{StaticResource ControlMotionEndCue}">
+                        <Setter Property="Opacity" Value="{StaticResource ControlHiddenOpacity}" />
                     </KeyFrame>
-                    <KeyFrame KeySpline="0.22,0.57,0.02,1.2" Cue="0%">
-                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    <KeyFrame KeySpline="{StaticResource NotificationMotionExitSpline}" Cue="{StaticResource ControlMotionStartCue}">
+                        <Setter Property="TranslateTransform.Y" Value="{StaticResource NotificationRestingTranslateY}" />
                     </KeyFrame>
-                    <KeyFrame KeySpline="0.22,0.57,0.02,1.2" Cue="100%">
-                        <Setter Property="TranslateTransform.Y" Value="-100" />
+                    <KeyFrame KeySpline="{StaticResource NotificationMotionExitSpline}" Cue="{StaticResource ControlMotionEndCue}">
+                        <Setter Property="TranslateTransform.Y" Value="{StaticResource NotificationNegativeTranslateY}" />
                     </KeyFrame>
                 </Animation>
                 <Animation
                     Easing="QuadraticEaseOut"
                     FillMode="Forward"
-                    Duration="0:0:0.15">
-                    <KeyFrame Cue="0%">
-                        <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                    Duration="{StaticResource ControlMotionShortDuration}">
+                    <KeyFrame Cue="{StaticResource ControlMotionStartCue}">
+                        <Setter Property="ScaleTransform.ScaleY" Value="{StaticResource NotificationExpandedScaleY}" />
                     </KeyFrame>
-                    <KeyFrame Cue="70%">
-                        <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                    <KeyFrame Cue="{StaticResource ControlMotionOvershootCue}">
+                        <Setter Property="ScaleTransform.ScaleY" Value="{StaticResource NotificationExpandedScaleY}" />
                     </KeyFrame>
-                    <KeyFrame Cue="100%">
-                        <Setter Property="ScaleTransform.ScaleY" Value="0" />
+                    <KeyFrame Cue="{StaticResource ControlMotionEndCue}">
+                        <Setter Property="ScaleTransform.ScaleY" Value="{StaticResource NotificationCollapsedScaleY}" />
                     </KeyFrame>
                 </Animation>
             </Style.Animations>
@@ -176,8 +176,8 @@
                 <Animation
                     Easing="QuadraticEaseOut"
                     FillMode="Forward"
-                    Duration="0:0:0.3">
-                    <KeyFrame Cue="100%">
+                    Duration="{StaticResource ControlMotionSlowDuration}">
+                    <KeyFrame Cue="{StaticResource ControlMotionEndCue}">
                         <Setter Property="IsClosed" Value="True" />
                     </KeyFrame>
                 </Animation>

@@ -56,6 +56,10 @@
         <ResourceInclude Source="SettingsCard.axaml" />
         <ResourceInclude Source="Shimmer.axaml" />
         <ResourceInclude Source="Skeleton.axaml" />
+        <ResourceInclude Source="ThemeSelector.axaml" />
+        <ResourceInclude Source="TimePicker.axaml" />
+        <ResourceInclude Source="TimeRangePicker.axaml" />
+        <ResourceInclude Source="Toast.axaml" />
         <ResourceInclude Source="WindowChrome.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

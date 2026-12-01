@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
@@ -6,7 +6,7 @@
         x:Key="{x:Type u:SplashWindow}"
         BasedOn="{StaticResource {x:Type Window}}"
         TargetType="u:SplashWindow">
-        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="0" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowChromeHiddenTitleBarHeightHint}" />
         <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
         <Setter Property="WindowStartupLocation" Value="CenterScreen" />
         <Setter Property="WindowDecorations" Value="BorderOnly" />

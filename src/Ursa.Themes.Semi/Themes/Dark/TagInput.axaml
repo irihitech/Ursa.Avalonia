@@ -1,4 +1,5 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="ClosableTagForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
     <StaticResource x:Key="ClosableTagBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground4}" />
@@ -6,4 +7,20 @@
     <StaticResource x:Key="ClosableTagCloseButtonForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
     <StaticResource x:Key="ClosableTagCloseButtonPointeroverForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText1}" />
     <StaticResource x:Key="ClosableTagCloseButtonPressedForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="ClosableTagCloseIconGlyph" ResourceKey="SemiIconClose" />
+    <StaticResource x:Key="TagInputBorderCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusSmall}" />
+    <StaticResource x:Key="TagInputBorderMargin" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <iri:ThicknessMixerExtension x:Key="TagInputBorderPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <StaticResource x:Key="TagInputClosableTagBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <iri:ThicknessMixerExtension x:Key="TagInputCloseButtonMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <StaticResource x:Key="TagInputCloseIconSize" ResourceKey="{x:Static semi:SemiTokens.WidthIconSmall}" />
+    <StaticResource x:Key="TagInputContentPresenterFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeSmall}" />
+    <StaticResource x:Key="TagInputItemsControlMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlSmall}" />
+    <StaticResource x:Key="TagInputItemsControlTrailingWrapWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingLoose}" />
+    <x:Double x:Key="TagInputRootBorderMinHeight">30</x:Double>
 </ResourceDictionary>

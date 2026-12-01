@@ -9,7 +9,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource TextBoxDefaultBorderBrush}" />
         <Setter Property="BorderThickness" Value="{DynamicResource TextBoxBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource TextBoxDefaultCornerRadius}" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource TextBoxPlaceholderForeground}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:TimeRangePickerBase">
@@ -32,9 +32,9 @@
                                 MinHeight="{TemplateBinding MinHeight}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Background="Transparent"
-                                BorderThickness="1"
-                                CornerRadius="3 0 0 3"
+                                Background="{DynamicResource ControlTransparentBrush}"
+                                BorderThickness="{DynamicResource TextBoxBorderThickness}"
+                                CornerRadius="{DynamicResource TimeRangePickerStartTextBoxCornerRadius}"
                                 Foreground="{TemplateBinding Foreground}"
                                 InnerLeftContent="{TemplateBinding InnerLeftContent}"
                                 IsReadOnly="{TemplateBinding IsReadOnly}"
@@ -50,8 +50,8 @@
                                 MinHeight="{TemplateBinding MinHeight}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Background="Transparent"
-                                CornerRadius="0"
+                                Background="{DynamicResource ControlTransparentBrush}"
+                                CornerRadius="{DynamicResource ControlSquareCornerRadius}"
                                 Foreground="{TemplateBinding Foreground}"
                                 InnerRightContent="{TemplateBinding InnerRightContent}"
                                 IsReadOnly="{TemplateBinding IsReadOnly}"
@@ -60,7 +60,7 @@
                             <Button
                                 Name="ClearButton"
                                 Grid.Column="3"
-                                Margin="8,0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 Command="{Binding $parent[iri:IClearControl].Clear}"
                                 Content="{DynamicResource IconButtonClearData}"
                                 Focusable="False"
@@ -69,7 +69,7 @@
                             <PathIcon
                                 Name="PART_Button"
                                 Grid.Column="3"
-                                Margin="8,0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 Data="{DynamicResource TimePickerIconGlyph}"
                                 Focusable="False"
                                 IsVisible="{Binding !#ClearButton.IsVisible}"
@@ -90,25 +90,25 @@
                                 BorderBrush="{DynamicResource ComboBoxPopupBorderBrush}"
                                 BorderThickness="{DynamicResource ComboBoxPopupBorderThickness}"
                                 BoxShadow="{DynamicResource ComboBoxPopupBoxShadow}"
-                                CornerRadius="6">
+                                CornerRadius="{DynamicResource ComboBoxPopupBoxCornerRadius}">
                                 <DockPanel>
                                     <StackPanel DockPanel.Dock="Bottom" IsVisible="{TemplateBinding NeedConfirmation}">
                                         <Button
-                                            Margin="8"
+                                            Margin="{DynamicResource TimeRangePickerPopupMargin}"
                                             HorizontalAlignment="Right"
                                             Command="{Binding $parent[u:TimeRangePickerBase].Confirm}"
                                             Content="{DynamicResource STRING_DATE_TIME_CONFIRM}" />
                                     </StackPanel>
                                     <ContentPresenter
                                         Name="PART_PopupHeader"
-                                        Margin="8,8,8,0"
+                                        Margin="{DynamicResource PickerPopupHeaderMargin}"
                                         Content="{TemplateBinding PopupInnerTopContent}"
                                         DockPanel.Dock="Top"
                                         IsVisible="{TemplateBinding PopupInnerTopContent,
                                                                     Converter={x:Static ObjectConverters.IsNotNull}}" />
                                     <ContentPresenter
                                         Name="PART_PopupFooter"
-                                        Margin="8,0,8,8"
+                                        Margin="{DynamicResource PickerPopupFooterMargin}"
                                         Content="{TemplateBinding PopupInnerBottomContent}"
                                         DockPanel.Dock="Bottom"
                                         IsVisible="{TemplateBinding PopupInnerBottomContent,
@@ -117,14 +117,14 @@
                                         <TextBlock
                                             Grid.Row="0"
                                             Grid.Column="0"
-                                            Margin="0,16"
+                                            Margin="{DynamicResource TimeRangePickerPopupTextBlockMargin}"
                                             HorizontalAlignment="Center"
                                             FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                             Text="{DynamicResource STRING_DATE_TIME_START_TIME}" />
                                         <TextBlock
                                             Grid.Row="0"
                                             Grid.Column="2"
-                                            Margin="0,16"
+                                            Margin="{DynamicResource TimeRangePickerPopupTextBlockMargin}"
                                             HorizontalAlignment="Center"
                                             FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                             Text="{DynamicResource STRING_DATE_TIME_END_TIME}" />
@@ -133,8 +133,8 @@
                                             Grid.Column="0"
                                             Grid.ColumnSpan="3"
                                             Fill="{DynamicResource DateTimePickerSeparatorBackground}"
-                                            Margin="8 0"
-                                            Height="1" />
+                                            Margin="{DynamicResource PickerAccessoryMargin}"
+                                            Height="{DynamicResource TimeRangePickerSeparatorHeight}" />
                                         <u:TimePickerPresenter
                                             Name="{x:Static u:TimeRangePickerBase.PART_StartPresenter}"
                                             Grid.Row="2"
@@ -143,8 +143,8 @@
                                         <Rectangle
                                             Grid.Row="2"
                                             Grid.Column="1"
-                                            Width="1"
-                                            Margin="0,4"
+                                            Width="{DynamicResource TimeRangePickerSeparatorWidth}"
+                                            Margin="{DynamicResource TimeRangePickerSeparatorMargin}"
                                             VerticalAlignment="Stretch"
                                             Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                                         <u:TimePickerPresenter
@@ -177,8 +177,8 @@
                 <Setter Property="Foreground" Value="{DynamicResource CalendarDatePickerDisabledIconForeground}" />
             </Style>
             <Style Selector="^ /template/ TextBox#PART_TextBox">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
         </Style>
 
