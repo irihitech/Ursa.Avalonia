@@ -2,4 +2,8 @@
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="RatingCharacterForeground" ResourceKey="{x:Static semi:SemiTokens.Yellow5}" />
     <StaticResource x:Key="RatingCharacterBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill0}" />
+    <Thickness x:Key="RatingCharacterMargin">3 4</Thickness>
+    <StaticResource x:Key="RatingDefaultSize" ResourceKey="{x:Static semi:SemiTokens.SpacingLoose}" />
+    <StaticResource x:Key="RatingSmallSize" ResourceKey="{x:Static semi:SemiTokens.SpacingBase}" />
+    <StaticResource x:Key="RatingStarIconGlyph" ResourceKey="SemiIconStar" />
 </ResourceDictionary>

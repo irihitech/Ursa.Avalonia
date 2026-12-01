@@ -14,12 +14,7 @@
             </ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="Controls/_index.axaml" />
-                <ResourceInclude Source="Themes/Shared/PopConfirm.axaml" />
-                <ResourceInclude Source="Themes/Shared/Rating.axaml" />
-                <ResourceInclude Source="Themes/Shared/Resizer.axaml" />
-                <ResourceInclude Source="Themes/Shared/ScrollToButton.axaml" />
                 <ResourceInclude Source="Themes/Shared/TagInput.axaml" />
-                <ResourceInclude Source="Themes/Shared/Skeleton.axaml" />
                 <ResourceInclude Source="Themes/Shared/ThemeSelector.axaml" />
                 <ResourceInclude Source="Themes/Shared/Toast.axaml" />
                 <ResourceInclude Source="Themes/Shared/ToolBar.axaml" />

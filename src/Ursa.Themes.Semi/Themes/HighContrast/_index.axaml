@@ -46,8 +46,16 @@
         <ResourceInclude Source="PathPicker.axaml" />
         <ResourceInclude Source="Picker.axaml" />
         <ResourceInclude Source="PinCode.axaml" />
+        <ResourceInclude Source="PopConfirm.axaml" />
+        <ResourceInclude Source="RangeSlider.axaml" />
+        <ResourceInclude Source="Rating.axaml" />
+        <ResourceInclude Source="Resizer.axaml" />
+        <ResourceInclude Source="ScrollToButton.axaml" />
         <ResourceInclude Source="SegmentedInput.axaml" />
         <ResourceInclude Source="Selection.axaml" />
+        <ResourceInclude Source="SettingsCard.axaml" />
+        <ResourceInclude Source="Shimmer.axaml" />
+        <ResourceInclude Source="Skeleton.axaml" />
         <ResourceInclude Source="WindowChrome.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

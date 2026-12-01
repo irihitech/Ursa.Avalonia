@@ -5,7 +5,7 @@
     <ControlTheme x:Key="{x:Type u:RangeSlider}" TargetType="u:RangeSlider">
         <Setter Property="Background" Value="{DynamicResource SliderTrackBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource SliderTrackForeground}" />
-        <Setter Property="TrackWidth" Value="4" />
+        <Setter Property="TrackWidth" Value="{DynamicResource SliderTrackWidth}" />
         <Style Selector="^:horizontal">
             <Setter Property="Template">
                 <ControlTemplate TargetType="u:RangeSlider">
@@ -13,7 +13,7 @@
                         <Grid
                             x:Name="SliderContainer"
                             Margin="{TemplateBinding Padding}"
-                            Background="Transparent"
+                            Background="{DynamicResource ControlTransparentBrush}"
                             RowDefinitions="Auto,Auto,Auto">
                             <Grid.Styles>
                                 <Style Selector="TickBar">
@@ -24,7 +24,7 @@
                                 Name="TopTickBar"
                                 Grid.Row="0"
                                 Height="{DynamicResource SliderTickHorizontalHeight}"
-                                Margin="0,0,0,4"
+                                Margin="{DynamicResource RangeSliderTopTickMargin}"
                                 VerticalAlignment="Bottom"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"
@@ -38,7 +38,7 @@
                                 Name="BottomTickBar"
                                 Grid.Row="2"
                                 Height="{DynamicResource SliderTickHorizontalHeight}"
-                                Margin="0,4,0,0"
+                                Margin="{DynamicResource RangeSliderBottomTickMargin}"
                                 VerticalAlignment="Top"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"
@@ -64,12 +64,12 @@
                                         Name="PART_LowerSection"
                                         Height="{TemplateBinding TrackWidth}"
                                         Background="{TemplateBinding Background}"
-                                        CornerRadius="100" />
+                                        CornerRadius="{DynamicResource RangeSliderTrackCornerRadius}" />
                                 </u:RangeTrack.LowerSection>
                                 <u:RangeTrack.LowerThumb>
                                     <Thumb
-                                        Width="16"
-                                        Height="16"
+                                        Width="{DynamicResource SliderThumbWidth}"
+                                        Height="{DynamicResource SliderThumbHeight}"
                                         Theme="{DynamicResource SliderThumbTheme}" />
                                 </u:RangeTrack.LowerThumb>
                                 <u:RangeTrack.InnerSection>
@@ -77,12 +77,12 @@
                                         Name="PART_InnerSection"
                                         Height="{TemplateBinding TrackWidth}"
                                         Background="{TemplateBinding Foreground}"
-                                        CornerRadius="100" />
+                                        CornerRadius="{DynamicResource RangeSliderTrackCornerRadius}" />
                                 </u:RangeTrack.InnerSection>
                                 <u:RangeTrack.UpperThumb>
                                     <Thumb
-                                        Width="16"
-                                        Height="16"
+                                        Width="{DynamicResource SliderThumbWidth}"
+                                        Height="{DynamicResource SliderThumbHeight}"
                                         Theme="{DynamicResource SliderThumbTheme}" />
                                 </u:RangeTrack.UpperThumb>
                                 <u:RangeTrack.UpperSection>
@@ -90,7 +90,7 @@
                                         Name="PART_UpperSection"
                                         Height="{TemplateBinding TrackWidth}"
                                         Background="{TemplateBinding Background}"
-                                        CornerRadius="100" />
+                                        CornerRadius="{DynamicResource RangeSliderTrackCornerRadius}" />
                                 </u:RangeTrack.UpperSection>
                             </u:RangeTrack>
                         </Grid>
@@ -116,7 +116,7 @@
                                 Name="LeftTickBar"
                                 Grid.Column="0"
                                 Width="{DynamicResource SliderTickVerticalWidth}"
-                                Margin="0,0,4,0"
+                                Margin="{DynamicResource RangeSliderLeftTickMargin}"
                                 HorizontalAlignment="Right"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"
@@ -130,7 +130,7 @@
                                 Name="RightTickBar"
                                 Grid.Column="2"
                                 Width="{DynamicResource SliderTickVerticalWidth}"
-                                Margin="4,0,0,0"
+                                Margin="{DynamicResource RangeSliderRightTickMargin}"
                                 HorizontalAlignment="Left"
                                 Fill="{DynamicResource SliderTickForeground}"
                                 IsVisible="False"
@@ -156,12 +156,12 @@
                                         Name="PART_LowerSection"
                                         Width="{TemplateBinding TrackWidth}"
                                         Background="{TemplateBinding Background}"
-                                        CornerRadius="100" />
+                                        CornerRadius="{DynamicResource RangeSliderTrackCornerRadius}" />
                                 </u:RangeTrack.LowerSection>
                                 <u:RangeTrack.LowerThumb>
                                     <Thumb
-                                        Width="16"
-                                        Height="16"
+                                        Width="{DynamicResource SliderThumbWidth}"
+                                        Height="{DynamicResource SliderThumbHeight}"
                                         Theme="{DynamicResource SliderThumbTheme}" />
                                 </u:RangeTrack.LowerThumb>
                                 <u:RangeTrack.InnerSection>
@@ -169,12 +169,12 @@
                                         Name="PART_InnerSection"
                                         Width="{TemplateBinding TrackWidth}"
                                         Background="{TemplateBinding Foreground}"
-                                        CornerRadius="100" />
+                                        CornerRadius="{DynamicResource RangeSliderTrackCornerRadius}" />
                                 </u:RangeTrack.InnerSection>
                                 <u:RangeTrack.UpperThumb>
                                     <Thumb
-                                        Width="16"
-                                        Height="16"
+                                        Width="{DynamicResource SliderThumbWidth}"
+                                        Height="{DynamicResource SliderThumbHeight}"
                                         Theme="{DynamicResource SliderThumbTheme}" />
                                 </u:RangeTrack.UpperThumb>
                                 <u:RangeTrack.UpperSection>
@@ -182,7 +182,7 @@
                                         Name="PART_UpperSection"
                                         Width="{TemplateBinding TrackWidth}"
                                         Background="{TemplateBinding Background}"
-                                        CornerRadius="100" />
+                                        CornerRadius="{DynamicResource RangeSliderTrackCornerRadius}" />
                                 </u:RangeTrack.UpperSection>
                             </u:RangeTrack>
                         </Grid>

@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="ScrollToButtonIconGlyph" ResourceKey="SemiIconChevronUp" />
+    <StaticResource x:Key="ScrollToButtonIconMargin" ResourceKey="{x:Static semi:SemiTokens.ThicknessTight}" />
+    <iri:ThicknessMixerExtension x:Key="ScrollToButtonMargin"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBase}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingBase}}" />
+</ResourceDictionary>
