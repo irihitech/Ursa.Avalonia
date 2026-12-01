@@ -1,9 +1,9 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <ControlTheme x:Key="ToolBarExpandToggleButton" TargetType="ToggleButton">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <ContentPresenter
@@ -27,7 +27,7 @@
     <ControlTheme x:Key="{x:Type u:ToolBar}" TargetType="u:ToolBar">
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
                 <u:ToolBarPanel />
@@ -43,11 +43,11 @@
                     BorderThickness="{TemplateBinding BorderThickness}"
                     HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
                     VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                    CornerRadius="4">
+                    CornerRadius="{DynamicResource ToolBarBackgroundBorderCornerRadius}">
                     <DockPanel LastChildFill="True">
                         <ContentPresenter
                             Name="PART_Header"
-                            Margin="8,0"
+                            Margin="{DynamicResource ToolBarItemMargin}"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
                             Content="{TemplateBinding Header}"
@@ -59,13 +59,13 @@
                         <Panel Name="PART_PopupButtonPanel" DockPanel.Dock="Right">
                             <ToggleButton
                                 Name="button"
-                                Padding="8,0"
+                                Padding="{DynamicResource ToolBarItemPadding}"
                                 VerticalAlignment="Stretch"
                                 IsVisible="False"
                                 Theme="{DynamicResource ToolBarExpandToggleButton}">
                                 <PathIcon
                                     Name="PART_Icon"
-                                    Height="12"
+                                    Height="{DynamicResource ToolBarIconSize}"
                                     Foreground="{DynamicResource ToolBarHeaderForeground}"
                                     Data="{DynamicResource ToolBarHorizontalMoreGlyph}" />
                             </ToggleButton>
@@ -74,7 +74,7 @@
                                 IsOpen="{Binding #button.IsChecked, Mode=TwoWay}"
                                 Placement="{TemplateBinding PopupPlacement}"
                                 PlacementTarget="{Binding #button}">
-                                <Border Padding="2" Theme="{DynamicResource CardBorder}">
+                                <Border Padding="{DynamicResource ToolBarCompactButtonPadding}" Theme="{DynamicResource CardBorder}">
                                     <StackPanel Name="{x:Static u:ToolBar.PART_OverflowPanel}" />
                                 </Border>
                             </Popup>
@@ -96,17 +96,17 @@
                 <Setter Property="DockPanel.Dock" Value="Top" />
                 <Setter Property="HorizontalAlignment" Value="Center" />
                 <Setter Property="VerticalAlignment" Value="Top" />
-                <Setter Property="Margin" Value="0 8" />
+                <Setter Property="Margin" Value="{DynamicResource ToolBarVerticalHeaderMargin}" />
             </Style>
             <Style Selector="^ /template/ Panel#PART_PopupButtonPanel">
                 <Setter Property="DockPanel.Dock" Value="Bottom" />
             </Style>
             <Style Selector="^ /template/ ToggleButton#button">
-                <Setter Property="Padding" Value="0 8" />
+                <Setter Property="Padding" Value="{DynamicResource ToolBarVerticalItemPadding}" />
             </Style>
             <Style Selector="^ /template/ PathIcon#PART_Icon">
                 <Setter Property="Data" Value="{DynamicResource ToolBarVerticalMoreGlyph}" />
-                <Setter Property="Width" Value="12" />
+                <Setter Property="Width" Value="{DynamicResource ToolBarIconSize}" />
                 <Setter Property="Height" Value="{x:Static x:Double.NaN}" />
             </Style>
         </Style>
@@ -120,17 +120,17 @@
             <ControlTemplate>
                 <Rectangle
                     Name="PART_Rect"
-                    Margin="4"
+                    Margin="{DynamicResource ToolBarSeparatorMargin}"
                     Fill="{DynamicResource ToolBarSeparatorForeground}" />
             </ControlTemplate>
         </Setter>
         <Style Selector="^ /template/ Rectangle#PART_Rect">
-            <Setter Property="Width" Value="1" />
+            <Setter Property="Width" Value="{DynamicResource ToolBarSeparatorThickness}" />
             <Setter Property="VerticalAlignment" Value="Stretch" />
             <Setter Property="HorizontalAlignment" Value="Center" />
         </Style>
         <Style Selector="^:vertical /template/ Rectangle#PART_Rect">
-            <Setter Property="Height" Value="1" />
+            <Setter Property="Height" Value="{DynamicResource ToolBarSeparatorThickness}" />
             <Setter Property="Width" Value="{x:Static x:Double.NaN}" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="VerticalAlignment" Value="Center" />

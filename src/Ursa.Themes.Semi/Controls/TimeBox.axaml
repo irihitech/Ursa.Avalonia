@@ -1,9 +1,9 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <StackPanel Margin="20">
+        <StackPanel Margin="{DynamicResource DesignPreviewOuterMargin}">
             <TextBlock Text="Hello World" />
         </StackPanel>
     </Design.PreviewWith>
@@ -33,14 +33,14 @@
                         <Border
                             Name="{x:Static u:TimeBox.PART_HourBorder}"
                             Grid.Column="0"
-                            Background="Transparent"
-                            BorderBrush="Transparent"
-                            BorderThickness="0"
+                            Background="{DynamicResource ControlTransparentBrush}"
+                            BorderBrush="{DynamicResource ControlTransparentBrush}"
+                            BorderThickness="{DynamicResource ControlEmptyInsets}"
                             CornerRadius="{TemplateBinding CornerRadius}">
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_HoursTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"
@@ -51,26 +51,26 @@
                                     Name="{x:Static u:TimeBox.PART_HourDragPanel}"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Stretch"
-                                    Background="Transparent" />
+                                    Background="{DynamicResource ControlTransparentBrush}" />
                             </Grid>
                         </Border>
                         <TextBlock
                             Grid.Column="1"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Focusable="False"
                             Text=":" />
                         <Border
                             Name="{x:Static u:TimeBox.PART_MinuteBorder}"
                             Grid.Column="2"
-                            Background="Transparent"
-                            BorderBrush="Transparent"
-                            BorderThickness="0"
+                            Background="{DynamicResource ControlTransparentBrush}"
+                            BorderBrush="{DynamicResource ControlTransparentBrush}"
+                            BorderThickness="{DynamicResource ControlEmptyInsets}"
                             CornerRadius="{TemplateBinding CornerRadius}">
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_MinuteTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"
@@ -81,26 +81,26 @@
                                     Name="{x:Static u:TimeBox.PART_MinuteDragPanel}"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Stretch"
-                                    Background="Transparent" />
+                                    Background="{DynamicResource ControlTransparentBrush}" />
                             </Grid>
                         </Border>
                         <TextBlock
                             Grid.Column="3"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Focusable="False"
                             Text=":" />
                         <Border
                             Name="{x:Static u:TimeBox.PART_SecondBorder}"
                             Grid.Column="4"
-                            Background="Transparent"
-                            BorderBrush="Transparent"
-                            BorderThickness="0"
+                            Background="{DynamicResource ControlTransparentBrush}"
+                            BorderBrush="{DynamicResource ControlTransparentBrush}"
+                            BorderThickness="{DynamicResource ControlEmptyInsets}"
                             CornerRadius="{TemplateBinding CornerRadius}">
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_SecondTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"
@@ -111,26 +111,26 @@
                                     Name="{x:Static u:TimeBox.PART_SecondDragPanel}"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Stretch"
-                                    Background="Transparent" />
+                                    Background="{DynamicResource ControlTransparentBrush}" />
                             </Grid>
                         </Border>
                         <TextBlock
                             Grid.Column="5"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Focusable="False"
                             Text="." />
                         <Border
                             Name="{x:Static u:TimeBox.PART_MilliSecondBorder}"
                             Grid.Column="6"
-                            Background="Transparent"
-                            BorderBrush="Transparent"
-                            BorderThickness="0"
+                            Background="{DynamicResource ControlTransparentBrush}"
+                            BorderBrush="{DynamicResource ControlTransparentBrush}"
+                            BorderThickness="{DynamicResource ControlEmptyInsets}"
                             CornerRadius="{TemplateBinding CornerRadius}">
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_MillisecondTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"
@@ -141,7 +141,7 @@
                                     Name="{x:Static u:TimeBox.PART_MilliSecondDragPanel}"
                                     HorizontalAlignment="Stretch"
                                     VerticalAlignment="Stretch"
-                                    Background="Transparent" />
+                                    Background="{DynamicResource ControlTransparentBrush}" />
                             </Grid>
                         </Border>
                     </Grid>

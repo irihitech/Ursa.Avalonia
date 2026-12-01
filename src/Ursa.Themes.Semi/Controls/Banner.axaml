@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <HeaderedContentControl Theme="{StaticResource GroupBox}" Width="500">
+        <HeaderedContentControl Theme="{StaticResource GroupBox}" Width="{DynamicResource DesignPreviewWideWidth}">
             <u:Banner
                 Classes="Bordered"
                 Header="Title"
@@ -43,7 +43,7 @@
                                     Classes="Large"
                                     IsVisible="{TemplateBinding Icon, Converter={x:Static ObjectConverters.IsNull}}" />
                             </Panel>
-                            <StackPanel Grid.Column="1" Spacing="2">
+                            <StackPanel Grid.Column="1" Spacing="{DynamicResource BannerContainerSpacing}">
                                 <ContentPresenter
                                     Content="{TemplateBinding Header}"
                                     ContentTemplate="{TemplateBinding HeaderTemplate}"

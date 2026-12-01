@@ -29,7 +29,7 @@
         <ResourceInclude Source="Toast.axaml" />
         <ResourceInclude Source="ToolBar.axaml" />
         <ResourceInclude Source="UrsaWindow.axaml" />
+        <!-- Preserve the legacy entry point for ComboBoxPopupBorderMargin. -->
+        <ResourceInclude Source="avares://Semi.Avalonia/Themes/Shared/ComboBox.axaml" />
     </ResourceDictionary.MergedDictionaries>
-    <!-- This resource definition is from Semi Avalonia 11.2.1. This can be removed after Ursa dependency is higher than Avalonia 11.2.1 -->
-    <Thickness x:Key="ComboBoxPopupBorderMargin">4</Thickness>
 </ResourceDictionary>

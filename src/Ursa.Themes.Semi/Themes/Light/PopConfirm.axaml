@@ -1,6 +1,23 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="PopConfirmBackground" ResourceKey="SemiColorBackground3" />
-    <StaticResource x:Key="PopConfirmBorderBrush" ResourceKey="SemiColorBorder" />
-    <StaticResource x:Key="PopConfirmContentForeground" ResourceKey="SemiColorText2" />
-    <StaticResource x:Key="PopConfirmBorderBoxShadows" ResourceKey="SemiShadowElevated" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="PopConfirmBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground3}" />
+    <StaticResource x:Key="PopConfirmBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorBorder}" />
+    <StaticResource x:Key="PopConfirmContentForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
+    <StaticResource x:Key="PopConfirmBorderBoxShadows" ResourceKey="{x:Static semi:SemiTokens.ShadowElevated}" />
+    <StaticResource x:Key="PopConfirmBorderCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusMedium}" />
+    <StaticResource x:Key="PopConfirmBorderMargin" ResourceKey="{x:Static semi:SemiTokens.ThicknessExtraTight}" />
+    <x:Double x:Key="PopConfirmBorderMaxWidth">400</x:Double>
+    <iri:ThicknessMixerExtension x:Key="PopConfirmBorderPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseLoose}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}" />
+    <StaticResource x:Key="PopConfirmBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <iri:ThicknessMixerExtension x:Key="PopConfirmIconMargin"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <Thickness x:Key="PopConfirmPopupMargin">0 25 0 0</Thickness>
+    <StaticResource x:Key="PopConfirmPopupSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
+    <StaticResource x:Key="PopConfirmTitleFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeHeader6}" />
+    <StaticResource x:Key="PopConfirmTitleFontWeight" ResourceKey="{x:Static semi:SemiTokens.FontWeightBold}" />
 </ResourceDictionary>

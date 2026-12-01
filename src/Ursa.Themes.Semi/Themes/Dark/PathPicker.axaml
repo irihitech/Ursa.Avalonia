@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <iri:ThicknessMixerExtension x:Key="PathPickerButtonSideSeparatorMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}" />
+    <iri:ThicknessMixerExtension x:Key="PathPickerButtonTopSeparatorMargin"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}" />
+    <StaticResource x:Key="PathPickerCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusSmall}" />
+</ResourceDictionary>

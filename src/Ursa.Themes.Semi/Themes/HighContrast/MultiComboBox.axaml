@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="MultiComboBoxBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <x:Double x:Key="MultiComboBoxMaxDropDownHeight">300</x:Double>
+    <x:Double x:Key="MultiComboBoxMaxSelectionBoxHeight">270</x:Double>
+    <iri:ThicknessMixerExtension x:Key="MultiComboBoxPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <iri:ThicknessMixerExtension x:Key="MultiComboBoxRootGridMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+</ResourceDictionary>

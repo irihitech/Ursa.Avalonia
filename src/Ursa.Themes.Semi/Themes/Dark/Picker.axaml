@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <iri:ThicknessMixerExtension x:Key="PickerAccessoryMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <StaticResource x:Key="PickerCalendarMargin" ResourceKey="{x:Static semi:SemiTokens.ThicknessTight}" />
+    <StaticResource x:Key="PickerPopupContentPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessTight}" />
+    <iri:ThicknessMixerExtension x:Key="PickerPopupFooterMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <iri:ThicknessMixerExtension x:Key="PickerPopupHeaderMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <x:Double x:Key="PickerPopupHorizontalOffset">-4</x:Double>
+    <iri:ThicknessMixerExtension x:Key="PickerTextPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+</ResourceDictionary>

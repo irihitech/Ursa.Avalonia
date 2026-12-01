@@ -15,7 +15,7 @@
 
     <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
         <UseMonoRuntime>false</UseMonoRuntime>
-        <PublishReadyToRun>true</PublishReadyToRun>
+        <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">true</PublishReadyToRun>
     </PropertyGroup>
 
     <!-- Use CoreCLR on Android -->

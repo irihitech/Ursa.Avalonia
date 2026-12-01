@@ -24,7 +24,7 @@
     <ControlTheme x:Key="{x:Type u:BreadcrumbItem}" TargetType="u:BreadcrumbItem">
         <Setter Property="Template">
             <ControlTemplate TargetType="u:BreadcrumbItem">
-                <StackPanel Orientation="Horizontal" Background="Transparent">
+                <StackPanel Orientation="Horizontal" Background="{DynamicResource ControlTransparentBrush}">
                     <ContentPresenter
                         Name="PART_IconPresenter"
                         VerticalAlignment="Center"
@@ -58,10 +58,10 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^ /template/ ContentPresenter#PART_IconPresenter">
-            <Setter Property="Margin" Value="0 0 4 0" />
+            <Setter Property="Margin" Value="{DynamicResource BreadcrumbDefaultSeparatorMargin}" />
         </Style>
         <Style Selector="^ /template/ ContentPresenter#Separator">
-            <Setter Property="Margin" Value="4 0" />
+            <Setter Property="Margin" Value="{DynamicResource BreadcrumbDefaultItemMargin}" />
         </Style>
         <Style Selector="^[IsReadOnly=False]">
             <Setter Property="Cursor" Value="Hand" />

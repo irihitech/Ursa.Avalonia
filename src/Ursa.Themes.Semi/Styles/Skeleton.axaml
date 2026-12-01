@@ -9,11 +9,11 @@
                 IterationCount="Infinite"
                 Easing="CubicEaseInOut"
                 PlaybackDirection="Alternate"
-                Duration="0:0:1.4">
-                <KeyFrame Cue="0%">
+                Duration="{StaticResource ControlMotionShimmerDuration}">
+                <KeyFrame Cue="{StaticResource ControlMotionStartCue}">
                     <Setter Property="Background" Value="{DynamicResource SkeletonStartAnimationBackground}" />
                 </KeyFrame>
-                <KeyFrame Cue="100%">
+                <KeyFrame Cue="{StaticResource ControlMotionEndCue}">
                     <Setter Property="Background" Value="{DynamicResource SkeletonEndAnimationBackground}" />
                 </KeyFrame>
             </Animation>

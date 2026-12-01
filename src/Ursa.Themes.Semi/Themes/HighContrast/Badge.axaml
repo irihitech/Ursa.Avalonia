@@ -1,9 +1,44 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="BadgeBorderBrush" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="BadgeForeground" ResourceKey="SemiColorWindow" />
-    <StaticResource x:Key="BadgeContentForeground" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="BadgePrimaryBadgeBackground" ResourceKey="SemiColorHotlight" />
-    <StaticResource x:Key="BadgeLightPrimaryBadgeForeground" ResourceKey="SemiColorHotlight" />
-    <StaticResource x:Key="BadgeInvertedBadgeBackground" ResourceKey="SemiColorWindow" />
-    <StaticResource x:Key="BadgeInvertedPrimaryBadgeForeground" ResourceKey="SemiColorWindowText" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:common="clr-namespace:Ursa.Common;assembly=Ursa"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="BadgeBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindow}" />
+    <StaticResource x:Key="BadgeContentForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BadgePrimaryBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeLightPrimaryBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeInvertedBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindow}" />
+    <StaticResource x:Key="BadgeInvertedPrimaryBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BadgeBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <common:CornerPosition x:Key="BadgeCornerPosition">TopRight</common:CornerPosition>
+    <CornerRadius x:Key="BadgeCornerRadius">100</CornerRadius>
+    <StaticResource x:Key="BadgeDangerBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="BadgeDotHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
+    <StaticResource x:Key="BadgeDotWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
+    <StaticResource x:Key="BadgeFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeSmall}" />
+    <StaticResource x:Key="BadgeInvertedDangerBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeInvertedSecondaryBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeInvertedSuccessBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeInvertedTertiaryBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeInvertedWarningBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeLightDangerBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BadgeLightDangerBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeLightPrimaryBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BadgeLightSecondaryBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BadgeLightSecondaryBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeLightSuccessBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BadgeLightSuccessBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeLightTertiaryBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BadgeLightTertiaryBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="BadgeLightWarningBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BadgeLightWarningBadgeForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <x:Double x:Key="BadgeMinHeight">18</x:Double>
+    <x:Double x:Key="BadgeMinWidth">18</x:Double>
+    <iri:ThicknessMixerExtension x:Key="BadgePadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <StaticResource x:Key="BadgeSecondaryBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="BadgeSuccessBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="BadgeTertiaryBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="BadgeWarningBadgeBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
 </ResourceDictionary>

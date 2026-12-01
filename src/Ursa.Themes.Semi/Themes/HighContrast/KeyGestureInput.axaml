@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="KeyGestureInputBackgroundSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingExtraTight}" />
+    <iri:ThicknessMixerExtension x:Key="KeyGestureInputPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+</ResourceDictionary>

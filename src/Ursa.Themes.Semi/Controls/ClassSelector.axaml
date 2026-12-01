@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <u:ClassSelector Width="300">
+        <u:ClassSelector Width="{DynamicResource DesignPreviewStandardWidth}">
             <u:ClassSelectorGroup Header="Size">
                 <u:ClassSelectorItem ClassName="Small" Content="Small" />
                 <u:ClassSelectorItem ClassName="Large" Content="Large" />
@@ -29,12 +29,12 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate TargetType="u:ClassSelectorGroup">
-                <StackPanel Margin="0 4">
+                <StackPanel Margin="{DynamicResource ClassSelectorStackPanelMargin}">
                     <ContentPresenter
-                        Margin="12 4"
+                        Margin="{DynamicResource ClassSelectorContentPresenterMargin}"
                         Content="{TemplateBinding Header}"
                         ContentTemplate="{TemplateBinding HeaderTemplate}"
-                        FontWeight="SemiBold"
+                        FontWeight="{DynamicResource ClassSelectorHeaderFontWeight}"
                         IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
                 </StackPanel>
@@ -43,11 +43,11 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type u:ClassSelectorItem}" TargetType="u:ClassSelectorItem">
-        <Setter Property="Padding" Value="12 8" />
+        <Setter Property="Padding" Value="{DynamicResource ComboBoxItemDefaultPadding}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackground}" />
         <Setter Property="Template">
@@ -63,10 +63,10 @@
                             Name="CheckGlyph"
                             Width="{DynamicResource CheckBoxBoxGlyphWidth}"
                             Height="{DynamicResource CheckBoxBoxGlyphHeight}"
-                            Margin="0 0 8 0"
+                            Margin="{DynamicResource SelectionIndicatorMargin}"
                             VerticalAlignment="Center"
-                            Data="{DynamicResource SemiIconTick}"
-                            Opacity="0"
+                            Data="{DynamicResource MenuCheckGlyph}"
+                            Opacity="{DynamicResource ControlHiddenOpacity}"
                             Theme="{DynamicResource InnerPathIcon}" />
                         <ContentPresenter
                             Grid.Column="1"
@@ -89,7 +89,7 @@
             <Setter Property="Background" Value="{DynamicResource ComboBoxItemPressedBackground}" />
         </Style>
         <Style Selector="^:selected /template/ PathIcon#CheckGlyph">
-            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Opacity" Value="{DynamicResource ControlVisibleOpacity}" />
         </Style>
         <Style Selector="^:disabled">
             <Setter Property="Foreground" Value="{DynamicResource ListBoxItemDisabledForeground}" />

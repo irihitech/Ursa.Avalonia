@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <StackPanel Margin="20">
+        <StackPanel Margin="{DynamicResource DesignPreviewOuterMargin}">
             <u:PaginationButton Page="3" />
         </StackPanel>
     </Design.PreviewWith>
@@ -26,15 +26,15 @@
                     </u:PaginationButton>
                     <StackPanel IsVisible="{TemplateBinding ShowQuickJump}" Orientation="Horizontal">
                         <TextBlock
-                            Margin="4,0"
+                            Margin="{DynamicResource PaginationQuickJumpLabelMargin}"
                             VerticalAlignment="Center"
                             Text="{DynamicResource STRING_PAGINATION_JUMP_TO}" />
                         <u:NumericIntUpDown
                             x:Name="{x:Static u:Pagination.PART_QuickJumpInput}"
-                            Width="50"
+                            Width="{DynamicResource PaginationQuickJumpInputWidth}"
                             ShowButtonSpinner="False" />
                         <TextBlock
-                            Margin="4,0"
+                            Margin="{DynamicResource PaginationQuickJumpLabelMargin}"
                             VerticalAlignment="Center"
                             Text="{DynamicResource STRING_PAGINATION_PAGE}" />
                     </StackPanel>
@@ -78,7 +78,7 @@
                             Text="{TemplateBinding CurrentPage}" />
                         <TextBlock
                             Grid.Column="1"
-                            Margin="8,0"
+                            Margin="{DynamicResource PaginationPageSizeLabelMargin}"
                             VerticalAlignment="Center"
                             Text="/" />
                         <SelectableTextBlock
@@ -105,20 +105,20 @@
 
     <ControlTheme x:Key="{x:Type u:PaginationButton}" TargetType="u:PaginationButton">
         <Setter Property="Content" Value="{Binding $self.Page}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="MinWidth" Value="32" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
+        <Setter Property="MinWidth" Value="{DynamicResource PaginationButtonMinWidth}" />
+        <Setter Property="MinHeight" Value="{DynamicResource PaginationButtonMinHeight}" />
         <Setter Property="Background" Value="{DynamicResource PaginationButtonDefaultBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource PaginationButtonDefaultForeground}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:PaginationButton">
                 <Border
-                    Padding="4"
+                    Padding="{DynamicResource PaginationBorderPadding}"
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="1"
-                    CornerRadius="3">
+                    BorderThickness="{DynamicResource PaginationBorderBorderThickness}"
+                    CornerRadius="{DynamicResource ButtonCornerRadius}">
                     <ContentPresenter
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"

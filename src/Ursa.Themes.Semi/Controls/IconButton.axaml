@@ -1,16 +1,16 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:converters="using:Ursa.Themes.Semi.Converters">
     <Design.PreviewWith>
         <ThemeVariantScope RequestedThemeVariant="Dark">
-            <StackPanel Spacing="16" Background="{DynamicResource SemiColorBackground0}">
+            <StackPanel Spacing="{DynamicResource DesignPreviewSectionSpacing}" Background="{DynamicResource ContentPageBackground}">
                 <Control.Styles>
                     <Style Selector="Label">
                         <Setter Property="Classes.Tertiary" Value="True" />
                         <Setter Property="VerticalAlignment" Value="Center" />
-                        <Setter Property="MinWidth" Value="140" />
+                        <Setter Property="MinWidth" Value="{DynamicResource DesignPreviewButtonMinWidth}" />
                     </Style>
                     <Style Selector="u|IconButton">
                         <Setter Property="Icon" Value="👍" />
@@ -18,7 +18,7 @@
                         <Setter Property="IsLoading" Value="False" />
                     </Style>
                 </Control.Styles>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="" />
                     <u:IconButton Content="Default" />
                     <u:IconButton Content="Primary" Classes="Primary" />
@@ -29,7 +29,7 @@
                     <u:IconButton Content="Danger" Classes="Danger" />
                     <u:IconButton Content="Disabled" Classes="Danger" IsEnabled="False" />
                 </WrapPanel>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="Solid" />
                     <u:IconButton Content="Default" Theme="{DynamicResource SolidIconButton}" />
                     <u:IconButton Content="Primary" Classes="Primary" Theme="{DynamicResource SolidIconButton}" />
@@ -40,7 +40,7 @@
                     <u:IconButton Content="Danger" Classes="Danger" Theme="{DynamicResource SolidIconButton}" />
                     <u:IconButton Content="Disabled" Classes="Danger" Theme="{DynamicResource SolidIconButton}" IsEnabled="False" />
                 </WrapPanel>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="Outline" />
                     <u:IconButton Content="Default" Theme="{DynamicResource OutlineIconButton}" />
                     <u:IconButton Content="Primary" Classes="Primary" Theme="{DynamicResource OutlineIconButton}" />
@@ -51,7 +51,7 @@
                     <u:IconButton Content="Danger" Classes="Danger" Theme="{DynamicResource OutlineIconButton}" />
                     <u:IconButton Content="Disabled" Classes="Danger" Theme="{DynamicResource OutlineIconButton}" IsEnabled="False" />
                 </WrapPanel>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="Borderless" />
                     <u:IconButton Content="Default" Theme="{DynamicResource BorderlessIconButton}" />
                     <u:IconButton Content="Primary" Classes="Primary" Theme="{DynamicResource BorderlessIconButton}" />
@@ -62,7 +62,7 @@
                     <u:IconButton Content="Danger" Classes="Danger" Theme="{DynamicResource BorderlessIconButton}" />
                     <u:IconButton Content="Disabled" Classes="Danger" Theme="{DynamicResource BorderlessIconButton}" IsEnabled="False" />
                 </WrapPanel>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="Colorful" />
                     <u:IconButton Content="Default" Classes="Colorful" />
                     <u:IconButton Content="Primary" Classes="Colorful Primary" />
@@ -73,7 +73,7 @@
                     <u:IconButton Content="Danger" Classes="Colorful Danger" />
                     <u:IconButton Content="Disabled" Classes="Colorful Primary" IsEnabled="False" />
                 </WrapPanel>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="Colorful Solid" />
                     <u:IconButton Content="Default" Classes="Colorful" Theme="{DynamicResource SolidIconButton}" />
                     <u:IconButton Content="Primary" Classes="Colorful Primary" Theme="{DynamicResource SolidIconButton}" />
@@ -84,7 +84,7 @@
                     <u:IconButton Content="Danger" Classes="Colorful Danger" Theme="{DynamicResource SolidIconButton}" />
                     <u:IconButton Content="Disabled" Classes="Colorful Primary" Theme="{DynamicResource SolidIconButton}" IsEnabled="False" />
                 </WrapPanel>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="Colorful Outline" />
                     <u:IconButton Content="Default" Classes="Colorful" Theme="{DynamicResource OutlineIconButton}" />
                     <u:IconButton Content="Primary" Classes="Colorful Primary" Theme="{DynamicResource OutlineIconButton}" />
@@ -95,7 +95,7 @@
                     <u:IconButton Content="Danger" Classes="Colorful Danger" Theme="{DynamicResource OutlineIconButton}" />
                     <u:IconButton Content="Disabled" Classes="Colorful Primary" Theme="{DynamicResource OutlineIconButton}" IsEnabled="False" />
                 </WrapPanel>
-                <WrapPanel ItemSpacing="16">
+                <WrapPanel ItemSpacing="{DynamicResource DesignPreviewSectionSpacing}">
                     <Label Content="Colorful Borderless" />
                     <u:IconButton Content="Default" Classes="Colorful" Theme="{DynamicResource BorderlessIconButton}" />
                     <u:IconButton Content="Primary" Classes="Colorful Primary" Theme="{DynamicResource BorderlessIconButton}" />
@@ -180,7 +180,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="FontSize" Value="{DynamicResource ButtonDefaultFontSize}" />
         <Setter Property="FontWeight" Value="{DynamicResource ButtonDefaultFontWeight}" />
-        <Setter Property="RenderTransform" Value="none" />
+        <Setter Property="RenderTransform" Value="{DynamicResource IconButtonRestingTransform}" />
         <Setter Property="BackgroundSizing" Value="OuterBorderEdge" />
         <Setter Property="Cursor" Value="Hand" />
 
@@ -262,7 +262,7 @@
 
         <Style Selector="^:empty-content">
             <Setter Property="MinWidth" Value="{Binding $self.MinHeight}" />
-            <Setter Property="Padding" Value="0" />
+            <Setter Property="Padding" Value="{DynamicResource ControlEmptyInsets}" />
         </Style>
     </ControlTheme>
 

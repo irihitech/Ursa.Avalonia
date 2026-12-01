@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
@@ -11,7 +11,7 @@
                 <Panel>
                     <Border
                         Name="PART_RootBorder"
-                        MinHeight="30"
+                        MinHeight="{DynamicResource MultiAutoCompleteBoxRootBorderMinHeight}"
                         VerticalAlignment="Stretch"
                         Background="{DynamicResource TextBoxDefaultBackground}"
                         BorderBrush="{DynamicResource TextBoxDefaultBorderBrush}"
@@ -19,7 +19,7 @@
                         <Grid ColumnDefinitions="Auto, *, Auto">
                             <ContentPresenter
                                 Grid.Column="0"
-                                Margin="8,0,0,0"
+                                Margin="{DynamicResource MultiAutoCompleteBoxRootBorderMargin}"
                                 VerticalAlignment="Center"
                                 Content="{TemplateBinding InnerLeftContent}"
                                 Foreground="{DynamicResource TextBoxInnerForeground}"
@@ -29,7 +29,7 @@
                             <u:MultiComboBoxSelectedItemList
                                 Name="{x:Static u:MultiAutoCompleteBox.PART_SelectedItemsControl}"
                                 Grid.Column="1"
-                                Margin="8,0,0,0"
+                                Margin="{DynamicResource MultiAutoCompleteBoxSelectedItemsControlMargin}"
                                 VerticalAlignment="Center"
                                 ItemTemplate="{TemplateBinding SelectedItemTemplate}"
                                 ItemsSource="{TemplateBinding SelectedItems}"
@@ -39,7 +39,7 @@
                                         <u:WrapPanelWithTrailingItem>
                                             <u:WrapPanelWithTrailingItem.TrailingItem>
                                                 <TextBox
-                                                    MinWidth="24"
+                                                    MinWidth="{DynamicResource MultiAutoCompleteBoxSelectedItemsControlMinWidth}"
                                                     VerticalAlignment="Center"
                                                     Theme="{DynamicResource TagInputTextBoxTheme}" />
                                             </u:WrapPanelWithTrailingItem.TrailingItem>
@@ -49,7 +49,7 @@
                             </u:MultiComboBoxSelectedItemList>
                             <ContentPresenter
                                 Grid.Column="2"
-                                Margin="8,0"
+                                Margin="{DynamicResource MultiAutoCompleteBoxRootBorderContentPresenterMargin}"
                                 VerticalAlignment="Center"
                                 Content="{TemplateBinding InnerRightContent}"
                                 Foreground="{DynamicResource TextBoxInnerForeground}"

@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
@@ -77,7 +77,7 @@
     <ControlTheme x:Key="{x:Type u:IconDropDownButton}" TargetType="u:IconDropDownButton" BasedOn="{StaticResource BaseIconButton}">
         <Setter Property="Template" Value="{StaticResource IconDropDownButtonTemplate}" />
         <Style Selector="^:empty-content">
-            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinWidth" Value="{DynamicResource IconDropDownButtonMinWidth}" />
             <Setter Property="Padding" Value="{DynamicResource ButtonDefaultPadding}" />
         </Style>
     </ControlTheme>

@@ -4,7 +4,7 @@
     xmlns:u="https://irihi.tech/ursa"
     xmlns:converters="using:Ursa.Converters">
     <Design.PreviewWith>
-        <StackPanel Orientation="Horizontal" Margin="20" Width="300" Spacing="10">
+        <StackPanel Orientation="Horizontal" Margin="{DynamicResource DesignPreviewOuterMargin}" Width="{DynamicResource DesignPreviewStandardWidth}" Spacing="{DynamicResource DesignPreviewRowSpacing}">
             <u:Badge Header="5">
                 <u:Avatar Classes="Square Blue" Content="BM" />
             </u:Badge>
@@ -64,7 +64,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        RenderTransformOrigin=".5,.5"
+                        RenderTransformOrigin="{StaticResource BadgeTransformOrigin}"
                         Theme="{TemplateBinding BadgeTheme}"
                         UseLayoutRounding="False">
                         <Border.IsVisible>
@@ -95,7 +95,7 @@
         </Setter>
 
         <Style Selector="^[Dot=True] /template/ Border#PART_BadgeContainer">
-            <Setter Property="Padding" Value="0" />
+            <Setter Property="Padding" Value="{DynamicResource ControlEmptyInsets}" />
             <Setter Property="MinWidth" Value="{DynamicResource BadgeDotWidth}" />
             <Setter Property="MinHeight" Value="{DynamicResource BadgeDotHeight}" />
         </Style>

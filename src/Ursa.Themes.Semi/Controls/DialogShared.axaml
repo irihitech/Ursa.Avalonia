@@ -1,8 +1,8 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Design.PreviewWith>
-        <StackPanel Orientation="Horizontal" Margin="20">
+        <StackPanel Orientation="Horizontal" Margin="{DynamicResource DesignPreviewOuterMargin}">
             <Button Theme="{DynamicResource CloseButton}" />
             <Button Theme="{DynamicResource OverlayCloseButton}" />
         </StackPanel>
@@ -12,9 +12,9 @@
         x:Key="OverlayCloseButton"
         BasedOn="{StaticResource CaptionButton}"
         TargetType="Button">
-        <Setter Property="Height" Value="24" />
-        <Setter Property="Width" Value="24" />
-        <Setter Property="Content" Value="{StaticResource SemiIconClose}" />
+        <Setter Property="Height" Value="{DynamicResource DialogCloseButtonSize}" />
+        <Setter Property="Width" Value="{DynamicResource DialogCloseButtonSize}" />
+        <Setter Property="Content" Value="{StaticResource WindowCloseIconGlyph}" />
     </ControlTheme>
 
     <ControlTheme

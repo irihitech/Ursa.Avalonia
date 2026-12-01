@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <StackPanel Width="100" Spacing="20">
+        <StackPanel Width="{DynamicResource DesignPreviewNarrowWidth}" Spacing="{DynamicResource DesignPreviewGroupSpacing}">
             <u:Timeline>
                 <u:TimelineItem Content="Hello" />
                 <u:TimelineItem Content="World" />
@@ -39,22 +39,22 @@
                         RowDefinitions="Auto, *">
                         <Panel Grid.Row="0" Name="{x:Static u:TimelineItem.PART_Icon}">
                             <ContentPresenter
-                                Margin="8"
+                                Margin="{DynamicResource TimelineContentMargin}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Content="{TemplateBinding Icon}"
                                 ContentTemplate="{TemplateBinding IconTemplate}" />
                             <Ellipse
                                 Name="PART_DefaultIcon"
-                                Width="12"
-                                Height="12"
-                                Margin="8"
+                                Width="{DynamicResource TimelineDefaultIconSize}"
+                                Height="{DynamicResource TimelineDefaultIconSize}"
+                                Margin="{DynamicResource TimelineContentMargin}"
                                 IsVisible="False"
-                                Fill="Gray" />
+                                Fill="{DynamicResource TimelineDefaultIconFill}" />
                         </Panel>
                         <Rectangle
                             Grid.Row="1"
-                            Width="2"
+                            Width="{DynamicResource TimelineIconAxisRootWidth}"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Stretch"
                             Classes="end"
@@ -64,28 +64,28 @@
                         Name="{x:Static u:TimelineItem.PART_Header}"
                         Grid.Row="0"
                         Grid.Column="2"
-                        Margin="8,4"
+                        Margin="{DynamicResource TimelineHeaderMargin}"
                         VerticalAlignment="Top"
                         Content="{TemplateBinding Header}"
                         ContentTemplate="{TemplateBinding HeaderTemplate}"
-                        FontSize="14"
+                        FontSize="{DynamicResource DefaultFontSize}"
                         Foreground="{DynamicResource TimelineHeaderForeground}" />
                     <ContentPresenter
                         Name="{x:Static u:TimelineItem.PART_Content}"
                         Grid.Row="1"
                         Grid.Column="2"
-                        Margin="8,2"
+                        Margin="{DynamicResource TimelineDetailMargin}"
                         VerticalAlignment="Top"
                         Content="{TemplateBinding Content}"
                         ContentTemplate="{TemplateBinding ContentTemplate}"
-                        TextElement.FontSize="12" />
+                        TextElement.FontSize="{DynamicResource TimelineContentTextElementFontSize}" />
                     <TextBlock
                         Name="{x:Static u:TimelineItem.PART_Time}"
                         Grid.Row="0"
                         Grid.Column="0"
-                        Margin="8,2"
+                        Margin="{DynamicResource TimelineDetailMargin}"
                         VerticalAlignment="Top"
-                        FontSize="12"
+                        FontSize="{DynamicResource TimelineTimeFontSize}"
                         TextWrapping="Wrap">
                         <TextBlock.Text>
                             <MultiBinding Converter="{StaticResource FormatConverter}">
@@ -98,7 +98,7 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:last /template/ Rectangle.end">
-            <Setter Property="Fill" Value="Transparent" />
+            <Setter Property="Fill" Value="{DynamicResource ControlTransparentBrush}" />
         </Style>
         <Style Selector="^ /template/ TextBlock#PART_Time">
             <Setter Property="Foreground" Value="{DynamicResource TextBlockTertiaryForeground}" />
@@ -142,7 +142,7 @@
                 <Setter Property="Grid.Column" Value="2" />
                 <Setter Property="TextAlignment" Value="Left" />
                 <Setter Property="HorizontalAlignment" Value="Left" />
-                <Setter Property="Margin" Value="8 2 8 12" />
+                <Setter Property="Margin" Value="{DynamicResource TimelineDescriptionMargin}" />
             </Style>
         </Style>
         <Style Selector="^:all-right">
@@ -163,7 +163,7 @@
                 <Setter Property="Grid.Column" Value="0" />
                 <Setter Property="TextAlignment" Value="Right" />
                 <Setter Property="HorizontalAlignment" Value="Right" />
-                <Setter Property="Margin" Value="8 2 8 12" />
+                <Setter Property="Margin" Value="{DynamicResource TimelineDescriptionMargin}" />
             </Style>
         </Style>
         <Style Selector="^:separate">
@@ -178,7 +178,7 @@
                 <Setter Property="Grid.Column" Value="2" />
                 <Setter Property="HorizontalContentAlignment" Value="Left" />
                 <Setter Property="HorizontalAlignment" Value="Left" />
-                <Setter Property="Margin" Value="8 2 8 12" />
+                <Setter Property="Margin" Value="{DynamicResource TimelineDescriptionMargin}" />
             </Style>
             <Style Selector="^ /template/ TextBlock#PART_Time">
                 <Setter Property="Grid.Row" Value="0" />

@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <StackPanel Margin="20">
+        <StackPanel Margin="{DynamicResource DesignPreviewOuterMargin}">
             <TextBlock Text="Hello World" />
         </StackPanel>
     </Design.PreviewWith>
@@ -55,7 +55,7 @@
                         <TextPresenter
                             Name="{x:Static u:IPv4Box.PART_FirstTextPresenter}"
                             Grid.Column="0"
-                            MinWidth="8"
+                            MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                             VerticalAlignment="Center"
                             CaretBrush="{TemplateBinding CaretBrush}"
                             Cursor="IBeam"
@@ -64,14 +64,14 @@
                             TextAlignment="{TemplateBinding TextAlignment}" />
                         <TextBlock
                             Grid.Column="1"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Focusable="False"
                             Text="." />
                         <TextPresenter
                             Name="{x:Static u:IPv4Box.PART_SecondTextPresenter}"
                             Grid.Column="2"
-                            MinWidth="8"
+                            MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                             VerticalAlignment="Center"
                             CaretBrush="{TemplateBinding CaretBrush}"
                             Cursor="IBeam"
@@ -80,13 +80,13 @@
                             TextAlignment="{TemplateBinding TextAlignment}" />
                         <TextBlock
                             Grid.Column="3"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Text="." />
                         <TextPresenter
                             Name="{x:Static u:IPv4Box.PART_ThirdTextPresenter}"
                             Grid.Column="4"
-                            MinWidth="8"
+                            MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                             VerticalAlignment="Center"
                             CaretBrush="{TemplateBinding CaretBrush}"
                             Cursor="IBeam"
@@ -95,13 +95,13 @@
                             TextAlignment="{TemplateBinding TextAlignment}" />
                         <TextBlock
                             Grid.Column="5"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Text="." />
                         <TextPresenter
                             Name="{x:Static u:IPv4Box.PART_FourthTextPresenter}"
                             Grid.Column="6"
-                            MinWidth="8"
+                            MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                             VerticalAlignment="Center"
                             CaretBrush="{TemplateBinding CaretBrush}"
                             Cursor="IBeam"

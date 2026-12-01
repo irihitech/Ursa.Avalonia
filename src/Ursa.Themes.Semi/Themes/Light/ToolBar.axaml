@@ -1,4 +1,29 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ToolBarHeaderForeground" ResourceKey="SemiColorText2" />
-    <StaticResource x:Key="ToolBarSeparatorForeground" ResourceKey="SemiColorBorder" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="ToolBarHeaderForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
+    <StaticResource x:Key="ToolBarSeparatorForeground" ResourceKey="{x:Static semi:SemiTokens.ColorBorder}" />
+    <iri:CornerRadiusMixerExtension x:Key="ToolBarBackgroundBorderCornerRadius"
+        TopLeft="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        TopRight="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        BottomRight="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        BottomLeft="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <StaticResource x:Key="ToolBarCompactButtonPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessSuperTight}" />
+    <StreamGeometry x:Key="ToolBarHorizontalMoreGlyph">M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z</StreamGeometry>
+    <StaticResource x:Key="ToolBarIconSize" ResourceKey="{x:Static semi:SemiTokens.WidthIconSmall}" />
+    <iri:ThicknessMixerExtension x:Key="ToolBarItemMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <iri:ThicknessMixerExtension x:Key="ToolBarItemPadding"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <StaticResource x:Key="ToolBarSeparatorMargin" ResourceKey="{x:Static semi:SemiTokens.ThicknessExtraTight}" />
+    <StaticResource x:Key="ToolBarSeparatorThickness" ResourceKey="{x:Static semi:SemiTokens.BorderSpacingControl}" />
+    <iri:ThicknessMixerExtension x:Key="ToolBarVerticalHeaderMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <iri:ThicknessMixerExtension x:Key="ToolBarVerticalItemPadding"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <StreamGeometry x:Key="ToolBarVerticalMoreGlyph">M16,12A2,2 0 0,1 18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14A2,2 0 0,1 16,12M10,12A2,2 0 0,1 12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12M4,12A2,2 0 0,1 6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14A2,2 0 0,1 4,12Z</StreamGeometry>
 </ResourceDictionary>

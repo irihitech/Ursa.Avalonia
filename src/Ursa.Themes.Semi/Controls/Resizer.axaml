@@ -4,7 +4,7 @@
     xmlns:u="https://irihi.tech/ursa"
     xmlns:iri="https://irihi.tech/shared">
     <ControlTheme x:Key="{x:Type u:WindowResizerThumb}" TargetType="u:WindowResizerThumb">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:WindowResizerThumb">
                 <iri:PureRectangle
@@ -16,7 +16,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type u:DialogResizerThumb}" TargetType="u:DialogResizerThumb">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:DialogResizerThumb">
                 <Panel>

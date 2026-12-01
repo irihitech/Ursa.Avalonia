@@ -1,0 +1,37 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:transform="using:Avalonia.Media.Transformation">
+    <RelativePoint x:Key="BadgeTransformOrigin">.5,.5</RelativePoint>
+    <Cue x:Key="ControlMotionEndCue">100%</Cue>
+    <x:TimeSpan x:Key="ControlMotionFastDelay">00:00:00.100</x:TimeSpan>
+    <x:TimeSpan x:Key="ControlMotionFastDuration">00:00:00.100</x:TimeSpan>
+    <x:TimeSpan x:Key="ControlMotionLongDuration">00:00:00.250</x:TimeSpan>
+    <Cue x:Key="ControlMotionOvershootCue">70%</Cue>
+    <x:TimeSpan x:Key="ControlMotionShimmerDuration">00:00:01.400</x:TimeSpan>
+    <x:TimeSpan x:Key="ControlMotionShortDuration">00:00:00.150</x:TimeSpan>
+    <x:TimeSpan x:Key="ControlMotionSlowDuration">00:00:00.300</x:TimeSpan>
+    <x:TimeSpan x:Key="ControlMotionSpinDuration">00:00:00.600</x:TimeSpan>
+    <x:TimeSpan x:Key="ControlMotionStandardDuration">00:00:00.200</x:TimeSpan>
+    <Cue x:Key="ControlMotionStartCue">0%</Cue>
+    <x:Double x:Key="LoadingRotationEndAngle">360</x:Double>
+    <x:Double x:Key="LoadingRotationStartAngle">0</x:Double>
+    <RelativePoint x:Key="NavigationItemsTransformOrigin">0.5,0</RelativePoint>
+    <x:Double x:Key="NotificationCollapsedScaleY">0</x:Double>
+    <x:Double x:Key="NotificationExpandedScaleY">1</x:Double>
+    <KeySpline x:Key="NotificationMotionEnterSpline">0.62,0.63,0,1.13</KeySpline>
+    <KeySpline x:Key="NotificationMotionExitSpline">0.22,0.57,0.02,1.2</KeySpline>
+    <x:Double x:Key="NotificationNegativeTranslateX">-500</x:Double>
+    <x:Double x:Key="NotificationNegativeTranslateY">-100</x:Double>
+    <x:Double x:Key="NotificationPositiveTranslateX">500</x:Double>
+    <x:Double x:Key="NotificationPositiveTranslateY">100</x:Double>
+    <x:Double x:Key="NotificationRestingTranslateX">0</x:Double>
+    <x:Double x:Key="NotificationRestingTranslateY">0</x:Double>
+    <RelativePoint x:Key="SettingsCardChevronTransformOrigin">50%,50%</RelativePoint>
+    <transform:TransformOperations x:Key="DialogRestingTransform">scale(1.0)</transform:TransformOperations>
+    <transform:TransformOperations x:Key="NavMenuCollapsedLayoutTransform">scale(1,0.001)</transform:TransformOperations>
+    <transform:TransformOperations x:Key="IconHalfTurnTransform">rotate(180deg)</transform:TransformOperations>
+    <transform:TransformOperations x:Key="IconQuarterTurnTransform">rotate(90deg)</transform:TransformOperations>
+    <transform:TransformOperations x:Key="RatingPointerOverTransform">scale(1.1)</transform:TransformOperations>
+    <transform:TransformOperations x:Key="IconThreeQuarterTurnTransform">rotate(270deg)</transform:TransformOperations>
+    <transform:TransformOperations x:Key="SettingsCardExpandedChevronTransform">rotate(-180deg)</transform:TransformOperations>
+    <transform:TransformOperations x:Key="IconButtonRestingTransform">none</transform:TransformOperations>
+</ResourceDictionary>

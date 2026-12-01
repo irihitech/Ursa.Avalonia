@@ -4,12 +4,12 @@
     xmlns:u="https://irihi.tech/ursa"
     xmlns:iri="https://irihi.tech/shared">
     <Design.PreviewWith>
-        <u:TimePickerPresenter Height="300" />
+        <u:TimePickerPresenter Height="{DynamicResource DesignPreviewStandardHeight}" />
     </Design.PreviewWith>
     <ControlTheme x:Key="{x:Type u:TimePickerPresenter}" TargetType="u:TimePickerPresenter">
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="MaxHeight" Value="300" />
+        <Setter Property="MaxHeight" Value="{DynamicResource TimePickerPresenterMaxHeight}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:TimePickerPresenter">
                 <Grid Name="{x:Static u:TimePickerPresenter.PART_PickerContainer}" ColumnDefinitions="*, Auto, *, Auto, *, Auto, *">
@@ -27,17 +27,17 @@
                         VerticalScrollBarVisibility="Hidden">
                         <u:UrsaDateTimeScrollPanel
                             Name="{x:Static u:TimePickerPresenter.PART_HourSelector}"
-                            MinWidth="64"
+                            MinWidth="{DynamicResource TimePickerSelectorMinWidth}"
                             HorizontalAlignment="Left"
-                            ItemHeight="32"
+                            ItemHeight="{DynamicResource TimePickerSelectorItemHeight}"
                             PanelType="Hour"
                             ShouldLoop="True" />
                     </ScrollViewer>
                     <Rectangle
                         Name="{x:Static u:TimePickerPresenter.PART_FirstSeparator}"
                         Grid.Column="1"
-                        Width="0.5"
-                        Margin="0,8"
+                        Width="{DynamicResource TimePickerColumnSeparatorWidth}"
+                        Margin="{DynamicResource TimePickerColumnSeparatorMargin}"
                         VerticalAlignment="Stretch"
                         Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                     <ScrollViewer
@@ -49,16 +49,16 @@
                         VerticalScrollBarVisibility="Hidden">
                         <u:UrsaDateTimeScrollPanel
                             Name="{x:Static u:TimePickerPresenter.PART_MinuteSelector}"
-                            MinWidth="64"
-                            ItemHeight="32"
+                            MinWidth="{DynamicResource TimePickerSelectorMinWidth}"
+                            ItemHeight="{DynamicResource TimePickerSelectorItemHeight}"
                             PanelType="Minute"
                             ShouldLoop="True" />
                     </ScrollViewer>
                     <Rectangle
                         Name="{x:Static u:TimePickerPresenter.PART_SecondSeparator}"
                         Grid.Column="3"
-                        Width="0.5"
-                        Margin="0,8"
+                        Width="{DynamicResource TimePickerColumnSeparatorWidth}"
+                        Margin="{DynamicResource TimePickerColumnSeparatorMargin}"
                         VerticalAlignment="Stretch"
                         Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                     <ScrollViewer
@@ -70,16 +70,16 @@
                         VerticalScrollBarVisibility="Hidden">
                         <u:UrsaDateTimeScrollPanel
                             Name="{x:Static u:TimePickerPresenter.PART_SecondSelector}"
-                            MinWidth="64"
-                            ItemHeight="32"
+                            MinWidth="{DynamicResource TimePickerSelectorMinWidth}"
+                            ItemHeight="{DynamicResource TimePickerSelectorItemHeight}"
                             PanelType="Second"
                             ShouldLoop="True" />
                     </ScrollViewer>
                     <Rectangle
                         Name="{x:Static u:TimePickerPresenter.PART_ThirdSeparator}"
                         Grid.Column="5"
-                        Width="0.5"
-                        Margin="0,8"
+                        Width="{DynamicResource TimePickerColumnSeparatorWidth}"
+                        Margin="{DynamicResource TimePickerColumnSeparatorMargin}"
                         VerticalAlignment="Stretch"
                         Fill="{DynamicResource DateTimePickerSeparatorBackground}" />
                     <ScrollViewer
@@ -91,8 +91,8 @@
                         VerticalScrollBarVisibility="Hidden">
                         <u:UrsaDateTimeScrollPanel
                             Name="{x:Static u:TimePickerPresenter.PART_AmPmSelector}"
-                            MinWidth="64"
-                            ItemHeight="32"
+                            MinWidth="{DynamicResource TimePickerSelectorMinWidth}"
+                            ItemHeight="{DynamicResource TimePickerSelectorItemHeight}"
                             PanelType="TimePeriod" />
                     </ScrollViewer>
                 </Grid>
@@ -106,7 +106,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource TextBoxDefaultBorderBrush}" />
         <Setter Property="BorderThickness" Value="{DynamicResource TextBoxBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource TextBoxDefaultCornerRadius}" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource TextBoxPlaceholderForeground}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:TimePickerBase">
@@ -139,7 +139,7 @@
                             <Button
                                 Name="ClearButton"
                                 Grid.Column="1"
-                                Margin="8,0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 Command="{Binding $parent[iri:IClearControl].Clear}"
                                 Content="{DynamicResource IconButtonClearData}"
                                 Focusable="False"
@@ -148,7 +148,7 @@
                             <PathIcon
                                 Name="PART_Button"
                                 Grid.Column="1"
-                                Margin="8,0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 Data="{DynamicResource TimePickerIconGlyph}"
                                 IsVisible="{Binding !#ClearButton.IsVisible}"
                                 Focusable="False"
@@ -167,24 +167,24 @@
                                     BorderBrush="{DynamicResource ComboBoxPopupBorderBrush}"
                                     BorderThickness="{DynamicResource ComboBoxPopupBorderThickness}"
                                     BoxShadow="{DynamicResource ComboBoxPopupBoxShadow}"
-                                    CornerRadius="6">
+                                    CornerRadius="{DynamicResource ComboBoxPopupBoxCornerRadius}">
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Bottom" IsVisible="{TemplateBinding NeedConfirmation}">
                                             <Button
-                                                Margin="8"
+                                                Margin="{DynamicResource TimePickerPopupMargin}"
                                                 HorizontalAlignment="Right"
                                                 Command="{Binding $parent[u:TimePickerBase].Confirm}"
                                                 Content="{DynamicResource STRING_DATE_TIME_CONFIRM}" />
                                         </StackPanel>
                                         <ContentPresenter
                                             Name="PART_PopupHeader"
-                                            Margin="8,8,8,0"
+                                            Margin="{DynamicResource PickerPopupHeaderMargin}"
                                             Content="{TemplateBinding PopupInnerTopContent}"
                                             DockPanel.Dock="Top"
                                             IsVisible="{TemplateBinding PopupInnerTopContent,Converter={x:Static ObjectConverters.IsNotNull}}" />
                                         <ContentPresenter
                                             Name="PART_PopupFooter"
-                                            Margin="8,0,8,8"
+                                            Margin="{DynamicResource PickerPopupFooterMargin}"
                                             Content="{TemplateBinding PopupInnerBottomContent}"
                                             DockPanel.Dock="Bottom"
                                             IsVisible="{TemplateBinding PopupInnerBottomContent,Converter={x:Static ObjectConverters.IsNotNull}}" />
@@ -222,8 +222,8 @@
                 <Setter Property="Foreground" Value="{DynamicResource CalendarDatePickerDisabledIconForeground}" />
             </Style>
             <Style Selector="^ /template/ TextBox#PART_TextBox">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
         </Style>
 

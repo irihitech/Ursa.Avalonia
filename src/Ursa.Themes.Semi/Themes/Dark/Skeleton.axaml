@@ -1,13 +1,14 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
     <LinearGradientBrush x:Key="SkeletonStartAnimationBackground" StartPoint="0%,100%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#1C1F23" />
-        <GradientStop Offset="0" Color="#2E3238" />
-        <GradientStop Offset="1" Color="#1C1F23" />
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:SemiTokens.Grey0Color}}" />
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:SemiTokens.Grey1Color}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:SemiTokens.Grey0Color}}" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SkeletonEndAnimationBackground" StartPoint="0%,100%" EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="#1C1F23" />
-        <GradientStop Offset="1" Color="#2E3238" />
-        <GradientStop Offset="1" Color="#1C1F23" />
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:SemiTokens.Grey0Color}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:SemiTokens.Grey1Color}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:SemiTokens.Grey0Color}}" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="SkeletonDefaultBackground" Color="#1C1F23" />
+    <StaticResource x:Key="SkeletonDefaultBackground" ResourceKey="{x:Static semi:SemiTokens.Grey0}" />
 </ResourceDictionary>

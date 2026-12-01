@@ -9,7 +9,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource TextBoxDefaultBorderBrush}" />
         <Setter Property="BorderThickness" Value="{DynamicResource TextBoxBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource TextBoxDefaultCornerRadius}" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="MinHeight" Value="{DynamicResource CalendarDatePickerDefaultHeight}" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource TextBoxPlaceholderForeground}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:DateRangePickerBase">
@@ -32,7 +32,7 @@
                                 MinHeight="{TemplateBinding MinHeight}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Background="Transparent"
+                                Background="{DynamicResource ControlTransparentBrush}"
                                 CornerRadius="{TemplateBinding CornerRadius, Converter={iri:CornerRadiusMixerConverter Left}}"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
@@ -50,7 +50,7 @@
                                 MinHeight="{TemplateBinding MinHeight}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Background="Transparent"
+                                Background="{DynamicResource ControlTransparentBrush}"
                                 CornerRadius="{TemplateBinding CornerRadius, Converter={iri:CornerRadiusMixerConverter None}}"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
@@ -61,7 +61,7 @@
                             <Button
                                 Name="ClearButton"
                                 Grid.Column="3"
-                                Margin="8,0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 Command="{Binding $parent[iri:IClearControl].Clear}"
                                 Content="{DynamicResource IconButtonClearData}"
                                 Focusable="False"
@@ -70,7 +70,7 @@
                             <PathIcon
                                 Name="PART_Button"
                                 Grid.Column="3"
-                                Margin="8,0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 Data="{DynamicResource CalendarDatePickerIconGlyph}"
                                 Focusable="False"
                                 IsVisible="{Binding !#ClearButton.IsVisible}"
@@ -79,7 +79,7 @@
                         <Popup
                             Name="{x:Static iri:PartNames.PART_Popup}"
                             OverlayInputPassThroughElement="{Binding #PART_PassThroughElement}"
-                            HorizontalOffset="-4"
+                            HorizontalOffset="{DynamicResource PickerPopupHorizontalOffset}"
                             IsLightDismissEnabled="True"
                             IsOpen="{TemplateBinding IsDropdownOpen,
                                                      Mode=TwoWay}"
@@ -87,7 +87,7 @@
                             PlacementTarget="Background">
                             <Border
                                 Margin="{DynamicResource ComboBoxPopupBorderMargin}"
-                                Padding="8"
+                                Padding="{DynamicResource PickerPopupContentPadding}"
                                 HorizontalAlignment="Stretch"
                                 Background="{DynamicResource ComboBoxPopupBackground}"
                                 BorderBrush="{DynamicResource ComboBoxPopupBorderBrush}"
@@ -106,14 +106,14 @@
                                     -->
                                     <ContentPresenter
                                         Name="PART_PopupHeader"
-                                        Margin="8,8,8,0"
+                                        Margin="{DynamicResource PickerPopupHeaderMargin}"
                                         Content="{TemplateBinding PopupInnerTopContent}"
                                         DockPanel.Dock="Top"
                                         IsVisible="{TemplateBinding PopupInnerTopContent,
                                                                     Converter={x:Static ObjectConverters.IsNotNull}}" />
                                     <ContentPresenter
                                         Name="PART_PopupFooter"
-                                        Margin="8,0,8,8"
+                                        Margin="{DynamicResource PickerPopupFooterMargin}"
                                         Content="{TemplateBinding PopupInnerBottomContent}"
                                         DockPanel.Dock="Bottom"
                                         IsVisible="{TemplateBinding PopupInnerBottomContent,
@@ -122,8 +122,8 @@
                                         <u:DatePickerCalendarView
                                             Name="{x:Static u:DateRangePickerBase.PART_StartCalendar}"
                                             Grid.Column="0"
-                                            Margin="8"
-                                            BorderThickness="0"
+                                            Margin="{DynamicResource PickerCalendarMargin}"
+                                            BorderThickness="{DynamicResource ControlEmptyInsets}"
                                             CornerRadius="{Binding $parent[Border].CornerRadius}"
                                             FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
                                             FontSize="{DynamicResource DefaultFontSize}"
@@ -131,8 +131,8 @@
                                         <u:DatePickerCalendarView
                                             Name="{x:Static u:DateRangePickerBase.PART_EndCalendar}"
                                             Grid.Column="1"
-                                            Margin="8"
-                                            BorderThickness="0"
+                                            Margin="{DynamicResource PickerCalendarMargin}"
+                                            BorderThickness="{DynamicResource ControlEmptyInsets}"
                                             CornerRadius="{Binding $parent[Border].CornerRadius}"
                                             FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
                                             FontSize="{DynamicResource DefaultFontSize}"
@@ -162,8 +162,8 @@
                 <Setter Property="Foreground" Value="{DynamicResource CalendarDatePickerDisabledIconForeground}" />
             </Style>
             <Style Selector="^ /template/ TextBox#PART_TextBox">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
         </Style>
 

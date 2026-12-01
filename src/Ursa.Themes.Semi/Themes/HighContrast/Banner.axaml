@@ -1,6 +1,28 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="BannerInformationBackground" ResourceKey="SemiColorWindow" />
-    <StaticResource x:Key="BannerBorderBrush" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="BannerInformationBorderBrush" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="BannerCloseButtonForeground" ResourceKey="SemiColorWindowText" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="BannerInformationBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindow}" />
+    <StaticResource x:Key="BannerBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BannerInformationBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BannerCloseButtonForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="BannerBorderPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessBaseTight}" />
+    <StaticResource x:Key="BannerBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <iri:ThicknessMixerExtension x:Key="BannerCloseButtonMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <StaticResource x:Key="BannerCloseIconGeometry" ResourceKey="SemiIconClose" />
+    <StaticResource x:Key="BannerContainerSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingSuperTight}" />
+    <StaticResource x:Key="BannerCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusSmall}" />
+    <StaticResource x:Key="BannerErrorBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BannerErrorBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
+    <StaticResource x:Key="BannerErrorIconGeometry" ResourceKey="SemiIconAlertCircle" />
+    <iri:ThicknessMixerExtension x:Key="BannerIconMargin"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <StaticResource x:Key="BannerInformationIconGeometry" ResourceKey="SemiIconInfoCircle" />
+    <StaticResource x:Key="BannerSuccessBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BannerSuccessBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
+    <StaticResource x:Key="BannerSuccessIconGeometry" ResourceKey="SemiIconTickCircle" />
+    <StaticResource x:Key="BannerTitleFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeHeader5}" />
+    <StaticResource x:Key="BannerWarningBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonFace}" />
+    <StaticResource x:Key="BannerWarningBorderBrush" ResourceKey="{x:Static semi:HighContrastTokens.ColorButtonText}" />
+    <StaticResource x:Key="BannerWarningIconGeometry" ResourceKey="SemiIconAlertTriangle" />
 </ResourceDictionary>

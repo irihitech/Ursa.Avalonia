@@ -1,0 +1,28 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <iri:ThicknessMixerExtension x:Key="DescriptionsItemMargin"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <StaticResource x:Key="DescriptionsKeyLargeFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeRegular}" />
+    <iri:ThicknessMixerExtension x:Key="DescriptionsKeyLargeMargin"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <StaticResource x:Key="DescriptionsKeyMediumFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeRegular}" />
+    <iri:ThicknessMixerExtension x:Key="DescriptionsKeyMediumMargin"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <iri:ThicknessMixerExtension x:Key="DescriptionsKeyPadding"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}" />
+    <iri:ThicknessMixerExtension x:Key="DescriptionsKeyPlainMargin"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <StaticResource x:Key="DescriptionsKeySmallFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeSmall}" />
+    <StaticResource x:Key="DescriptionsKeySmallMargin" ResourceKey="{x:Static semi:SemiTokens.ThicknessNone}" />
+    <StaticResource x:Key="DescriptionsKeyTextForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="DescriptionsLineHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingBaseLoose}" />
+    <StaticResource x:Key="DescriptionsValueFontWeight" ResourceKey="{x:Static semi:SemiTokens.FontWeightBold}" />
+    <StaticResource x:Key="DescriptionsValueLargeFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeHeader2}" />
+    <Thickness x:Key="DescriptionsValueLargeMargin">0 0 80 0</Thickness>
+    <StaticResource x:Key="DescriptionsValueMediumFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeHeader4}" />
+    <Thickness x:Key="DescriptionsValueMediumMargin">0 0 60 0</Thickness>
+    <StaticResource x:Key="DescriptionsValueSmallFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeHeader6}" />
+    <Thickness x:Key="DescriptionsValueSmallMargin">0 0 48 0</Thickness>
+    <StaticResource x:Key="DescriptionsValueTextForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+</ResourceDictionary>

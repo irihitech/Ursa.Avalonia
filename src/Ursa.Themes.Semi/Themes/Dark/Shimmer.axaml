@@ -1,4 +1,5 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
     <Color x:Key="ShimmerBaseColor">#9EF9F9F9</Color>
-    <Color x:Key="ShimmerHighlightColor">#F9F9F9</Color>
+    <StaticResource x:Key="ShimmerHighlightColor" ResourceKey="{x:Static semi:SemiTokens.Grey9Color}" />
 </ResourceDictionary>

@@ -12,7 +12,7 @@
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Padding" Value="8 0" />
+        <Setter Property="Padding" Value="{DynamicResource PickerTextPadding}" />
         <Setter Property="MinHeight" Value="{DynamicResource CalendarDatePickerDefaultHeight}" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource TextBoxPlaceholderForeground}" />
         <Setter Property="Template">
@@ -38,9 +38,9 @@
                                 MinHeight="{TemplateBinding MinHeight}"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Background="Transparent"
-                                BorderBrush="Transparent"
-                                BorderThickness="0"
+                                Background="{DynamicResource ControlTransparentBrush}"
+                                BorderBrush="{DynamicResource ControlTransparentBrush}"
+                                BorderThickness="{DynamicResource ControlEmptyInsets}"
                                 CornerRadius="{TemplateBinding CornerRadius}"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
@@ -53,7 +53,7 @@
                             <Button
                                 Name="ClearButton"
                                 Grid.Column="1"
-                                Margin="8 0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 Command="{Binding $parent[iri:IClearControl].Clear}"
                                 Content="{DynamicResource IconButtonClearData}"
                                 Focusable="False"
@@ -62,7 +62,7 @@
                             <PathIcon
                                 Name="PART_Button"
                                 Grid.Column="1"
-                                Margin="8 0"
+                                Margin="{DynamicResource PickerAccessoryMargin}"
                                 IsVisible="{Binding !#ClearButton.IsVisible}"
                                 Data="{DynamicResource DateTimePickerGlyph}"
                                 Focusable="False"
@@ -70,14 +70,14 @@
                             <Popup
                                 Name="PART_Popup"
                                 Grid.Column="0"
-                                HorizontalOffset="-4"
+                                HorizontalOffset="{DynamicResource PickerPopupHorizontalOffset}"
                                 IsLightDismissEnabled="True"
                                 IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsDropdownOpen, Mode=TwoWay}"
                                 Placement="BottomEdgeAlignedLeft"
                                 PlacementTarget="{TemplateBinding}">
                                 <Border
                                     Margin="{DynamicResource ComboBoxPopupBorderMargin}"
-                                    Padding="8"
+                                    Padding="{DynamicResource PickerPopupContentPadding}"
                                     Background="{DynamicResource ComboBoxPopupBackground}"
                                     BorderBrush="{DynamicResource ComboBoxPopupBorderBrush}"
                                     BorderThickness="{DynamicResource ComboBoxPopupBorderThickness}"
@@ -86,7 +86,7 @@
                                     <DockPanel>
                                         <StackPanel DockPanel.Dock="Bottom" IsVisible="{TemplateBinding NeedConfirmation}">
                                             <Button
-                                                Margin="8"
+                                                Margin="{DynamicResource PickerCalendarMargin}"
                                                 HorizontalAlignment="Right"
                                                 Command="{Binding $parent[u:DateTimePickerBase].Confirm}"
                                                 Content="{DynamicResource STRING_DATE_TIME_CONFIRM}" />
@@ -94,7 +94,7 @@
                                         <Grid ColumnDefinitions="*, *">
                                             <u:DatePickerCalendarView
                                                 Name="{x:Static u:DateTimePickerBase.PART_Calendar}"
-                                                BorderThickness="0"
+                                                BorderThickness="{DynamicResource ControlEmptyInsets}"
                                                 CornerRadius="{Binding $parent[Border].CornerRadius}"
                                                 FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
                                                 FontSize="{DynamicResource DefaultFontSize}"
@@ -137,8 +137,8 @@
                 <Setter Property="Foreground" Value="{DynamicResource CalendarDatePickerDisabledIconForeground}" />
             </Style>
             <Style Selector="^ /template/ TextBox#PART_TextBox">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
         </Style>
 

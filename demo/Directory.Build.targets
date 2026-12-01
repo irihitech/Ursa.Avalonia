@@ -1,8 +1,4 @@
 <Project>
-  <PropertyGroup>
-    <AvaloniaVersion>12.1.1</AvaloniaVersion>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Update="Avalonia" VersionOverride="$(AvaloniaVersion)"/>
     <PackageReference Update="Avalonia.Android" VersionOverride="$(AvaloniaVersion)"/>

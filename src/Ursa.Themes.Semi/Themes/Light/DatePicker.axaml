@@ -1,36 +1,71 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
     <!--CalenderDayButton-->
     <SolidColorBrush x:Key="CalenderDayBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalenderDayBorderBrush" Color="Transparent" />
-    <StaticResource x:Key="CalenderDayInRangeBackground" ResourceKey="SemiColorPrimaryLight" />
-    <StaticResource x:Key="CalenderDayTodayBackground" ResourceKey="SemiColorFill0" />
-    <StaticResource x:Key="CalenderDayTodayForeground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="CalenderDayNotCurrentMonthForeground" ResourceKey="SemiColorText2" />
-    <StaticResource x:Key="CalenderDayPointeroverBackground" ResourceKey="SemiColorFill0" />
-    <StaticResource x:Key="CalenderDayPressedBackground" ResourceKey="SemiColorFill1" />
-    <StaticResource x:Key="CalenderDaySelectedBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="CalenderDaySelectedForeground" ResourceKey="SemiColorWhite" />
-    <StaticResource x:Key="CalenderDaySelectedPointeroverBackground" ResourceKey="SemiColorPrimaryPointerover" />
-    <StaticResource x:Key="CalenderDaySelectedPressedBackground" ResourceKey="SemiColorPrimaryActive" />
-    <StaticResource x:Key="CalendarDayInRangeForeground" ResourceKey="SemiColorText0" />
-    <StaticResource x:Key="CalenderDayStartEndDateBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="CalenderDayStartEndDateBorderBrush" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="CalenderDayStartEndDatePointeroverBackground" ResourceKey="SemiColorPrimaryPointerover" />
-    <StaticResource x:Key="CalenderDayStartEndDatePressedBackground" ResourceKey="SemiColorPrimaryActive" />
-    <StaticResource x:Key="CalenderDayStartEndDateInRangeBackground" ResourceKey="SemiColorPrimaryActive" />
-    <StaticResource x:Key="CalenderDayPreviewStartEndDateBackground" ResourceKey="SemiColorPrimaryLightPointerover" />
-    <StaticResource x:Key="CalenderDayPreviewStartEndDatePressedBackground" ResourceKey="SemiColorPrimaryLightActive" />
-    <StaticResource x:Key="CalenderDayBlackoutForeground" ResourceKey="SemiColorDisabledText" />
-    <StaticResource x:Key="CalenderDayBlackoutBackground" ResourceKey="SemiColorDisabledFill" />
-    <StaticResource x:Key="CalenderDayBlackoutTodayBackground" ResourceKey="SemiColorPrimaryDisabled" />
+    <StaticResource x:Key="CalenderDayInRangeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryLight}" />
+    <StaticResource x:Key="CalenderDayTodayBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill0}" />
+    <StaticResource x:Key="CalenderDayTodayForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="CalenderDayNotCurrentMonthForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
+    <StaticResource x:Key="CalenderDayPointeroverBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill0}" />
+    <StaticResource x:Key="CalenderDayPressedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill1}" />
+    <StaticResource x:Key="CalenderDaySelectedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="CalenderDaySelectedForeground" ResourceKey="{x:Static semi:SemiTokens.ColorWhite}" />
+    <StaticResource x:Key="CalenderDaySelectedPointeroverBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryPointerover}" />
+    <StaticResource x:Key="CalenderDaySelectedPressedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryActive}" />
+    <StaticResource x:Key="CalendarDayInRangeForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="CalenderDayStartEndDateBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="CalenderDayStartEndDateBorderBrush" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="CalenderDayStartEndDatePointeroverBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryPointerover}" />
+    <StaticResource x:Key="CalenderDayStartEndDatePressedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryActive}" />
+    <StaticResource x:Key="CalenderDayStartEndDateInRangeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryActive}" />
+    <StaticResource x:Key="CalenderDayPreviewStartEndDateBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryLightPointerover}" />
+    <StaticResource x:Key="CalenderDayPreviewStartEndDatePressedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryLightActive}" />
+    <StaticResource x:Key="CalenderDayBlackoutForeground" ResourceKey="{x:Static semi:SemiTokens.ColorDisabledText}" />
+    <StaticResource x:Key="CalenderDayBlackoutBackground" ResourceKey="{x:Static semi:SemiTokens.ColorDisabledFill}" />
+    <StaticResource x:Key="CalenderDayBlackoutTodayBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryDisabled}" />
     <!--CalenderYearButton-->
     <SolidColorBrush x:Key="CalenderYearBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalenderYearBorderBrush" Color="Transparent" />
-    <StaticResource x:Key="CalenderYearPointeroverBackground" ResourceKey="SemiColorFill0" />
-    <StaticResource x:Key="CalenderYearPressedBackground" ResourceKey="SemiColorFill1" />
-    <StaticResource x:Key="CalenderYearSelectedBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="CalenderYearSelectedForeground" ResourceKey="SemiColorWhite" />
-    <StaticResource x:Key="CalenderYearSelectedPointeroverBackground" ResourceKey="SemiColorPrimaryPointerover" />
+    <StaticResource x:Key="CalenderYearPointeroverBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill0}" />
+    <StaticResource x:Key="CalenderYearPressedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorFill1}" />
+    <StaticResource x:Key="CalenderYearSelectedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="CalenderYearSelectedForeground" ResourceKey="{x:Static semi:SemiTokens.ColorWhite}" />
+    <StaticResource x:Key="CalenderYearSelectedPointeroverBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryPointerover}" />
     <!--CalenderView-->
     <SolidColorBrush x:Key="CalenderViewBackground" Color="Transparent" />
+    <StaticResource x:Key="CalendarViewFastBackwardGlyph" ResourceKey="SemiIconDoubleChevronRight" />
+    <StaticResource x:Key="CalendarViewFastForwardGlyph" ResourceKey="SemiIconDoubleChevronLeft" />
+    <StaticResource x:Key="CalenderDayBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <StaticResource x:Key="CalenderDayCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusSmall}" />
+    <iri:CornerRadiusMixerExtension x:Key="CalenderDayEndDateCornerRadius"
+        TopRight="{StaticResource {x:Static semi:SemiTokens.BorderRadiusSpacingSmall}}"
+        BottomRight="{StaticResource {x:Static semi:SemiTokens.BorderRadiusSpacingSmall}}" />
+    <iri:CornerRadiusMixerExtension x:Key="CalenderDayInRangeCornerRadius"
+        TopLeft="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}"
+        TopRight="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}"
+        BottomRight="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}"
+        BottomLeft="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}" />
+    <iri:ThicknessMixerExtension x:Key="CalenderDayMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}" />
+    <StaticResource x:Key="CalenderDayMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlDefault}" />
+    <StaticResource x:Key="CalenderDayMinWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingExtraLoose}" />
+    <StaticResource x:Key="CalenderDayNoBorderThickness" ResourceKey="{x:Static semi:SemiTokens.ThicknessNone}" />
+    <iri:CornerRadiusMixerExtension x:Key="CalenderDayStartDateCornerRadius"
+        TopLeft="{StaticResource {x:Static semi:SemiTokens.BorderRadiusSpacingSmall}}"
+        BottomLeft="{StaticResource {x:Static semi:SemiTokens.BorderRadiusSpacingSmall}}" />
+    <x:Double x:Key="CalenderViewMinHeight">260</x:Double>
+    <x:Double x:Key="CalenderViewMinWidth">260</x:Double>
+    <StaticResource x:Key="CalenderViewPathIconHeight" ResourceKey="{x:Static semi:SemiTokens.WidthIconSmall}" />
+    <StaticResource x:Key="CalenderViewPathIconWidth" ResourceKey="{x:Static semi:SemiTokens.WidthIconSmall}" />
+    <StaticResource x:Key="CalenderYearBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <StaticResource x:Key="CalenderYearCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusSmall}" />
+    <iri:ThicknessMixerExtension x:Key="CalenderYearMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingSuperTight}}" />
+    <StaticResource x:Key="CalenderYearMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlDefault}" />
+    <StaticResource x:Key="CalenderYearMinWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingExtraLoose}" />
+    <StaticResource x:Key="CalenderYearSelectedBorderThickness" ResourceKey="{x:Static semi:SemiTokens.ThicknessNone}" />
 </ResourceDictionary>

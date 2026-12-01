@@ -1,9 +1,27 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="PaginationButtonDefaultForeground" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="PaginationButtonSelectedForeground" ResourceKey="SemiColorHighlightText" />
-    <StaticResource x:Key="PaginationButtonIconForeground" ResourceKey="SemiColorWindowText" />
-    <StaticResource x:Key="PaginationButtonDefaultBackground" ResourceKey="SemiColorWindow" />
-    <StaticResource x:Key="PaginationButtonPointeroverBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="PaginationButtonPressedBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="PaginationButtonSelectedBackground" ResourceKey="SemiColorHighlight" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="PaginationButtonDefaultForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="PaginationButtonSelectedForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlightText}" />
+    <StaticResource x:Key="PaginationButtonIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <StaticResource x:Key="PaginationButtonDefaultBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindow}" />
+    <StaticResource x:Key="PaginationButtonPointeroverBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="PaginationButtonPressedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="PaginationButtonSelectedBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHighlight}" />
+    <StaticResource x:Key="PaginationBackwardGlyph" ResourceKey="SemiIconChevronLeft" />
+    <StaticResource x:Key="PaginationBorderBorderThickness" ResourceKey="{x:Static semi:SemiTokens.BorderThicknessControl}" />
+    <StaticResource x:Key="PaginationBorderPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessExtraTight}" />
+    <StaticResource x:Key="PaginationButtonMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlDefault}" />
+    <StaticResource x:Key="PaginationButtonMinWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingExtraLoose}" />
+    <StaticResource x:Key="PaginationFastBackwardGlyph" ResourceKey="SemiIconDoubleChevronLeft" />
+    <StaticResource x:Key="PaginationFastForwardGlyph" ResourceKey="SemiIconDoubleChevronRight" />
+    <StaticResource x:Key="PaginationForwardGlyph" ResourceKey="SemiIconChevronRight" />
+    <StaticResource x:Key="PaginationMoreGlyph" ResourceKey="SemiIconMore" />
+    <iri:ThicknessMixerExtension x:Key="PaginationPageSizeLabelMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <x:Double x:Key="PaginationQuickJumpInputWidth">50</x:Double>
+    <iri:ThicknessMixerExtension x:Key="PaginationQuickJumpLabelMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
 </ResourceDictionary>

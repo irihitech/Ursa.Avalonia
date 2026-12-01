@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
@@ -16,43 +16,43 @@
                         MinuteTickForeground="{DynamicResource ClockMinuteTickForeground}" />
                     <UniformGrid Rows="2" IsVisible="{TemplateBinding ShowHourHand}">
                         <Border
-                            Width="16"
+                            Width="{DynamicResource ClockHourHandWidth}"
                             Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Bounds.Width, Converter={x:Static converters:ClockHandLengthConverter.Hour}}"
                             VerticalAlignment="Bottom"
                             Background="{TemplateBinding HandBrush}"
-                            CornerRadius="8" />
+                            CornerRadius="{DynamicResource ClockHourHandCornerRadius}" />
                         <UniformGrid.RenderTransform>
                             <RotateTransform Angle="{Binding HourAngle, RelativeSource={RelativeSource TemplatedParent}}" />
                         </UniformGrid.RenderTransform>
                     </UniformGrid>
                     <UniformGrid Rows="2" IsVisible="{TemplateBinding ShowMinuteHand}">
                         <Border
-                            Width="8"
+                            Width="{DynamicResource ClockMinuteHandWidth}"
                             Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Bounds.Width, Converter={x:Static converters:ClockHandLengthConverter.Minute}}"
                             VerticalAlignment="Bottom"
                             Background="{TemplateBinding HandBrush}"
-                            CornerRadius="4" />
+                            CornerRadius="{DynamicResource ClockMinuteHandCornerRadius}" />
                         <UniformGrid.RenderTransform>
                             <RotateTransform Angle="{Binding MinuteAngle, RelativeSource={RelativeSource TemplatedParent}}" />
                         </UniformGrid.RenderTransform>
                     </UniformGrid>
                     <UniformGrid Rows="2" IsVisible="{TemplateBinding ShowSecondHand}">
                         <Border
-                            Width="4"
+                            Width="{DynamicResource ClockSecondHandWidth}"
                             Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Bounds.Width, Converter={x:Static converters:ClockHandLengthConverter.Second}}"
                             VerticalAlignment="Bottom"
                             Background="{TemplateBinding HandBrush}"
-                            CornerRadius="4" />
+                            CornerRadius="{DynamicResource ClockSecondHandCornerRadius}" />
                         <UniformGrid.RenderTransform>
                             <RotateTransform Angle="{Binding SecondAngle, RelativeSource={RelativeSource TemplatedParent}}" />
                         </UniformGrid.RenderTransform>
                     </UniformGrid>
                     <Ellipse
-                        Width="20"
-                        Height="20"
+                        Width="{DynamicResource ClockHubSize}"
+                        Height="{DynamicResource ClockHubSize}"
                         Fill="{DynamicResource ClockArborFill}"
                         Stroke="{DynamicResource ClockArborStroke}"
-                        StrokeThickness="3" />
+                        StrokeThickness="{DynamicResource ClockHubStrokeThickness}" />
                 </Grid>
             </ControlTemplate>
         </Setter>

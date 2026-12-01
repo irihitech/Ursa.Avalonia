@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="RatingCharacterBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorGrayText}" />
+    <StaticResource x:Key="RatingCharacterForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <Thickness x:Key="RatingCharacterMargin">3 4</Thickness>
+    <StaticResource x:Key="RatingDefaultSize" ResourceKey="{x:Static semi:SemiTokens.SpacingLoose}" />
+    <StaticResource x:Key="RatingSmallSize" ResourceKey="{x:Static semi:SemiTokens.SpacingBase}" />
+    <StaticResource x:Key="RatingStarIconGlyph" ResourceKey="SemiIconStar" />
+</ResourceDictionary>

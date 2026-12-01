@@ -5,7 +5,7 @@
     xmlns:iri="https://irihi.tech/shared"
     xmlns:converters="using:Ursa.Themes.Semi.Converters">
     <Design.PreviewWith>
-        <StackPanel Margin="20">
+        <StackPanel Margin="{DynamicResource DesignPreviewOuterMargin}">
             <u:LoadingIcon Classes="Large" />
         </StackPanel>
     </Design.PreviewWith>
@@ -16,20 +16,20 @@
             <ControlTemplate TargetType="u:LoadingIcon">
                 <Arc
                     Name="PART_Arc"
-                    Width="20"
-                    Height="20"
+                    Width="{DynamicResource LoadingDefaultIconSize}"
+                    Height="{DynamicResource LoadingDefaultIconSize}"
                     IsVisible="{TemplateBinding IsVisible}"
-                    StartAngle="0"
+                    StartAngle="{StaticResource LoadingStartAngle}"
                     StrokeJoin="Round"
                     StrokeLineCap="Round"
-                    StrokeThickness="3"
-                    SweepAngle="300">
+                    StrokeThickness="{DynamicResource LoadingDefaultStrokeThickness}"
+                    SweepAngle="{StaticResource LoadingSweepAngle}">
                     <Arc.Stroke>
-                        <ConicGradientBrush Angle="50">
+                        <ConicGradientBrush Angle="{StaticResource LoadingAngle}">
                             <GradientStops>
-                                <GradientStop Offset="0.4" Color="Transparent" />
-                                <GradientStop Offset="0.8" Color="{Binding Foreground, Converter={converters:BrushToColorConverter}, RelativeSource={RelativeSource TemplatedParent}}" />
-                                <GradientStop Offset="1.0" Color="{Binding Foreground, Converter={converters:BrushToColorConverter}, RelativeSource={RelativeSource TemplatedParent}}" />
+                                <GradientStop Offset="{StaticResource LoadingGradientStartOffset}" Color="{StaticResource ControlTransparentColor}" />
+                                <GradientStop Offset="{StaticResource LoadingGradientMiddleOffset}" Color="{Binding Foreground, Converter={converters:BrushToColorConverter}, RelativeSource={RelativeSource TemplatedParent}}" />
+                                <GradientStop Offset="{StaticResource LoadingGradientEndOffset}" Color="{Binding Foreground, Converter={converters:BrushToColorConverter}, RelativeSource={RelativeSource TemplatedParent}}" />
                             </GradientStops>
                         </ConicGradientBrush>
                     </Arc.Stroke>
@@ -37,23 +37,23 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^.Small /template/ Arc#PART_Arc">
-            <Setter Property="Width" Value="14" />
-            <Setter Property="Height" Value="14" />
-            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Width" Value="{DynamicResource LoadingSmallIconSize}" />
+            <Setter Property="Height" Value="{DynamicResource LoadingSmallIconSize}" />
+            <Setter Property="StrokeThickness" Value="{DynamicResource LoadingSmallStrokeThickness}" />
         </Style>
         <Style Selector="^.Large /template/ Arc#PART_Arc">
-            <Setter Property="Width" Value="32" />
-            <Setter Property="Height" Value="32" />
-            <Setter Property="StrokeThickness" Value="5" />
+            <Setter Property="Width" Value="{DynamicResource LoadingLargeIconSize}" />
+            <Setter Property="Height" Value="{DynamicResource LoadingLargeIconSize}" />
+            <Setter Property="StrokeThickness" Value="{DynamicResource LoadingLargeStrokeThickness}" />
         </Style>
         <Style Selector="^[IsLoading=True] /template/ Arc#PART_Arc">
             <Style.Animations>
-                <Animation IterationCount="Infinite" Duration="0:0:0.6">
-                    <KeyFrame Cue="0%">
-                        <Setter Property="RotateTransform.Angle" Value="0.0" />
+                <Animation IterationCount="Infinite" Duration="{StaticResource ControlMotionSpinDuration}">
+                    <KeyFrame Cue="{StaticResource ControlMotionStartCue}">
+                        <Setter Property="RotateTransform.Angle" Value="{StaticResource LoadingRotationStartAngle}" />
                     </KeyFrame>
-                    <KeyFrame Cue="100%">
-                        <Setter Property="RotateTransform.Angle" Value="360.0" />
+                    <KeyFrame Cue="{StaticResource ControlMotionEndCue}">
+                        <Setter Property="RotateTransform.Angle" Value="{StaticResource LoadingRotationEndAngle}" />
                     </KeyFrame>
                 </Animation>
             </Style.Animations>
@@ -121,7 +121,7 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:loading /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Effect" Value="blur(5)" />
+            <Setter Property="Effect" Value="{DynamicResource LoadingContentBlurEffect}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

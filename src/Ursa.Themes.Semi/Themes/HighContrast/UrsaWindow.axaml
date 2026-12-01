@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="TitleBarMinHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlDefault}" />
+    <StaticResource x:Key="UrsaWindowDefaultFrameThickness" ResourceKey="{x:Static semi:SemiTokens.ThicknessExtraTight}" />
+    <StaticResource x:Key="UrsaWindowDefaultTitleBarHeight" ResourceKey="{x:Static semi:SemiTokens.HeightControlDefault}" />
+    <iri:ThicknessMixerExtension x:Key="UrsaWindowFrameTitleBarMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}" />
+    <Thickness x:Key="UrsaWindowMacTitleBarPadding">72,0,0,0</Thickness>
+    <Thickness x:Key="UrsaWindowMargin">0 36 0 0</Thickness>
+    <iri:ThicknessMixerExtension x:Key="UrsaWindowOverlayPanelMargin"
+        Top="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}" />
+    <iri:ThicknessMixerExtension x:Key="UrsaWindowTextBlockMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingBaseTight}}" />
+    <StaticResource x:Key="UrsaWindowTitleBarPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessNone}" />
+</ResourceDictionary>

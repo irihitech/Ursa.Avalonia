@@ -1,17 +1,17 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:iri="https://irihi.tech/shared">
     <Design.PreviewWith>
-        <StackPanel Width="420" Margin="20" Spacing="16">
+        <StackPanel Width="{DynamicResource DesignPreviewSettingsWidth}" Margin="{DynamicResource DesignPreviewOuterMargin}" Spacing="{DynamicResource DesignPreviewSectionSpacing}">
             <u:SettingsCardGroup Theme="{DynamicResource Test}" Header="Group" Description="Header and description above the card">
                 <u:SettingsCard Icon="{DynamicResource SemiIconBell}" Content="Plain row" Description="with description" Note="Value" />
                 <u:SettingsCard Icon="{DynamicResource SemiIconGithubLogo}" Content="Navigable row" ShowChevron="True" />
                 <u:SettingsCard Icon="{DynamicResource SemiIconSemiLogo}" Content="Navigable row" ShowChevron="True" IsEnabled="False" />
                 <u:SettingsCard Content="Expandable row" Description="click to expand" IsExpanded="True">
                     <u:SettingsCard.Detail>
-                        <StackPanel Margin="52,16" Spacing="6">
+                        <StackPanel Margin="{DynamicResource DesignPreviewDetailMargin}" Spacing="{DynamicResource DesignPreviewDetailSpacing}">
                             <HyperlinkButton Content="Documentation" NavigateUri="https://docs.irihi.tech/ursa/" />
                             <HyperlinkButton Content="GitHub repository" NavigateUri="https://github.com/irihitech/Ursa.Avalonia" />
                             <HyperlinkButton Content="Semi Design" NavigateUri="https://semi.design" />
@@ -37,22 +37,22 @@
     <ControlTheme x:Key="{x:Type u:SettingsCardGroup}" TargetType="u:SettingsCardGroup">
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
-                <StackPanel Spacing="{DynamicResource SemiSpacingExtraTight}" />
+                <StackPanel Spacing="{DynamicResource SettingsCardHeaderSpacing}" />
             </ItemsPanelTemplate>
         </Setter>
         <Setter Property="Template">
             <ControlTemplate TargetType="u:SettingsCardGroup">
-                <StackPanel Spacing="{DynamicResource SemiSpacingTight}">
+                <StackPanel Spacing="{DynamicResource SettingsCardContentSpacing}">
                     <ContentPresenter
                         Content="{TemplateBinding Header}"
                         ContentTemplate="{TemplateBinding HeaderTemplate}"
-                        FontWeight="{DynamicResource SemiFontWeightBold}"
+                        FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                         IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <ContentPresenter
                         Content="{TemplateBinding Description}"
                         ContentTemplate="{TemplateBinding DescriptionTemplate}"
-                        FontSize="12"
-                        Foreground="{DynamicResource SemiColorText1}"
+                        FontSize="{DynamicResource SettingsCardDescriptionFontSize}"
+                        Foreground="{DynamicResource TextBlockSecondaryForeground}"
                         IsVisible="{TemplateBinding Description, Converter={x:Static ObjectConverters.IsNotNull}}"
                         TextWrapping="Wrap" />
                     <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
@@ -62,12 +62,12 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type u:SettingsCard}" TargetType="u:SettingsCard">
-        <Setter Property="MinHeight" Value="44" />
-        <Setter Property="Padding" Value="16,10" />
-        <Setter Property="Background" Value="{DynamicResource SemiColorBackground1}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource SemiColorBorder}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="{DynamicResource SemiBorderRadiusMedium}" />
+        <Setter Property="MinHeight" Value="{DynamicResource SettingsCardMinHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource SettingsCardPadding}" />
+        <Setter Property="Background" Value="{DynamicResource BorderCardBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource ThicknessCardBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusCardCornerRadius}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:SettingsCard">
                 <Border
@@ -87,8 +87,8 @@
                                 <ContentPresenter
                                     Name="PART_Icon"
                                     Grid.Column="0"
-                                    Width="20" Height="20"
-                                    Margin="0,0,16,0"
+                                    Width="{DynamicResource SettingsCardIconSize}" Height="{DynamicResource SettingsCardIconSize}"
+                                    Margin="{DynamicResource SettingsCardIconMargin}"
                                     Content="{TemplateBinding Icon}"
                                     ContentTemplate="{TemplateBinding IconTemplate}">
                                     <ContentPresenter.DataTemplates>
@@ -103,15 +103,15 @@
 
                                 <StackPanel
                                     Grid.Column="1"
-                                    Margin="0,0,12,0"
+                                    Margin="{DynamicResource SettingsCardRootMargin}"
                                     VerticalAlignment="Center"
-                                    Spacing="2">
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                    Spacing="{DynamicResource SettingsCardTitleSpacing}">
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource SettingsCardContentSpacing}">
                                         <ContentPresenter
                                             Name="PART_Content"
                                             Content="{TemplateBinding Content}"
                                             ContentTemplate="{TemplateBinding ContentTemplate}"
-                                            Foreground="{DynamicResource SemiColorText0}"
+                                            Foreground="{DynamicResource TextBlockDefaultForeground}"
                                             IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}" />
                                         <ContentPresenter
                                             Name="PART_Trailing"
@@ -124,8 +124,8 @@
                                         Name="PART_Description"
                                         Content="{TemplateBinding Description}"
                                         ContentTemplate="{TemplateBinding DescriptionTemplate}"
-                                        FontSize="12"
-                                        Foreground="{DynamicResource SemiColorText2}"
+                                        FontSize="{DynamicResource SettingsCardDescriptionFontSize}"
+                                        Foreground="{DynamicResource TextBlockTertiaryForeground}"
                                         IsVisible="{TemplateBinding Description, Converter={x:Static ObjectConverters.IsNotNull}}"
                                         TextWrapping="Wrap" />
                                 </StackPanel>
@@ -134,12 +134,12 @@
                                     Grid.Column="2"
                                     VerticalAlignment="Center"
                                     Orientation="Horizontal"
-                                    Spacing="12">
+                                    Spacing="{DynamicResource SettingsCardAccessorySpacing}">
                                     <ContentPresenter
                                         Name="PART_Note"
                                         Content="{TemplateBinding Note}"
                                         ContentTemplate="{TemplateBinding NoteTemplate}"
-                                        Foreground="{DynamicResource SemiColorText2}"
+                                        Foreground="{DynamicResource TextBlockTertiaryForeground}"
                                         IsVisible="{TemplateBinding Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
                                     <ContentPresenter
                                         Name="PART_Right"
@@ -149,13 +149,13 @@
                                     <PathIcon
                                         Name="PART_Chevron"
                                         Theme="{DynamicResource InnerPathIcon}"
-                                        Data="{DynamicResource SemiIconChevronRight}"
-                                        Foreground="{DynamicResource SemiColorText3}"
+                                        Data="{DynamicResource MenuItemExpandIconGlyph}"
+                                        Foreground="{DynamicResource SettingsCardNoteForeground}"
                                         IsVisible="False"
-                                        RenderTransformOrigin="50%,50%">
+                                        RenderTransformOrigin="{StaticResource SettingsCardChevronTransformOrigin}">
                                         <PathIcon.Transitions>
                                             <Transitions>
-                                                <TransformOperationsTransition Property="RenderTransform" Duration="0.25" />
+                                                <TransformOperationsTransition Property="RenderTransform" Duration="{StaticResource ControlMotionLongDuration}" />
                                             </Transitions>
                                         </PathIcon.Transitions>
                                     </PathIcon>
@@ -168,8 +168,8 @@
                             IsVisible="{TemplateBinding IsExpanded}"
                             Background="{TemplateBinding Background}"
                             BackgroundSizing="OuterBorderEdge"
-                            BorderBrush="{DynamicResource SemiColorBorder}"
-                            BorderThickness="0,1,0,0"
+                            BorderBrush="{DynamicResource BorderCardBorderBrush}"
+                            BorderThickness="{DynamicResource SettingsCardDetailHostBorderThickness}"
                             CornerRadius="{TemplateBinding CornerRadius}"
                             Content="{TemplateBinding Detail}"
                             ContentTemplate="{TemplateBinding DetailTemplate}" />
@@ -179,12 +179,12 @@
         </Setter>
 
         <Style Selector="^ /template/ ContentPresenter#PART_DetailHost u|SettingsCard">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderBrush" Value="{DynamicResource SemiColorBorder}" />
-            <Setter Property="BorderThickness" Value="0,1,0,0" />
-            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource ControlTransparentBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderCardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="{DynamicResource SettingsCardDetailHostBorderThickness}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlSquareCornerRadius}" />
             <Style Selector="^:nth-child(1)">
-                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="BorderThickness" Value="{DynamicResource ControlEmptyInsets}" />
             </Style>
         </Style>
         <Style Selector="^:expanded /template/ Border#PART_Root">
@@ -195,23 +195,23 @@
         </Style>
 
         <Style Selector="^:interactive:pointerover:not(:over-detail) /template/ Border#PART_Root">
-            <Setter Property="Background" Value="{DynamicResource SemiColorFill0}" />
+            <Setter Property="Background" Value="{DynamicResource CheckBoxCardPointeroverBackground}" />
         </Style>
         <Style Selector="^:interactive:pressed:not(:over-detail) /template/ Border#PART_Root">
-            <Setter Property="Background" Value="{DynamicResource SemiColorFill1}" />
+            <Setter Property="Background" Value="{DynamicResource CheckBoxCardPressedBackground}" />
         </Style>
         <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.55" />
+            <Setter Property="Opacity" Value="{DynamicResource SettingsCardDisabledOpacity}" />
         </Style>
         <Style Selector="^[ShowChevron=True] /template/ PathIcon#PART_Chevron">
             <Setter Property="IsVisible" Value="True" />
         </Style>
         <Style Selector="^:has-detail /template/ PathIcon#PART_Chevron">
             <Setter Property="IsVisible" Value="True" />
-            <Setter Property="Data" Value="{DynamicResource SemiIconChevronDown}" />
+            <Setter Property="Data" Value="{DynamicResource ExpanderIcon}" />
         </Style>
         <Style Selector="^:has-detail:expanded /template/ PathIcon#PART_Chevron">
-            <Setter Property="RenderTransform" Value="rotate(-180deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource SettingsCardExpandedChevronTransform}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

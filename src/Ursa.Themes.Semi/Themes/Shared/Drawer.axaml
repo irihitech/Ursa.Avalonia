@@ -1,6 +1,12 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <CornerRadius x:Key="DrawerCornerRadius">12</CornerRadius>
-    <Thickness x:Key="DrawerMargin">8</Thickness>
-    <Thickness x:Key="DrawerBorderThickness">1</Thickness>
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="using:Semi.Avalonia">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceInclude x:Key="Default" Source="/Themes/Light/Drawer.axaml" />
+        <ResourceInclude x:Key="Light" Source="/Themes/Light/Drawer.axaml" />
+        <ResourceInclude x:Key="Dark" Source="/Themes/Dark/Drawer.axaml" />
+        <ResourceInclude x:Key="{x:Static semi:SemiTheme.Aquatic}" Source="/Themes/HighContrast/Drawer.axaml" />
+        <ResourceInclude x:Key="{x:Static semi:SemiTheme.Desert}" Source="/Themes/HighContrast/Drawer.axaml" />
+        <ResourceInclude x:Key="{x:Static semi:SemiTheme.Dusk}" Source="/Themes/HighContrast/Drawer.axaml" />
+        <ResourceInclude x:Key="{x:Static semi:SemiTheme.NightSky}" Source="/Themes/HighContrast/Drawer.axaml" />
+    </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

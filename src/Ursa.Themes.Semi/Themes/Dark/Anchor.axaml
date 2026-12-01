@@ -1,8 +1,23 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="AnchorPipeBackground" ResourceKey="SemiColorBorder" />
-    <StaticResource x:Key="AnchorForeground" ResourceKey="SemiColorText2" />
-    <StaticResource x:Key="AnchorSelectedForeground" ResourceKey="SemiColorText0" />
-    <StaticResource x:Key="AnchorPipeSelectedBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="AnchorPipeSelectedPrimaryBackground" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="AnchorPipeSelectedTertiaryBackground" ResourceKey="SemiColorTertiary" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
+    xmlns:semi="using:Semi.Avalonia">
+    <StaticResource x:Key="AnchorPipeBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBorder}" />
+    <StaticResource x:Key="AnchorForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText2}" />
+    <StaticResource x:Key="AnchorSelectedForeground" ResourceKey="{x:Static semi:SemiTokens.ColorText0}" />
+    <StaticResource x:Key="AnchorPipeSelectedBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="AnchorPipeSelectedPrimaryBackground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimary}" />
+    <StaticResource x:Key="AnchorPipeSelectedTertiaryBackground" ResourceKey="{x:Static semi:SemiTokens.ColorTertiary}" />
+    <StaticResource x:Key="AnchorDefaultHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingBaseLoose}" />
+    <iri:ThicknessMixerExtension x:Key="AnchorIndent"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}"
+        Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingExtraTight}}" />
+    <iri:CornerRadiusMixerExtension x:Key="AnchorPipeCornerRadius"
+        TopLeft="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        TopRight="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        BottomRight="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}"
+        BottomLeft="{StaticResource {x:Static semi:SemiTokens.BorderSpacingControl}}" />
+    <StaticResource x:Key="AnchorPipeWidth" ResourceKey="{x:Static semi:SemiTokens.SpacingSuperTight}" />
+    <StaticResource x:Key="AnchorSmallFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeSmall}" />
+    <StaticResource x:Key="AnchorSmallHeight" ResourceKey="{x:Static semi:SemiTokens.SpacingBase}" />
 </ResourceDictionary>

@@ -1,15 +1,15 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:iri="https://irihi.tech/shared">
     <Design.PreviewWith>
-        <StackPanel Margin="20">
-            <u:PathPicker Title="Hello World" ButtonContent="Hello World" Width="300" />
+        <StackPanel Margin="{DynamicResource DesignPreviewOuterMargin}">
+            <u:PathPicker Title="Hello World" ButtonContent="Hello World" Width="{DynamicResource DesignPreviewStandardWidth}" />
         </StackPanel>
     </Design.PreviewWith>
     <ControlTheme x:Key="{x:Type u:PathPicker}" TargetType="u:PathPicker">
-        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="CornerRadius" Value="{DynamicResource PathPickerCornerRadius}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <DockPanel>
@@ -37,7 +37,7 @@
             <Setter Property="DockPanel.Dock" Value="Right" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={iri:CornerRadiusMixerConverter Right}}" />
-            <Setter Property="Margin" Value="1 0 0 0" />
+            <Setter Property="Margin" Value="{DynamicResource PathPickerButtonSideSeparatorMargin}" />
         </Style>
         <Style Selector="^ /template/ TextBox#PART_TextBox">
             <Setter Property="DockPanel.Dock" Value="Left" />
@@ -47,7 +47,7 @@
             <Style Selector="^ /template/ Button#PART_Button">
                 <Setter Property="DockPanel.Dock" Value="Top" />
                 <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius, Converter={iri:CornerRadiusMixerConverter Top}}" />
-                <Setter Property="Margin" Value="0 0 0 1" />
+                <Setter Property="Margin" Value="{DynamicResource PathPickerButtonTopSeparatorMargin}" />
             </Style>
             <Style Selector="^ /template/ TextBox#PART_TextBox">
                 <Setter Property="DockPanel.Dock" Value="Bottom" />
@@ -73,7 +73,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="ListPathPicker" TargetType="u:PathPicker">
-        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="CornerRadius" Value="{DynamicResource PathPickerCornerRadius}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Expander
@@ -105,7 +105,7 @@
                     <DockPanel DockPanel.Dock="Top" LastChildFill="True">
                         <ToggleButton
                             Name="ExpanderHeader"
-                            Margin="1,0,0,0"
+                            Margin="{DynamicResource PathPickerButtonSideSeparatorMargin}"
                             Background="{DynamicResource ToggleButtonDefaultBackground}"
                             CornerRadius="{TemplateBinding CornerRadius,
                                                            Converter={iri:CornerRadiusMixerConverter Right}}"
@@ -119,7 +119,7 @@
                                 Theme="{DynamicResource InnerPathIcon}">
                                 <PathIcon.Transitions>
                                     <Transitions>
-                                        <TransformOperationsTransition Property="RenderTransform" Duration="0.1" />
+                                        <TransformOperationsTransition Property="RenderTransform" Duration="{StaticResource ControlMotionFastDuration}" />
                                     </Transitions>
                                 </PathIcon.Transitions>
                             </PathIcon>
@@ -141,7 +141,7 @@
         </Setter>
 
         <Style Selector="^:expanded /template/ PathIcon#PART_PathIcon">
-            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+            <Setter Property="RenderTransform" Value="{DynamicResource IconHalfTurnTransform}" />
         </Style>
 
     </ControlTheme>

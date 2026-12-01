@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <StackPanel Spacing="20">
+        <StackPanel Spacing="{DynamicResource DesignPreviewGroupSpacing}">
             <u:Divider Content="Hello" />
         </StackPanel>
     </Design.PreviewWith>
@@ -23,7 +23,7 @@
 
     <ControlTheme x:Key="{x:Type u:Divider}" TargetType="u:Divider">
         <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
 
         <Style Selector="^[Orientation=Horizontal]">
             <Style Selector="^[HorizontalContentAlignment=Left]">

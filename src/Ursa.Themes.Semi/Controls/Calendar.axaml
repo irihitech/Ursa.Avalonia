@@ -1,10 +1,10 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
         <ThemeVariantScope RequestedThemeVariant="Dark">
-            <StackPanel Width="600" Height="400">
+            <StackPanel Width="{DynamicResource DesignPreviewExpandedWidth}" Height="{DynamicResource DesignPreviewExpandedHeight}">
                 <u:DatePicker HorizontalAlignment="Stretch" />
                 <u:DateRangePicker />
             </StackPanel>
@@ -197,7 +197,7 @@
                 <Grid Background="{TemplateBinding Background}" RowDefinitions="Auto, *">
                     <Grid
                         Grid.Row="0"
-                        Margin="0,0,0,16"
+                        Margin="{DynamicResource CalendarGridMargin}"
                         ColumnDefinitions="Auto, Auto,*, Auto, Auto">
                         <u:IconButton
                             Name="{x:Static u:DatePickerCalendarView.PART_FastPreviousButton}"
