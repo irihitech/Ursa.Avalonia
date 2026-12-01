@@ -40,8 +40,11 @@
         <ResourceInclude Source="DialogShared.axaml" />
         <ResourceInclude Source="IconButton.axaml" />
         <ResourceInclude Source="IconDropDownButton.axaml" />
+        <ResourceInclude Source="ImageViewer.axaml" />
+        <ResourceInclude Source="KeyGestureInput.axaml" />
         <ResourceInclude Source="Motion.axaml" />
         <ResourceInclude Source="Picker.axaml" />
+        <ResourceInclude Source="SegmentedInput.axaml" />
         <ResourceInclude Source="Selection.axaml" />
         <ResourceInclude Source="WindowChrome.axaml" />
     </ResourceDictionary.MergedDictionaries>

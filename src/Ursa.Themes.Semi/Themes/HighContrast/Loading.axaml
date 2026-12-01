@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="using:Semi.Avalonia">
+    <x:Double x:Key="LoadingAngle">50</x:Double>
+    <StaticResource x:Key="LoadingDefaultIconSize" ResourceKey="{x:Static semi:SemiTokens.WidthIconLarge}" />
+    <x:Double x:Key="LoadingDefaultStrokeThickness">3</x:Double>
+    <x:Double x:Key="LoadingGradientEndOffset">1</x:Double>
+    <x:Double x:Key="LoadingGradientMiddleOffset">0.8</x:Double>
+    <x:Double x:Key="LoadingGradientStartOffset">0.4</x:Double>
+    <StaticResource x:Key="LoadingIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="LoadingLargeIconSize" ResourceKey="{x:Static semi:SemiTokens.SpacingExtraLoose}" />
+    <x:Double x:Key="LoadingLargeStrokeThickness">5</x:Double>
+    <StaticResource x:Key="LoadingMaskBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindow}" />
+    <x:Double x:Key="LoadingSmallIconSize">14</x:Double>
+    <StaticResource x:Key="LoadingSmallStrokeThickness" ResourceKey="{x:Static semi:SemiTokens.SpacingSuperTight}" />
+    <x:Double x:Key="LoadingStartAngle">0</x:Double>
+    <x:Double x:Key="LoadingSweepAngle">300</x:Double>
+</ResourceDictionary>

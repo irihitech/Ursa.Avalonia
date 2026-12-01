@@ -1,4 +1,8 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="MessageBoxBackground" ResourceKey="{x:Static semi:SemiTokens.ColorBackground3}" />
+    <StaticResource x:Key="MessageBoxControlCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusMedium}" />
+    <x:Double x:Key="MessageBoxScrollViewerMaxHeight">300</x:Double>
+    <StaticResource x:Key="MessageBoxStackPanelSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
+    <x:Double x:Key="MessageBoxWindowContentMaxWidth">320</x:Double>
 </ResourceDictionary>

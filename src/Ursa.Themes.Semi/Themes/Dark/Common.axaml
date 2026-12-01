@@ -9,5 +9,6 @@
         BottomRight="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}"
         BottomLeft="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}" />
     <Brush x:Key="ControlTransparentBrush">Transparent</Brush>
+    <Color x:Key="ControlTransparentColor">Transparent</Color>
     <x:Double x:Key="ControlVisibleOpacity">1</x:Double>
 </ResourceDictionary>

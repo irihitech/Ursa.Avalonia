@@ -1,10 +1,10 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:iri="https://irihi.tech/shared">
     <Design.PreviewWith>
-        <StackPanel Margin="20">
+        <StackPanel Margin="{DynamicResource DesignPreviewOuterMargin}">
             <u:MessageBoxControl
                 Content="此修改将不可逆"
                 MessageIcon="None"
@@ -36,10 +36,10 @@
         <Setter Property="Foreground" Value="{DynamicResource WindowDefaultForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
         <Setter Property="FontFamily" Value="{DynamicResource DefaultFontFamily}" />
-        <Setter Property="Padding" Value="48 24" />
+        <Setter Property="Padding" Value="{DynamicResource DialogBodyPadding}" />
         <Setter Property="SizeToContent" Value="WidthAndHeight" />
         <Setter Property="WindowStartupLocation" Value="CenterOwner" />
-        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="1" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowChromeExtendedTitleBarHeightHint}" />
         <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
         <Setter Property="WindowDecorations">
             <OnPlatform>
@@ -61,25 +61,25 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             IsHitTestVisible="False" />
-                    <Panel Margin="{TemplateBinding WindowDecorationMargin}" Background="Transparent" />
+                    <Panel Margin="{TemplateBinding WindowDecorationMargin}" Background="{DynamicResource ControlTransparentBrush}" />
                     <VisualLayerManager>
                         <Grid RowDefinitions="Auto, *, Auto">
                             <Grid
                                 Grid.Row="0"
-                                Margin="24,24,24,0"
+                                Margin="{DynamicResource DialogHeaderMargin}"
                                 ColumnDefinitions="Auto, *, Auto">
                                 <PathIcon
                                     Name="PART_Icon"
                                     Grid.Column="0"
                                     Theme="{StaticResource InnerPathIcon}"
                                     Classes="ExtraLarge"
-                                    Margin="0,0,8,0"
+                                    Margin="{DynamicResource DialogChoiceMargin}"
                                     VerticalAlignment="Center"
                                     IsHitTestVisible="False" />
                                 <TextBlock
                                     Grid.Column="1"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="{DynamicResource DialogHeadingFontSize}"
                                     FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                     IsHitTestVisible="False"
                                     Text="{TemplateBinding Title}"
@@ -97,7 +97,7 @@
                                 ColumnDefinitions="Auto, *">
                                 <ScrollViewer
                                     Grid.Column="1"
-                                    MaxHeight="300"
+                                    MaxHeight="{DynamicResource MessageBoxScrollViewerMaxHeight}"
                                     HorizontalScrollBarVisibility="Disabled"
                                     VerticalScrollBarVisibility="Auto">
                                     <ContentPresenter
@@ -111,8 +111,8 @@
                             </Grid>
                             <StackPanel
                                 Grid.Row="2"
-                                Margin="24,0,24,24"
-                                Spacing="8"
+                                Margin="{DynamicResource DialogFooterMargin}"
+                                Spacing="{DynamicResource MessageBoxStackPanelSpacing}"
                                 HorizontalAlignment="Right"
                                 Orientation="Horizontal">
                                 <Button Name="{x:Static u:MessageBoxControl.PART_CancelButton}" />
@@ -184,13 +184,13 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type u:MessageBoxControl}" TargetType="u:MessageBoxControl">
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Padding" Value="48 24" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MessageBoxControlCornerRadius}" />
+        <Setter Property="Padding" Value="{DynamicResource DialogBodyPadding}" />
         <Setter Property="u:DialogControlBase.CanDragMove" Value="True" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:MessageBoxControl">
                 <Border
-                    Padding="0"
+                    Padding="{DynamicResource ControlEmptyInsets}"
                     Focusable="True"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
@@ -207,21 +207,21 @@
                                     Name="{x:Static u:DialogControlBase.PART_TitleArea}"
                                     Grid.Column="0"
                                     Grid.ColumnSpan="3"
-                                    Background="Transparent" />
+                                    Background="{DynamicResource ControlTransparentBrush}" />
                                 <PathIcon
                                     Name="PART_Icon"
                                     Grid.Column="0"
                                     Theme="{StaticResource InnerPathIcon}"
                                     Classes="ExtraLarge"
-                                    Margin="24,24,8,0"
+                                    Margin="{DynamicResource DialogIconMargin}"
                                     VerticalAlignment="Center"
                                     IsHitTestVisible="False" />
                                 <TextBlock
                                     Name="PART_Title"
                                     Grid.Column="1"
-                                    Margin="0,24,0,0"
+                                    Margin="{DynamicResource DialogTitleWithIconMargin}"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="{DynamicResource DialogHeadingFontSize}"
                                     FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                     IsHitTestVisible="False"
                                     Text="{TemplateBinding Title}"
@@ -230,7 +230,7 @@
                                 <Button
                                     Name="{x:Static u:MessageBoxWindow.PART_CloseButton}"
                                     Grid.Column="2"
-                                    Margin="0,24,24,0"
+                                    Margin="{DynamicResource DialogCloseButtonMargin}"
                                     Theme="{DynamicResource OverlayCloseButton}" />
                             </Grid>
                             <Grid
@@ -238,7 +238,7 @@
                                 MaxWidth="{DynamicResource MessageBoxWindowContentMaxWidth}"
                                 Margin="{TemplateBinding Padding}">
                                 <ScrollViewer
-                                    MaxHeight="300"
+                                    MaxHeight="{DynamicResource MessageBoxScrollViewerMaxHeight}"
                                     HorizontalScrollBarVisibility="Disabled"
                                     VerticalScrollBarVisibility="Auto">
                                     <ContentPresenter
@@ -252,8 +252,8 @@
                             </Grid>
                             <StackPanel
                                 Grid.Row="2"
-                                Margin="24,0,24,24"
-                                Spacing="8"
+                                Margin="{DynamicResource DialogFooterMargin}"
+                                Spacing="{DynamicResource MessageBoxStackPanelSpacing}"
                                 HorizontalAlignment="Right"
                                 Orientation="Horizontal">
                                 <Button Name="{x:Static u:MessageBoxControl.PART_CancelButton}" />
@@ -273,7 +273,7 @@
                         <MenuItem.Icon>
                             <PathIcon
                                 Theme="{StaticResource InnerPathIcon}"
-                                Data="{DynamicResource SemiIconClose}" />
+                                Data="{DynamicResource WindowCloseIconGlyph}" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuFlyout>
@@ -306,7 +306,7 @@
             <Setter Property="IsVisible" Value="False" />
         </Style>
         <Style Selector="^[MessageIcon=None] /template/ TextBlock#PART_Title">
-            <Setter Property="Margin" Value="24 24 0 0" />
+            <Setter Property="Margin" Value="{DynamicResource DialogTitleMargin}" />
         </Style>
         <Style Selector="^[MessageIcon=Asterisk] /template/ PathIcon#PART_Icon, ^[MessageIcon=Information] /template/ PathIcon#PART_Icon">
             <Setter Property="IsVisible" Value="True" />

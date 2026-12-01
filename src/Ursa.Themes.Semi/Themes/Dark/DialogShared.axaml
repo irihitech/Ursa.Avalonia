@@ -9,6 +9,8 @@
         Right="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
         Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
     <Thickness x:Key="DialogBodyPadding">48 24</Thickness>
+    <iri:ThicknessMixerExtension x:Key="DialogChoiceMargin"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
     <iri:ThicknessMixerExtension x:Key="DialogCloseButtonMargin"
         Top="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
         Right="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}" />
@@ -18,6 +20,10 @@
         Left="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
         Right="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
         Bottom="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}" />
+    <iri:ThicknessMixerExtension x:Key="DialogHeaderMargin"
+        Left="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
+        Top="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"
+        Right="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}" />
     <StaticResource x:Key="DialogHeadingFontSize" ResourceKey="{x:Static semi:SemiTokens.FontSizeHeader6}" />
     <iri:ThicknessMixerExtension x:Key="DialogIconMargin"
         Left="{StaticResource {x:Static semi:SemiTokens.SpacingLoose}}"

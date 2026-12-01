@@ -1,10 +1,9 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="using:Semi.Avalonia"
     xmlns:u="https://irihi.tech/ursa">
     <ControlTheme x:Key="{x:Type u:ImageViewer}" TargetType="u:ImageViewer">
-        <Setter Property="Background" Value="{DynamicResource {x:Static semi:SemiTokens.Grey1}}" />
+        <Setter Property="Background" Value="{DynamicResource ImageViewerBackground}" />
         <Setter Property="Focusable" Value="True" />
 
         <Setter Property="Template">

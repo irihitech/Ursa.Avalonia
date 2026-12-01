@@ -4,9 +4,9 @@
     xmlns:u="https://irihi.tech/ursa"
     xmlns:iri="https://irihi.tech/shared">
     <Design.PreviewWith>
-        <StackPanel Width="300" Margin="20">
+        <StackPanel Width="{DynamicResource DesignPreviewStandardWidth}" Margin="{DynamicResource DesignPreviewOuterMargin}">
             <u:KeyGestureInput Gesture="Ctrl+Shift+A" />
-            <u:KeyGestureInput Gesture="Ctrl+K" AllowClear="False" Margin="0 16 0 0" />
+            <u:KeyGestureInput Gesture="Ctrl+K" AllowClear="False" Margin="{DynamicResource DesignPreviewSectionMargin}" />
         </StackPanel>
     </Design.PreviewWith>
 
@@ -17,7 +17,7 @@
         <Setter Property="BorderThickness" Value="{DynamicResource TextBoxBorderThickness}" />
         <Setter Property="CornerRadius" Value="{DynamicResource TextBoxDefaultCornerRadius}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="Padding" Value="8 0" />
+        <Setter Property="Padding" Value="{DynamicResource KeyGestureInputPadding}" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource TextBoxPlaceholderForeground}" />
         <Setter Property="PlaceholderText" Value="{DynamicResource STRING_KEY_GESTURE_INPUT_PLACEHOLDER}" />
         <Setter Property="FocusedPlaceholderText" Value="{DynamicResource STRING_KEY_GESTURE_INPUT_PLACEHOLDER_FOCUSED}" />
@@ -78,7 +78,7 @@
                                 ItemsSource="{TemplateBinding Keys}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <StackPanel Orientation="Horizontal" Spacing="4" />
+                                        <StackPanel Orientation="Horizontal" Spacing="{DynamicResource KeyGestureInputBackgroundSpacing}" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
