@@ -6,11 +6,11 @@
     xmlns:converters="using:Avalonia.Controls.Converters"
     xmlns:converters1="using:Ursa.Converters">
     <Design.PreviewWith>
-        <StackPanel Height="300">
+        <StackPanel Height="{DynamicResource DesignPreviewStandardHeight}">
             <u:TreeComboBox
                 PlaceholderText="Please Select"
-                Width="300"
-                MaxHeight="200">
+                Width="{DynamicResource DesignPreviewStandardWidth}"
+                MaxHeight="{DynamicResource DesignPreviewListMaxHeight}">
                 <u:TreeComboBoxItem Header="Option 1">
                     <u:TreeComboBoxItem Header="Inner Option 1" />
                     <u:TreeComboBoxItem Header="Inner Option 2" />
@@ -22,7 +22,7 @@
 
     <converters:MarginMultiplierConverter
         x:Key="LeftMarginConverter"
-        Indent="20"
+        Indent="{StaticResource TreeComboBoxMarginMultiplierConverterIndent}"
         Left="True" />
 
     <ControlTheme x:Key="{x:Type u:TreeComboBox}" TargetType="u:TreeComboBox">
@@ -32,7 +32,7 @@
         <Setter Property="CornerRadius" Value="{DynamicResource ComboBoxSelectorCornerRadius}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxSelectorBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="{DynamicResource TreeComboBoxBorderThickness}" />
         <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource TextBoxPlaceholderForeground}" />
@@ -49,7 +49,7 @@
                         CornerRadius="{TemplateBinding CornerRadius}" />
                     <ContentPresenter
                         Grid.Column="0"
-                        Margin="8,0,0,0"
+                        Margin="{DynamicResource TreeComboBoxLeadingContentMargin}"
                         VerticalAlignment="Center"
                         VerticalContentAlignment="Center"
                         Content="{TemplateBinding InnerLeftContent}"
@@ -65,7 +65,7 @@
                         Foreground="{TemplateBinding PlaceholderForeground}"
                         IsVisible="{TemplateBinding SelectionBoxItem,
                                                     Converter={x:Static ObjectConverters.IsNull}}"
-                        Opacity="0.3"
+                        Opacity="{DynamicResource SelectionIndicatorUnselectedOpacity}"
                         Text="{TemplateBinding PlaceholderText}"
                         TextTrimming="CharacterEllipsis" />
                     <ContentPresenter
@@ -83,7 +83,7 @@
                     </ContentPresenter>
                     <ContentPresenter
                         Grid.Column="2"
-                        Margin="0,0,8,0"
+                        Margin="{DynamicResource TreeComboBoxTrailingContentMargin}"
                         VerticalAlignment="Center"
                         VerticalContentAlignment="Center"
                         Content="{TemplateBinding InnerRightContent}"
@@ -93,7 +93,7 @@
                     <Button
                         Name="PART_ClearButton"
                         Grid.Column="3"
-                        Margin="8 0"
+                        Margin="{DynamicResource PickerAccessoryMargin}"
                         Command="{Binding $parent[u:TreeComboBox].Clear}"
                         Content="{DynamicResource IconButtonClearData}"
                         IsVisible="False"
@@ -102,7 +102,7 @@
                     <PathIcon
                         x:Name="DropDownGlyph"
                         Grid.Column="3"
-                        Margin="8 0"
+                        Margin="{DynamicResource PickerAccessoryMargin}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
                         Theme="{DynamicResource InnerPathIcon}"
@@ -134,14 +134,14 @@
                             <DockPanel LastChildFill="True">
                                 <ContentPresenter
                                     Name="PART_PopupHeader"
-                                    Margin="8,8,8,0"
+                                    Margin="{DynamicResource PickerPopupHeaderMargin}"
                                     Content="{TemplateBinding PopupInnerTopContent}"
                                     DockPanel.Dock="Top"
                                     IsVisible="{TemplateBinding PopupInnerTopContent,
                                                                 Converter={x:Static ObjectConverters.IsNotNull}}" />
                                 <ContentPresenter
                                     Name="PART_PopupFooter"
-                                    Margin="8,0,8,8"
+                                    Margin="{DynamicResource PickerPopupFooterMargin}"
                                     Content="{TemplateBinding PopupInnerBottomContent}"
                                     DockPanel.Dock="Bottom"
                                     IsVisible="{TemplateBinding PopupInnerBottomContent,
@@ -222,11 +222,11 @@
             </Style>
             <Style Selector="^:pointerover /template/ Border#Background">
                 <Setter Property="Background" Value="{DynamicResource DataValidationErrorsPointeroverBackground}" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
             <Style Selector="^:pressed /template/ Border#Background">
                 <Setter Property="Background" Value="{DynamicResource DataValidationErrorsPressedBackground}" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
             <Style Selector="^:focus /template/ Border#Background">
                 <Setter Property="Background" Value="{DynamicResource DataValidationErrorsSelectedBackground}" />
@@ -238,8 +238,8 @@
     <ControlTheme x:Key="{x:Type u:TreeComboBoxItem}" TargetType="u:TreeComboBoxItem">
         <Setter Property="Background" Value="{DynamicResource TreeViewItemDefaultBackground}" />
         <Setter Property="Foreground" Value="{DynamicResource TreeViewItemDefaultForeground}" />
-        <Setter Property="CornerRadius" Value="3" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="CornerRadius" Value="{DynamicResource TreeComboBoxItemCornerRadius}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:TreeComboBoxItem">
@@ -321,7 +321,7 @@
         </Style>
 
         <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron">
-            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Opacity" Value="{DynamicResource ControlHiddenOpacity}" />
             <Setter Property="IsHitTestVisible" Value="False" />
         </Style>
     </ControlTheme>

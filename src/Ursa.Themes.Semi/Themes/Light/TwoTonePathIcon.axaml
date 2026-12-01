@@ -1,7 +1,8 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="TwoTonePathIconForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryDisabled}" />
     <StaticResource x:Key="TwoTonePathIconStrokeBrush" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryPointerover}" />
     <StaticResource x:Key="TwoTonePathIconActiveForeground" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryPointerover}" />
     <StaticResource x:Key="TwoTonePathIconActiveStrokeBrush" ResourceKey="{x:Static semi:SemiTokens.ColorPrimaryPointerover}" />
+    <x:Double x:Key="TwoTonePathIconStrokeThickness">0.4</x:Double>
 </ResourceDictionary>
