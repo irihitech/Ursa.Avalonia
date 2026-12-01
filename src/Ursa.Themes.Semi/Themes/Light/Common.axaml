@@ -1,7 +1,13 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iri="https://irihi.tech/shared"
     xmlns:semi="using:Semi.Avalonia">
     <StaticResource x:Key="ControlEmptyInsets" ResourceKey="{x:Static semi:SemiTokens.ThicknessNone}" />
     <x:Double x:Key="ControlHiddenOpacity">0</x:Double>
+    <iri:CornerRadiusMixerExtension x:Key="ControlSquareCornerRadius"
+        TopLeft="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}"
+        TopRight="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}"
+        BottomRight="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}"
+        BottomLeft="{StaticResource {x:Static semi:SemiTokens.SpacingNone}}" />
     <Brush x:Key="ControlTransparentBrush">Transparent</Brush>
     <x:Double x:Key="ControlVisibleOpacity">1</x:Double>
 </ResourceDictionary>

@@ -34,8 +34,13 @@
         <ResourceInclude Source="Calendar.axaml" />
         <ResourceInclude Source="ClassSelector.axaml" />
         <ResourceInclude Source="Common.axaml" />
+        <ResourceInclude Source="ControlClassesInput.axaml" />
+        <ResourceInclude Source="DateTimePicker.axaml" />
         <ResourceInclude Source="DesignPreview.axaml" />
+        <ResourceInclude Source="DialogShared.axaml" />
         <ResourceInclude Source="Motion.axaml" />
+        <ResourceInclude Source="Picker.axaml" />
         <ResourceInclude Source="Selection.axaml" />
+        <ResourceInclude Source="WindowChrome.axaml" />
     </ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

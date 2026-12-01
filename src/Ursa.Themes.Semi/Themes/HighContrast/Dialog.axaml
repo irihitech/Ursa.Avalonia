@@ -1,6 +1,19 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:semi="using:Semi.Avalonia">
-    <SolidColorBrush x:Key="OverlayDialogMaskBrush" Opacity="0.5" Color="#000000" />
+    <SolidColorBrush x:Key="OverlayDialogMaskBrush" Opacity="0.5" Color="{StaticResource {x:Static semi:SemiTokens.BlackColor}}" />
     <StaticResource x:Key="DialogBackground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindow}" />
     <StaticResource x:Key="DialogInfoIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StreamGeometry x:Key="DialogArrangeBringForwardGlyph">M2,2H16V16H2V2M22,8V22H8V18H10V20H20V10H18V8H22Z</StreamGeometry>
+    <StreamGeometry x:Key="DialogArrangeBringToFrontGlyph">M2,2H11V6H9V4H4V9H6V11H2V2M22,13V22H13V18H15V20H20V15H18V13H22M8,8H16V16H8V8Z</StreamGeometry>
+    <StreamGeometry x:Key="DialogArrangeSendBackwardGlyph">M2,2H16V16H2V2M22,8V22H8V18H18V8H22M4,4V14H14V4H4Z</StreamGeometry>
+    <StreamGeometry x:Key="DialogArrangeSendToBackGlyph">M2,2H11V11H2V2M9,4H4V9H9V4M22,13V22H13V13H22M15,20H20V15H15V20M16,8V11H13V8H16M11,16H8V13H11V16Z</StreamGeometry>
+    <StaticResource x:Key="DialogBoxShadow" ResourceKey="{x:Static semi:SemiTokens.ShadowElevated}" />
+    <StaticResource x:Key="DialogCornerRadius" ResourceKey="{x:Static semi:SemiTokens.BorderRadiusLarge}" />
+    <StaticResource x:Key="DialogErrorIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="DialogExclamationIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorWindowText}" />
+    <x:Double x:Key="DialogMinHeight">48</x:Double>
+    <x:Double x:Key="DialogMinWidth">48</x:Double>
+    <StaticResource x:Key="DialogQuestionIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="DialogSuccessIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
+    <StaticResource x:Key="DialogWarningIconForeground" ResourceKey="{x:Static semi:HighContrastTokens.ColorHotlight}" />
 </ResourceDictionary>

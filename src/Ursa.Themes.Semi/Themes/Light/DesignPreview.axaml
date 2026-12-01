@@ -4,6 +4,7 @@
     <StaticResource x:Key="DesignPreviewCompactSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingTight}" />
     <x:Double x:Key="DesignPreviewExpandedHeight">400</x:Double>
     <x:Double x:Key="DesignPreviewExpandedWidth">600</x:Double>
+    <StaticResource x:Key="DesignPreviewGroupSpacing" ResourceKey="{x:Static semi:SemiTokens.SpacingBaseLoose}" />
     <StaticResource x:Key="DesignPreviewOuterMargin" ResourceKey="{x:Static semi:SemiTokens.ThicknessBaseLoose}" />
     <StaticResource x:Key="DesignPreviewPanelPadding" ResourceKey="{x:Static semi:SemiTokens.ThicknessBaseLoose}" />
     <Thickness x:Key="DesignPreviewRoomyPadding">10</Thickness>

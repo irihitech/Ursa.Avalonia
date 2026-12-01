@@ -1,3 +1,4 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <RelativePoint x:Key="BadgeTransformOrigin">.5,.5</RelativePoint>
+    <x:TimeSpan x:Key="ControlMotionStandardDuration">00:00:00.200</x:TimeSpan>
 </ResourceDictionary>
