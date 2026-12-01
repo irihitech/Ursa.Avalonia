@@ -15,9 +15,6 @@
             </ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="Controls/_index.axaml" />
-                <ResourceInclude Source="Themes/Shared/NavigationMenu.axaml" />
-                <ResourceInclude Source="Themes/Shared/Notification.axaml" />
-                <ResourceInclude Source="Themes/Shared/Pagination.axaml" />
                 <ResourceInclude Source="Themes/Shared/PopConfirm.axaml" />
                 <ResourceInclude Source="Themes/Shared/Rating.axaml" />
                 <ResourceInclude Source="Themes/Shared/Resizer.axaml" />

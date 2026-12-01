@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
@@ -15,12 +15,12 @@
                             <Setter Property="Command" Value="{Binding $parent[u:NumPad].ProcessClick}" />
                             <Setter Property="Focusable" Value="False" />
                             <Setter Property="CommandParameter" Value="{Binding $self}" />
-                            <Setter Property="Width" Value="54" />
-                            <Setter Property="Height" Value="54" />
+                            <Setter Property="Width" Value="{DynamicResource NumPadKeySize}" />
+                            <Setter Property="Height" Value="{DynamicResource NumPadKeySize}" />
                             <Setter Property="UseLayoutRounding" Value="False" />
                             <Setter Property="HorizontalAlignment" Value="Stretch" />
                             <Setter Property="VerticalAlignment" Value="Stretch" />
-                            <Setter Property="Margin" Value="1" />
+                            <Setter Property="Margin" Value="{DynamicResource NumPadKeyMargin}" />
                         </Style>
                     </Border.Styles>
                     <Grid
@@ -31,12 +31,12 @@
                         <ToggleButton
                             Grid.Row="0"
                             Grid.Column="0"
-                            MinWidth="54"
-                            MinHeight="54"
-                            Margin="1"
-                            Padding="0"
+                            MinWidth="{DynamicResource NumPadKeySize}"
+                            MinHeight="{DynamicResource NumPadKeySize}"
+                            Margin="{DynamicResource NumPadKeyMargin}"
+                            Padding="{DynamicResource ControlEmptyInsets}"
                             Focusable="False"
-                            FontWeight="Regular"
+                            FontWeight="{DynamicResource DefaultFontWeight}"
                             IsChecked="{TemplateBinding NumMode,
                                                         Mode=TwoWay}">
                             <TextBlock>
@@ -189,7 +189,7 @@
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Background" Value="{DynamicResource ButtonDefaultBackground}" />
-        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NumPadButtonCornerRadius}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:NumPadButton">
                 <Border

@@ -1,9 +1,9 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <ControlTheme x:Key="{x:Type u:NumberDisplayerBase}" TargetType="u:NumberDisplayerBase">
-        <Setter Property="Duration" Value="0:0:0.2" />
+        <Setter Property="Duration" Value="{StaticResource ControlMotionStandardDuration}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:NumberDisplayerBase">
                 <TextBlock

@@ -3,4 +3,5 @@
     xmlns:semi="using:Semi.Avalonia">
     <iri:ThicknessMixerExtension x:Key="SelectionIndicatorMargin"
         Right="{StaticResource {x:Static semi:SemiTokens.SpacingTight}}" />
+    <x:Double x:Key="SelectionIndicatorUnselectedOpacity">0.3</x:Double>
 </ResourceDictionary>

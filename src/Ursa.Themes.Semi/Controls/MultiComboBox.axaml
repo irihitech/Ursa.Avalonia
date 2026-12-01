@@ -1,10 +1,10 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
-        <StackPanel Height="300">
-            <u:MultiComboBox Width="300">
+        <StackPanel Height="{DynamicResource DesignPreviewStandardHeight}">
+            <u:MultiComboBox Width="{DynamicResource DesignPreviewStandardWidth}">
                 <u:MultiComboBoxItem Content="Option 1" />
                 <u:MultiComboBoxItem Content="Option 2" />
                 <u:MultiComboBoxItem Content="Option 3" />
@@ -19,11 +19,11 @@
         <Setter Property="CornerRadius" Value="{DynamicResource ComboBoxSelectorCornerRadius}" />
         <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxSelectorBorderBrush}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
-        <Setter Property="MaxDropDownHeight" Value="300" />
-        <Setter Property="MaxSelectionBoxHeight" Value="270" />
-        <Setter Property="MinHeight" Value="32" />
-        <Setter Property="Padding" Value="12 4" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="MaxDropDownHeight" Value="{DynamicResource MultiComboBoxMaxDropDownHeight}" />
+        <Setter Property="MaxSelectionBoxHeight" Value="{DynamicResource MultiComboBoxMaxSelectionBoxHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource MultiComboBoxPadding}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MultiComboBoxBorderThickness}" />
         <Setter Property="PlaceholderForeground" Value="{DynamicResource TextBoxPlaceholderForeground}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:MultiComboBox">
@@ -41,10 +41,10 @@
                                     Name="{x:Static u:MultiComboBox.PART_BackgroundBorder}"
                                     Grid.Column="0"
                                     Grid.ColumnSpan="5"
-                                    Background="Transparent" />
+                                    Background="{DynamicResource ControlTransparentBrush}" />
                                 <ContentPresenter
                                     Grid.Column="0"
-                                    Margin="8,0"
+                                    Margin="{DynamicResource MultiComboBoxRootGridMargin}"
                                     IsHitTestVisible="False"
                                     VerticalAlignment="Center"
                                     Content="{TemplateBinding InnerLeftContent}"
@@ -62,7 +62,7 @@
                                     Foreground="{TemplateBinding PlaceholderForeground}"
                                     IsHitTestVisible="False"
                                     IsVisible="False"
-                                    Opacity="0.3"
+                                    Opacity="{DynamicResource SelectionIndicatorUnselectedOpacity}"
                                     Text="{TemplateBinding PlaceholderText}" />
                                 <ScrollViewer
                                     Grid.Column="1"
@@ -77,14 +77,14 @@
                                         RemoveCommand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Remove}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
-                                                <WrapPanel Orientation="Horizontal" Background="Transparent" />
+                                                <WrapPanel Orientation="Horizontal" Background="{DynamicResource ControlTransparentBrush}" />
                                             </ItemsPanelTemplate>
                                         </ItemsControl.ItemsPanel>
                                     </u:MultiComboBoxSelectedItemList>
                                 </ScrollViewer>
                                 <ContentPresenter
                                     Grid.Column="3"
-                                    Margin="8,0"
+                                    Margin="{DynamicResource MultiComboBoxRootGridMargin}"
                                     VerticalAlignment="Center"
                                     IsHitTestVisible="False"
                                     Content="{TemplateBinding InnerRightContent}"
@@ -213,11 +213,11 @@
             </Style>
             <Style Selector="^:pointerover /template/ Border#Background">
                 <Setter Property="Background" Value="{DynamicResource DataValidationErrorsPointeroverBackground}" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
             <Style Selector="^:pressed /template/ Border#Background">
                 <Setter Property="Background" Value="{DynamicResource DataValidationErrorsPressedBackground}" />
-                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlTransparentBrush}" />
             </Style>
             <Style Selector="^:focus /template/ Border#Background">
                 <Setter Property="Background" Value="{DynamicResource DataValidationErrorsSelectedBackground}" />
@@ -227,13 +227,13 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type u:MultiComboBoxItem}" TargetType="u:MultiComboBoxItem">
-        <Setter Property="Padding" Value="12 8" />
+        <Setter Property="Padding" Value="{DynamicResource ComboBoxItemDefaultPadding}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
         <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackground}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:MultiComboBoxItem">
@@ -251,10 +251,10 @@
                             Width="{DynamicResource CheckBoxBoxGlyphWidth}"
                             Height="{DynamicResource CheckBoxBoxGlyphHeight}"
                             Theme="{DynamicResource InnerPathIcon}"
-                            Margin="0 0 8 0"
+                            Margin="{DynamicResource SelectionIndicatorMargin}"
                             VerticalAlignment="Center"
-                            Data="{DynamicResource SemiIconTick}"
-                            Opacity="0" />
+                            Data="{DynamicResource MenuCheckGlyph}"
+                            Opacity="{DynamicResource ControlHiddenOpacity}" />
                         <ContentPresenter
                             x:Name="ContentPresenter"
                             Grid.Column="1"
@@ -291,7 +291,7 @@
 
         <!--  Selected State  -->
         <Style Selector="^:selected /template/ PathIcon#CheckGlyph">
-            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Opacity" Value="{DynamicResource ControlVisibleOpacity}" />
         </Style>
     </ControlTheme>
 

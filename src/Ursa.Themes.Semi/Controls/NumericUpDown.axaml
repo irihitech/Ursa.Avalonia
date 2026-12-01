@@ -11,7 +11,7 @@
                 <DataValidationErrors>
                     <ButtonSpinner
                         Name="PART_Spinner"
-                        MinWidth="0"
+                        MinWidth="{DynamicResource NumericUpDownSpinnerMinWidth}"
                         HorizontalContentAlignment="Stretch"
                         VerticalContentAlignment="Stretch"
                         AllowSpin="{TemplateBinding AllowSpin}"
@@ -40,11 +40,11 @@
                                 Name="PART_DragPanel"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Stretch"
-                                Background="Transparent"
+                                Background="{DynamicResource ControlTransparentBrush}"
                                 Cursor="SizeAll" />
                             <Button
                                 Name="PART_ClearButton"
-                                Margin="0,0,8,0"
+                                Margin="{DynamicResource NumericUpDownClearButtonMargin}"
                                 HorizontalAlignment="Right"
                                 Command="{Binding $parent[u:NumericUpDown].Clear}"
                                 Focusable="False"
@@ -77,7 +77,7 @@
             <Setter Property="Theme" Value="{DynamicResource SplitButtonSpinner}" />
         </Style>
         <Style Selector="^.Split /template/ TextBox#PART_TextBox">
-            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlSquareCornerRadius}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

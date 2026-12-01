@@ -43,7 +43,14 @@
         <ResourceInclude Source="ImageViewer.axaml" />
         <ResourceInclude Source="KeyGestureInput.axaml" />
         <ResourceInclude Source="Motion.axaml" />
+        <ResourceInclude Source="MultiAutoCompleteBox.axaml" />
+        <ResourceInclude Source="MultiComboBox.axaml" />
+        <ResourceInclude Source="Notification.axaml" />
+        <ResourceInclude Source="NumPad.axaml" />
+        <ResourceInclude Source="NumericUpDown.axaml" />
+        <ResourceInclude Source="PathPicker.axaml" />
         <ResourceInclude Source="Picker.axaml" />
+        <ResourceInclude Source="PinCode.axaml" />
         <ResourceInclude Source="SegmentedInput.axaml" />
         <ResourceInclude Source="Selection.axaml" />
         <ResourceInclude Source="WindowChrome.axaml" />
