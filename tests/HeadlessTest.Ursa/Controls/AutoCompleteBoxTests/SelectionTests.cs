@@ -29,14 +29,6 @@ public class SelectionTests
         return popup?.GetLogicalDescendants().OfType<ListBox>().FirstOrDefault();
     }
 
-    private static void RaisePointerReleased(Control target, Visual root, Point position)
-    {
-        var pointer = new Pointer(Pointer.GetNextFreeId(), PointerType.Mouse, true);
-        var properties = new PointerPointProperties(RawInputModifiers.None, PointerUpdateKind.LeftButtonReleased);
-        target.RaiseEvent(new PointerReleasedEventArgs(
-            target, pointer, root, position, 0, properties, KeyModifiers.None, MouseButton.Left));
-    }
-
     [AvaloniaFact]
     public void Selecting_Item_In_Dropdown_Should_Keep_Selection_And_Close_Dropdown()
     {
@@ -56,36 +48,61 @@ public class SelectionTests
         window.UpdateLayout();
         Dispatcher.UIThread.RunJobs();
 
-        // Simulate a mouse click on the third item, mirroring the built-in selection
-        // adapter: the press moves focus into the popup and updates the ListBox
-        // selection, the release commits the selection (closes the dropdown and
-        // refocuses the textbox).
-        // Note: with Avalonia >= 12.1.6 the dropdown stays open while focus is inside
-        // it and the click is committed on release; older versions close it as soon as
-        // focus leaves the textbox and commit the selection at press time. Either way
-        // the final state below must hold.
+        // Click the third item with real pointer input. Avalonia >= 12.1.6 commits on
+        // release; older versions close the dropdown and commit as soon as focus enters it.
         var container = list.GetLogicalDescendants().OfType<ListBoxItem>()
             .FirstOrDefault(c => Equals(c.Content, "Charlie"));
         Assert.NotNull(container);
-        // Compute the click position while the popup is still attached: on Avalonia < 12.1.6
-        // the dropdown closes as soon as focus moves into it.
+        // Compute the click position before pressing: older versions detach the popup
+        // content once the dropdown closes.
         var position = container.TranslatePoint(
             new Point(container.Bounds.Width / 2, container.Bounds.Height / 2), window);
         Assert.NotNull(position);
 
-        container.Focus();
+        window.MouseDown(position.Value, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
 
-        list.SelectedItem = "Charlie";
-        Dispatcher.UIThread.RunJobs();
-        Assert.Equal("Charlie", box.SelectedItem);
-        Assert.Equal("Charlie", box.Text);
-
-        RaisePointerReleased(container, window, position.Value);
+        window.MouseUp(position.Value, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
 
         Assert.False(box.IsDropDownOpen);
         Assert.Equal("Charlie", box.SelectedItem);
         Assert.Equal("Charlie", box.Text);
+    }
+
+    [AvaloniaFact]
+    public void Releasing_On_Dropdown_Padding_Should_Not_Suppress_Reopen_On_Refocus()
+    {
+        var window = new Window { Width = 600, Height = 400 };
+        var box = CreateBox("Alpha", "Bravo", "Charlie", "Delta", "Echo");
+        var other = new TextBox { Width = 100, Height = 32 };
+        window.Content = new StackPanel { Children = { box, other } };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        box.Focus();
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(box.IsDropDownOpen);
+
+        var popup = box.GetTemplateChildOfType<Popup>("PART_Popup");
+        var border = Assert.IsType<Border>(popup?.Child);
+        window.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+
+        // Click the popup padding above the item list, i.e. not on a ListBoxItem.
+        var position = border.TranslatePoint(new Point(10, 2.5), window);
+        Assert.NotNull(position);
+        window.MouseMove(position.Value);
+        window.MouseDown(position.Value, MouseButton.Left);
+        window.MouseUp(position.Value, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+
+        other.Focus();
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(box.IsDropDownOpen);
+
+        box.Focus();
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(box.IsDropDownOpen);
     }
 }
