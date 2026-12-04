@@ -23,20 +23,6 @@ public class AutoCompleteBox : Avalonia.Controls.AutoCompleteBox, IClearControl
         MinimumPrefixLengthProperty.OverrideDefaultValue<AutoCompleteBox>(0);
     }
 
-    public AutoCompleteBox()
-    {
-        AddHandler(PointerReleasedEvent, OnCurrentPointerReleased, RoutingStrategies.Tunnel);
-    }
-
-    private void OnCurrentPointerReleased(object? sender, PointerReleasedEventArgs e)
-    {
-        var source = (e.Source as Control).FindAncestorOfType<ListBoxItem>();
-        if (source is not null)
-        {
-            _closeBySelectionFlag = true;
-        }
-    }
-
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         base.OnApplyTemplate(e);
@@ -45,17 +31,17 @@ public class AutoCompleteBox : Avalonia.Controls.AutoCompleteBox, IClearControl
         _textbox = e.NameScope.Find<TextBox>(PART_TextBox);
         _popup = e.NameScope.Find<Popup>(PartNames.PART_Popup);
         _textbox?.AddHandler(PointerPressedEvent, OnBoxPointerPressed, handledEventsToo: true);
-        // The dropdown is hosted in its own popup, so pointer releases on dropdown items never
-        // reach this control's own handlers. Track them on the popup content so that the
-        // GotFocus raised by the selection commit (which refocuses the textbox) does not
-        // reopen the dropdown.
+        // Releases inside the popup never reach this control's own handlers.
         _popup?.Child?.AddHandler(PointerReleasedEvent, OnPopupChildPointerReleased, RoutingStrategies.Tunnel);
         PseudoClasses.Set(PseudoClassName.PC_Empty, string.IsNullOrEmpty(Text));
     }
 
     private void OnPopupChildPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
-        _closeBySelectionFlag = true;
+        if ((e.Source as Control)?.FindAncestorOfType<ListBoxItem>() is not null)
+        {
+            _closeBySelectionFlag = true;
+        }
     }
 
     public void Clear()
@@ -78,12 +64,9 @@ public class AutoCompleteBox : Avalonia.Controls.AutoCompleteBox, IClearControl
 
     protected override void OnGotFocus(FocusChangedEventArgs e)
     {
-        // When focus moves into the dropdown (the user pressed an item), leave it there:
-        // the base OnGotFocus would redirect focus back to the textbox, which closes the
-        // dropdown before the click can be committed on release (Avalonia >= 12.1.6 keeps
-        // the dropdown open while focus is inside it).
-        if (e.Source is Visual v && _popup is not null &&
-            (_popup.IsInsidePopup(v) || (_popup.Child is { } child && child.IsVisualAncestorOf(v))))
+        // Leave focus inside the dropdown: the base OnGotFocus would pull it back to the
+        // textbox and close the dropdown before the click is committed on release.
+        if (IsInsideDropDown(e.Source as Visual))
         {
             return;
         }
@@ -107,23 +90,16 @@ public class AutoCompleteBox : Avalonia.Controls.AutoCompleteBox, IClearControl
             var value = change.GetNewValue<string?>();
             PseudoClasses.Set(PseudoClassName.PC_Empty, string.IsNullOrEmpty(value));
         }
-
-        if (change.Property == IsDropDownOpenProperty && change.GetNewValue<bool>() == false)
-        {
-
-        }
     }
 
     protected override void OnLostFocus(FocusChangedEventArgs e)
     {
         base.OnLostFocus(e);
         var newElement = e.NewFocusedElement;
-        if (newElement is Visual v && _popup is not null &&
-            (_popup.IsInsidePopup(v) || (_popup.Child is { } child && child.IsVisualAncestorOf(v))))
+        if (IsInsideDropDown(newElement as Visual))
         {
-            // On Avalonia < 12.1.6 the base closes the dropdown here; a later GotFocus
-            // (focus falling back to the textbox when the popup goes away) must not
-            // reopen it during the click.
+            // Avalonia < 12.1.6 closes the dropdown here; the GotFocus that follows must
+            // not reopen it.
             _closeBySelectionFlag = true;
             return;
         }
@@ -133,4 +109,9 @@ public class AutoCompleteBox : Avalonia.Controls.AutoCompleteBox, IClearControl
         }
         SetCurrentValue(IsDropDownOpenProperty, false);
     }
+
+    // Mirrors the private base IsInsideDropDown, plus the popup host for overlay popups.
+    private bool IsInsideDropDown(Visual? visual) =>
+        visual is not null && _popup is not null &&
+        (_popup.IsInsidePopup(visual) || (_popup.Child is { } child && child.IsVisualAncestorOf(visual)));
 }
