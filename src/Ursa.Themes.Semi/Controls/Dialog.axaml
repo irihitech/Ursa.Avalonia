@@ -1,8 +1,8 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
-    xmlns:iri="https://irihi.tech/shared" xmlns:semi="https://irihi.tech/semi">
+    xmlns:iri="https://irihi.tech/shared">
 
     <ControlTheme x:Key="{x:Type u:OverlayDialogHost}" TargetType="u:OverlayDialogHost">
         <Setter Property="OverlayMaskBrush" Value="{DynamicResource OverlayDialogMaskBrush}" />
@@ -14,7 +14,7 @@
         <Setter Property="CornerRadius" Value="{DynamicResource DialogCornerRadius}" />
         <Setter Property="Transitions">
             <Transitions>
-                <TransformOperationsTransition Property="RenderTransform" Duration="0.2" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="00:00:00.200" />
             </Transitions>
         </Setter>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
@@ -53,7 +53,7 @@
                                     <Button
                                         Name="{x:Static u:MessageBoxWindow.PART_CloseButton}"
                                         Grid.Column="1"
-                                        Margin="0,24,24,0"
+                                        Margin="{DynamicResource DialogCloseButtonMargin}"
                                         DockPanel.Dock="Right"
                                         Theme="{DynamicResource OverlayCloseButton}" />
                                 </Grid>
@@ -79,7 +79,7 @@
                 <MenuFlyout>
                     <MenuItem Command="{Binding $parent[u:DialogControlBase].Close}" Header="{DynamicResource STRING_MENU_DIALOG_CLOSE}">
                         <MenuItem.Icon>
-                            <PathIcon Data="{DynamicResource {x:Static semi:IconKeys.Close}}" Theme="{StaticResource InnerPathIcon}" />
+                            <PathIcon Data="{DynamicResource WindowCloseIconGlyph}" Theme="{StaticResource InnerPathIcon}" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuFlyout>
@@ -122,7 +122,7 @@
                     </MenuItem>
                     <MenuItem Command="{Binding $parent[u:DialogControlBase].Close}" Header="{DynamicResource STRING_MENU_DIALOG_CLOSE}">
                         <MenuItem.Icon>
-                            <PathIcon Data="{DynamicResource {x:Static semi:IconKeys.Close}}" Theme="{StaticResource InnerPathIcon}" />
+                            <PathIcon Data="{DynamicResource WindowCloseIconGlyph}" Theme="{StaticResource InnerPathIcon}" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuFlyout>
@@ -138,7 +138,7 @@
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="Transitions">
             <Transitions>
-                <TransformOperationsTransition Property="RenderTransform" Duration="0.2" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="00:00:00.200" />
             </Transitions>
         </Setter>
         <Setter Property="Template">
@@ -165,7 +165,7 @@
                                     VerticalScrollBarVisibility="{Binding (ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}">
                                     <ContentPresenter
                                         Name="PART_ContentPresenter"
-                                        Margin="24,8"
+                                        Margin="{DynamicResource DialogBodyMargin}"
                                         Content="{TemplateBinding Content}" />
                                 </ScrollViewer>
                                 <Grid Name="PART_Header" Grid.Row="0" ColumnDefinitions="Auto, *, Auto">
@@ -177,16 +177,16 @@
                                     <PathIcon
                                         Name="PART_Icon"
                                         Grid.Column="0"
-                                        Margin="24,24,8,0"
+                                        Margin="{DynamicResource DialogIconMargin}"
                                         VerticalAlignment="Center"
                                         Classes="ExtraLarge"
                                         Theme="{StaticResource InnerPathIcon}" />
                                     <TextBlock
                                         Name="PART_Title"
                                         Grid.Column="1"
-                                        Margin="0,24,0,0"
+                                        Margin="{DynamicResource DialogTitleWithIconMargin}"
                                         VerticalAlignment="Center"
-                                        FontSize="16"
+                                        FontSize="{DynamicResource DialogHeadingFontSize}"
                                         FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                         IsHitTestVisible="False"
                                         IsVisible="{TemplateBinding Title,
@@ -196,20 +196,20 @@
                                     <Button
                                         Name="{x:Static u:MessageBoxWindow.PART_CloseButton}"
                                         Grid.Column="2"
-                                        Margin="0,24,24,0"
+                                        Margin="{DynamicResource DialogCloseButtonMargin}"
                                         DockPanel.Dock="Right"
                                         Theme="{DynamicResource OverlayCloseButton}" />
                                 </Grid>
                                 <Grid
                                     Name="PART_Footer"
                                     Grid.Row="2"
-                                    Margin="24,0,24,24"
+                                    Margin="{DynamicResource DialogFooterMargin}"
                                     HorizontalAlignment="Right"
                                     ColumnDefinitions="Auto, Auto, Auto, Auto">
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_CancelButton}" Margin="8,0,0,0" />
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_NoButton}" Margin="8,0,0,0" />
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_YesButton}" Margin="8,0,0,0" />
-                                    <Button Name="{x:Static u:StandardDialogControl.PART_OKButton}" Margin="8,0,0,0" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_CancelButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_NoButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_YesButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                    <Button Name="{x:Static u:StandardDialogControl.PART_OKButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
                                 </Grid>
 
                             </Grid>
@@ -257,7 +257,7 @@
                 <Setter Property="IsVisible" Value="False" />
             </Style>
             <Style Selector="^ /template/ TextBlock#PART_Title">
-                <Setter Property="Margin" Value="24 24 0 0" />
+                <Setter Property="Margin" Value="{DynamicResource DialogTitleMargin}" />
             </Style>
             <Style Selector="^ /template/ Button#PART_OKButton">
                 <Setter Property="iri:ClassHelper.Classes" Value="Primary" />
@@ -375,7 +375,7 @@
                 <MenuFlyout>
                     <MenuItem Command="{Binding $parent[u:DialogControlBase].Close}" Header="{DynamicResource STRING_MENU_DIALOG_CLOSE}">
                         <MenuItem.Icon>
-                            <PathIcon Data="{DynamicResource {x:Static semi:IconKeys.Close}}" Theme="{StaticResource InnerPathIcon}" />
+                            <PathIcon Data="{DynamicResource WindowCloseIconGlyph}" Theme="{StaticResource InnerPathIcon}" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuFlyout>
@@ -421,7 +421,7 @@
                         CommandParameter="{x:Static u:DialogLayerChangeType.BringForward}"
                         Header="{DynamicResource STRING_MENU_DIALOG_CLOSE}">
                         <MenuItem.Icon>
-                            <PathIcon Data="{DynamicResource {x:Static semi:IconKeys.Close}}" Theme="{StaticResource InnerPathIcon}" />
+                            <PathIcon Data="{DynamicResource WindowCloseIconGlyph}" Theme="{StaticResource InnerPathIcon}" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuFlyout>
@@ -436,10 +436,10 @@
         <Setter Property="Foreground" Value="{DynamicResource WindowDefaultForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
         <Setter Property="FontFamily" Value="{DynamicResource DefaultFontFamily}" />
-        <Setter Property="Padding" Value="48 24" />
+        <Setter Property="Padding" Value="{DynamicResource DialogBodyPadding}" />
         <Setter Property="SizeToContent" Value="WidthAndHeight" />
         <Setter Property="WindowStartupLocation" Value="CenterOwner" />
-        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="1" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowChromeExtendedTitleBarHeightHint}" />
         <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
         <Setter Property="MinWidth" Value="{DynamicResource DialogMinWidth}" />
         <Setter Property="MinHeight" Value="{DynamicResource DialogMinHeight}" />
@@ -475,8 +475,8 @@
                                     Background="Transparent" />
                                 <TextBlock
                                     Grid.Column="0"
-                                    Margin="24,24,0,0"
-                                    FontSize="14"
+                                    Margin="{DynamicResource DialogTitleMargin}"
+                                    FontSize="{DynamicResource DefaultFontSize}"
                                     FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                     Text="{TemplateBinding Title}"
                                     TextTrimming="CharacterEllipsis"
@@ -484,7 +484,7 @@
                                 <Button
                                     Name="{x:Static u:MessageBoxWindow.PART_CloseButton}"
                                     Grid.Column="1"
-                                    Margin="0,24,24,0"
+                                    Margin="{DynamicResource DialogCloseButtonMargin}"
                                     Theme="{DynamicResource CloseButton}" />
                             </Grid>
 
@@ -503,10 +503,10 @@
         <Setter Property="Foreground" Value="{DynamicResource WindowDefaultForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
         <Setter Property="FontFamily" Value="{DynamicResource DefaultFontFamily}" />
-        <Setter Property="Padding" Value="48 24" />
+        <Setter Property="Padding" Value="{DynamicResource DialogBodyPadding}" />
         <Setter Property="SizeToContent" Value="WidthAndHeight" />
         <Setter Property="WindowStartupLocation" Value="CenterOwner" />
-        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="1" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="{DynamicResource WindowChromeExtendedTitleBarHeightHint}" />
         <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
         <Setter Property="MinWidth" Value="{DynamicResource DialogMinWidth}" />
         <Setter Property="MinHeight" Value="{DynamicResource DialogMinHeight}" />
@@ -529,7 +529,7 @@
                         <Grid RowDefinitions="Auto, *, Auto">
                             <ScrollViewer
                                 Grid.Row="1"
-                                Margin="24,8"
+                                Margin="{DynamicResource DialogBodyMargin}"
                                 HorizontalScrollBarVisibility="{Binding (ScrollViewer.HorizontalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}"
                                 VerticalScrollBarVisibility="{Binding (ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}">
                                 <ContentPresenter
@@ -545,16 +545,16 @@
                                 <PathIcon
                                     Name="PART_Icon"
                                     Grid.Column="0"
-                                    Margin="24,24,8,0"
+                                    Margin="{DynamicResource DialogIconMargin}"
                                     VerticalAlignment="Center"
                                     Classes="ExtraLarge"
                                     Theme="{StaticResource InnerPathIcon}" />
                                 <TextBlock
                                     Name="PART_Title"
                                     Grid.Column="1"
-                                    Margin="0,24,0,0"
+                                    Margin="{DynamicResource DialogTitleWithIconMargin}"
                                     VerticalAlignment="Center"
-                                    FontSize="16"
+                                    FontSize="{DynamicResource DialogHeadingFontSize}"
                                     FontWeight="{DynamicResource TextBlockTitleFontWeight}"
                                     IsHitTestVisible="False"
                                     IsVisible="{TemplateBinding Title,
@@ -564,20 +564,20 @@
                                 <Button
                                     Name="{x:Static u:MessageBoxWindow.PART_CloseButton}"
                                     Grid.Column="2"
-                                    Margin="0,24,24,0"
+                                    Margin="{DynamicResource DialogCloseButtonMargin}"
                                     DockPanel.Dock="Right"
                                     Theme="{DynamicResource CloseButton}" />
                             </Grid>
                             <StackPanel
                                 Grid.Row="2"
                                 Name="PART_Footer"
-                                Margin="24,0,24,24"
+                                Margin="{DynamicResource DialogFooterMargin}"
                                 HorizontalAlignment="Right"
                                 Orientation="Horizontal">
-                                <Button Name="{x:Static u:StandardDialogControl.PART_CancelButton}" Margin="8,0,0,0" />
-                                <Button Name="{x:Static u:StandardDialogControl.PART_NoButton}" Margin="8,0,0,0" />
-                                <Button Name="{x:Static u:StandardDialogControl.PART_YesButton}" Margin="8,0,0,0" />
-                                <Button Name="{x:Static u:StandardDialogControl.PART_OKButton}" Margin="8,0,0,0" />
+                                <Button Name="{x:Static u:StandardDialogControl.PART_CancelButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                <Button Name="{x:Static u:StandardDialogControl.PART_NoButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                <Button Name="{x:Static u:StandardDialogControl.PART_YesButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
+                                <Button Name="{x:Static u:StandardDialogControl.PART_OKButton}" Margin="{DynamicResource DialogActionButtonMargin}" />
                             </StackPanel>
 
                         </Grid>
@@ -614,7 +614,7 @@
                 <Setter Property="IsVisible" Value="False" />
             </Style>
             <Style Selector="^ /template/ TextBlock#PART_Title">
-                <Setter Property="Margin" Value="24 24 0 0" />
+                <Setter Property="Margin" Value="{DynamicResource DialogTitleMargin}" />
             </Style>
             <Style Selector="^ /template/ Button#PART_OKButton">
                 <Setter Property="iri:ClassHelper.Classes" Value="Primary" />

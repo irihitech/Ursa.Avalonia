@@ -1,7 +1,15 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="PaginationBackwardGlyph" ResourceKey="{x:Static semi:IconKeys.ChevronLeft}" />
+    <StaticResource x:Key="PaginationBorderBorderThickness" ResourceKey="{x:Static semi:VariableKeys.BorderThicknessControl}" />
+    <StaticResource x:Key="PaginationBorderPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessExtraTight}" />
+    <StaticResource x:Key="PaginationButtonMinHeight" ResourceKey="{x:Static semi:VariableKeys.HeightControlDefault}" />
+    <x:Double x:Key="PaginationButtonMinWidth">32</x:Double>
     <StaticResource x:Key="PaginationFastBackwardGlyph" ResourceKey="{x:Static semi:IconKeys.DoubleChevronLeft}" />
     <StaticResource x:Key="PaginationFastForwardGlyph" ResourceKey="{x:Static semi:IconKeys.DoubleChevronRight}" />
-    <StaticResource x:Key="PaginationBackwardGlyph" ResourceKey="{x:Static semi:IconKeys.ChevronLeft}" />
     <StaticResource x:Key="PaginationForwardGlyph" ResourceKey="{x:Static semi:IconKeys.ChevronRight}" />
     <StaticResource x:Key="PaginationMoreGlyph" ResourceKey="{x:Static semi:IconKeys.More}" />
+    <Thickness x:Key="PaginationPageSizeLabelMargin">8,0</Thickness>
+    <x:Double x:Key="PaginationQuickJumpInputWidth">50</x:Double>
+    <Thickness x:Key="PaginationQuickJumpLabelMargin">4,0</Thickness>
 </ResourceDictionary>

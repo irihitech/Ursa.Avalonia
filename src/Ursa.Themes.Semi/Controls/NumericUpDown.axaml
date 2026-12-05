@@ -11,7 +11,7 @@
                 <DataValidationErrors>
                     <ButtonSpinner
                         Name="PART_Spinner"
-                        MinWidth="0"
+                        MinWidth="{DynamicResource NumericUpDownSpinnerMinWidth}"
                         HorizontalContentAlignment="Stretch"
                         VerticalContentAlignment="Stretch"
                         AllowSpin="{TemplateBinding AllowSpin}"
@@ -44,7 +44,7 @@
                                 Cursor="SizeAll" />
                             <Button
                                 Name="PART_ClearButton"
-                                Margin="0,0,8,0"
+                                Margin="{DynamicResource NumericUpDownClearButtonMargin}"
                                 HorizontalAlignment="Right"
                                 Command="{Binding $parent[u:NumericUpDown].Clear}"
                                 Focusable="False"

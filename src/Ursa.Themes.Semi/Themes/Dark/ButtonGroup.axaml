@@ -1,7 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="ButtonGroupSeparatorForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorBorder}" />
-    <!--  Light  -->
     <StaticResource x:Key="ButtonGroupDefaultPrimaryForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />
     <StaticResource x:Key="ButtonGroupDefaultSecondaryForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorSecondary}" />
     <StaticResource x:Key="ButtonGroupDefaultTertiaryForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorTertiary}" />
@@ -17,8 +16,6 @@
     <SolidColorBrush x:Key="ButtonGroupDefaultPointeroverBorderBrush" Color="Transparent" />
     <SolidColorBrush x:Key="ButtonGroupDefaultPressedBorderBrush" Color="Transparent" />
     <SolidColorBrush x:Key="ButtonGroupDefaultDisabledBorderBrush" Color="Transparent" />
-    <!--  end Light  -->
-    <!--  Solid  -->
     <StaticResource x:Key="ButtonGroupSolidForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorWhite}" />
     <StaticResource x:Key="ButtonGroupSolidPrimaryBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />
     <StaticResource x:Key="ButtonGroupSolidPrimaryPointeroverBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimaryPointerover}" />
@@ -56,5 +53,6 @@
     <StaticResource x:Key="ButtonGroupSolidDangerBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorDanger}" />
     <StaticResource x:Key="ButtonGroupSolidDangerPointeroverBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorDangerPointerover}" />
     <StaticResource x:Key="ButtonGroupSolidDangerPressedBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorDangerActive}" />
-    <!--  end Solid  -->
+    <StaticResource x:Key="ButtonGroupSolidDisabledBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorBorder}" />
+    <StaticResource x:Key="ButtonGroupSolidDisabledForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorDisabledText}" />
 </ResourceDictionary>

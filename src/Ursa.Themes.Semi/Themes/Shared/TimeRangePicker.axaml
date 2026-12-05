@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="TimeRangePickerPopupMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessTight}" />
+    <Thickness x:Key="TimeRangePickerPopupTextBlockMargin">0,16</Thickness>
+    <x:Double x:Key="TimeRangePickerSeparatorHeight">1</x:Double>
+    <Thickness x:Key="TimeRangePickerSeparatorMargin">0,4</Thickness>
+    <x:Double x:Key="TimeRangePickerSeparatorWidth">1</x:Double>
+    <CornerRadius x:Key="TimeRangePickerStartTextBoxCornerRadius">3,0,0,3</CornerRadius>
+</ResourceDictionary>

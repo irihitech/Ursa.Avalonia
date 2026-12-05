@@ -64,7 +64,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        RenderTransformOrigin=".5,.5"
+                        RenderTransformOrigin="50%,50%"
                         Theme="{TemplateBinding BadgeTheme}"
                         UseLayoutRounding="False">
                         <Border.IsVisible>

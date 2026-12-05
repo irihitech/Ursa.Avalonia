@@ -1,5 +1,5 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="AvatarForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorWhite}" />
     <StaticResource x:Key="AvatarRedBackground" ResourceKey="{x:Static semi:PaletteKeys.Red3}" />
     <StaticResource x:Key="AvatarPinkBackground" ResourceKey="{x:Static semi:PaletteKeys.Pink3}" />

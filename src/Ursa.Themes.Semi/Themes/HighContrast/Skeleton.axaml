@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <LinearGradientBrush x:Key="SkeletonStartAnimationBackground"
+                      StartPoint="0%,100%"
+                      EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorButtonText}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SkeletonEndAnimationBackground"
+                      StartPoint="0%,100%"
+                      EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorButtonText}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
+    </LinearGradientBrush>
+    <StaticResource x:Key="SkeletonDefaultBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorGrayText}" />
+</ResourceDictionary>

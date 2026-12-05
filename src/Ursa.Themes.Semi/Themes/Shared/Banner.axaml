@@ -1,14 +1,15 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="BannerBorderPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessBaseTight}" />
+    <StaticResource x:Key="BannerBorderThickness" ResourceKey="{x:Static semi:VariableKeys.BorderThicknessControl}" />
+    <Thickness x:Key="BannerCloseButtonMargin">12,0,0,0</Thickness>
+    <StaticResource x:Key="BannerCloseIconGeometry" ResourceKey="{x:Static semi:IconKeys.Close}" />
+    <StaticResource x:Key="BannerContainerSpacing" ResourceKey="{x:Static semi:VariableKeys.SpacingSuperTight}" />
+    <StaticResource x:Key="BannerCornerRadius" ResourceKey="{x:Static semi:VariableKeys.BorderRadiusSmall}" />
+    <StaticResource x:Key="BannerErrorIconGeometry" ResourceKey="{x:Static semi:IconKeys.AlertCircle}" />
+    <Thickness x:Key="BannerIconMargin">0,0,12,0</Thickness>
     <StaticResource x:Key="BannerInformationIconGeometry" ResourceKey="{x:Static semi:IconKeys.InfoCircle}" />
     <StaticResource x:Key="BannerSuccessIconGeometry" ResourceKey="{x:Static semi:IconKeys.TickCircle}" />
+    <StaticResource x:Key="BannerTitleFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeHeader5}" />
     <StaticResource x:Key="BannerWarningIconGeometry" ResourceKey="{x:Static semi:IconKeys.AlertTriangle}" />
-    <StaticResource x:Key="BannerErrorIconGeometry" ResourceKey="{x:Static semi:IconKeys.AlertCircle}" />
-    <StaticResource x:Key="BannerCloseIconGeometry" ResourceKey="{x:Static semi:IconKeys.Close}" />
-
-    <CornerRadius x:Key="BannerCornerRadius">3</CornerRadius>
-    <Thickness x:Key="BannerBorderPadding">12</Thickness>
-    <Thickness x:Key="BannerBorderThickness">1</Thickness>
-    <Thickness x:Key="BannerIconMargin">0 0 12 0</Thickness>
-    <Thickness x:Key="BannerCloseButtonMargin">12 0 0 0</Thickness>
-    <x:Double x:Key="BannerTitleFontSize">18</x:Double>
 </ResourceDictionary>

@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="TimelineContentMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessTight}" />
+    <StaticResource x:Key="TimelineContentTextElementFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeSmall}" />
+    <StaticResource x:Key="TimelineDefaultIconSize" ResourceKey="{x:Static semi:VariableKeys.WidthIconSmall}" />
+    <Thickness x:Key="TimelineDescriptionMargin">8,2,8,12</Thickness>
+    <Thickness x:Key="TimelineDetailMargin">8,2</Thickness>
+    <Thickness x:Key="TimelineHeaderMargin">8,4</Thickness>
+    <x:Double x:Key="TimelineIconAxisRootWidth">2</x:Double>
+    <StaticResource x:Key="TimelineTimeFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeSmall}" />
+</ResourceDictionary>

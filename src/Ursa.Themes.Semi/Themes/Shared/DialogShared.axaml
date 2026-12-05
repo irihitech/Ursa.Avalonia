@@ -1,7 +1,20 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
-    <StaticResource x:Key="DialogQuestionIconGlyph" ResourceKey="{x:Static semi:IconKeys.HelpCircle}" />
-    <StaticResource x:Key="DialogInformationIconGlyph" ResourceKey="{x:Static semi:IconKeys.InfoCircle}" />
-    <StaticResource x:Key="DialogWarningIconGlyph" ResourceKey="{x:Static semi:IconKeys.AlertTriangle}" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <Thickness x:Key="DialogActionButtonMargin">8,0,0,0</Thickness>
+    <Thickness x:Key="DialogBodyMargin">24,8</Thickness>
+    <Thickness x:Key="DialogBodyPadding">48 24</Thickness>
+    <Thickness x:Key="DialogChoiceMargin">0,0,8,0</Thickness>
+    <Thickness x:Key="DialogCloseButtonMargin">0,24,24,0</Thickness>
+    <x:Double x:Key="DialogCloseButtonSize">24</x:Double>
     <StaticResource x:Key="DialogErrorIconGlyph" ResourceKey="{x:Static semi:IconKeys.AlertCircle}" />
+    <Thickness x:Key="DialogFooterMargin">24,0,24,24</Thickness>
+    <Thickness x:Key="DialogHeaderMargin">24,24,24,0</Thickness>
+    <StaticResource x:Key="DialogHeadingFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeHeader6}" />
+    <Thickness x:Key="DialogIconMargin">24,24,8,0</Thickness>
+    <StaticResource x:Key="DialogInformationIconGlyph" ResourceKey="{x:Static semi:IconKeys.InfoCircle}" />
+    <StaticResource x:Key="DialogQuestionIconGlyph" ResourceKey="{x:Static semi:IconKeys.HelpCircle}" />
     <StaticResource x:Key="DialogSuccessIconGlyph" ResourceKey="{x:Static semi:IconKeys.TickCircle}" />
+    <Thickness x:Key="DialogTitleMargin">24,24,0,0</Thickness>
+    <Thickness x:Key="DialogTitleWithIconMargin">0,24,0,0</Thickness>
+    <StaticResource x:Key="DialogWarningIconGlyph" ResourceKey="{x:Static semi:IconKeys.AlertTriangle}" />
 </ResourceDictionary>

@@ -1,7 +1,8 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="BreadcrumbItemForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
     <StaticResource x:Key="BreadcrumbItemSeparatorForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
     <StaticResource x:Key="BreadcrumbItemLastForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
     <StaticResource x:Key="BreadcrumbItemPointeroverForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="BreadcrumbItemPressedForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
 </ResourceDictionary>

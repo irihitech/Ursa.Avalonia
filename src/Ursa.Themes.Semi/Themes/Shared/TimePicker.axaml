@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <Thickness x:Key="TimePickerColumnSeparatorMargin">0,8</Thickness>
+    <x:Double x:Key="TimePickerColumnSeparatorWidth">0.5</x:Double>
+    <StaticResource x:Key="TimePickerPopupMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessTight}" />
+    <x:Double x:Key="TimePickerPresenterMaxHeight">300</x:Double>
+    <StaticResource x:Key="TimePickerSelectorItemHeight" ResourceKey="{x:Static semi:VariableKeys.HeightControlDefault}" />
+    <x:Double x:Key="TimePickerSelectorMinWidth">64</x:Double>
+</ResourceDictionary>

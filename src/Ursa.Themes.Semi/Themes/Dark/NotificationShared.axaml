@@ -1,5 +1,5 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="NotificationCardBoxShadows" ResourceKey="{x:Static semi:PaletteKeys.ShadowElevated}" />
     <StaticResource x:Key="NotificationCardLightBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorBackground0}" />
     <StaticResource x:Key="NotificationCardLightInformationBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />

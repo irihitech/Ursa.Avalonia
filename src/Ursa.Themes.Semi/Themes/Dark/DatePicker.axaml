@@ -1,6 +1,5 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
-    <!--CalenderDayButton-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
     <SolidColorBrush x:Key="CalenderDayBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalenderDayBorderBrush" Color="Transparent" />
     <StaticResource x:Key="CalenderDayInRangeBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimaryLight}" />
@@ -24,7 +23,6 @@
     <StaticResource x:Key="CalenderDayBlackoutForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorDisabledText}" />
     <StaticResource x:Key="CalenderDayBlackoutBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorDisabledFill}" />
     <StaticResource x:Key="CalenderDayBlackoutTodayBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimaryDisabled}" />
-    <!--CalenderYearButton-->
     <SolidColorBrush x:Key="CalenderYearBackground" Color="Transparent" />
     <SolidColorBrush x:Key="CalenderYearBorderBrush" Color="Transparent" />
     <StaticResource x:Key="CalenderYearPointeroverBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorFill0}" />
@@ -32,6 +30,5 @@
     <StaticResource x:Key="CalenderYearSelectedBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />
     <StaticResource x:Key="CalenderYearSelectedForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorWhite}" />
     <StaticResource x:Key="CalenderYearSelectedPointeroverBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimaryPointerover}" />
-    <!--CalenderView-->
     <SolidColorBrush x:Key="CalenderViewBackground" Color="Transparent" />
 </ResourceDictionary>

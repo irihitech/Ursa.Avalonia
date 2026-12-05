@@ -1,7 +1,13 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="BannerInformationBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindow}" />
-    <StaticResource x:Key="BannerBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindowText}" />
     <StaticResource x:Key="BannerInformationBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindowText}" />
+    <StaticResource x:Key="BannerSuccessBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonFace}" />
+    <StaticResource x:Key="BannerSuccessBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="BannerWarningBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonFace}" />
+    <StaticResource x:Key="BannerWarningBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="BannerErrorBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonFace}" />
+    <StaticResource x:Key="BannerErrorBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
     <StaticResource x:Key="BannerCloseButtonForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindowText}" />
+    <StaticResource x:Key="BannerBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindowText}" />
 </ResourceDictionary>

@@ -1,5 +1,5 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="ClosableTagForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorText0}" />
     <StaticResource x:Key="ClosableTagBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorBackground4}" />
     <SolidColorBrush x:Key="ClosableTagBorder" Opacity="0.7" Color="{StaticResource {x:Static semi:PaletteKeys.Grey2Color}}" />

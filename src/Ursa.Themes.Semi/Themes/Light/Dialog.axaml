@@ -1,5 +1,5 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="OverlayDialogMaskBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorOverlayBackground}" />
     <StaticResource x:Key="DialogBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorBackground2}" />
     <StaticResource x:Key="DialogInfoIconForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />

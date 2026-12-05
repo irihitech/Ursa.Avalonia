@@ -9,7 +9,7 @@
                 IterationCount="Infinite"
                 Easing="CubicEaseInOut"
                 PlaybackDirection="Alternate"
-                Duration="0:0:1.4">
+                Duration="00:00:01.400">
                 <KeyFrame Cue="0%">
                     <Setter Property="Background" Value="{DynamicResource SkeletonStartAnimationBackground}" />
                 </KeyFrame>

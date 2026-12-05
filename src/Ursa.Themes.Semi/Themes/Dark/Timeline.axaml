@@ -1,5 +1,5 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:semi="https://irihi.tech/semi">
+                    xmlns:semi="https://irihi.tech/semi">
     <StaticResource x:Key="TimelineHeaderForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorText0}" />
     <StaticResource x:Key="TimelineLineBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorFill2}" />
     <StaticResource x:Key="TimelineDefaultDotFill" ResourceKey="{x:Static semi:PaletteKeys.ColorTertiary}" />
@@ -7,4 +7,5 @@
     <StaticResource x:Key="TimelineSuccessDotFill" ResourceKey="{x:Static semi:PaletteKeys.ColorSuccess}" />
     <StaticResource x:Key="TimelineWarningDotFill" ResourceKey="{x:Static semi:PaletteKeys.ColorWarning}" />
     <StaticResource x:Key="TimelineErrorDotFill" ResourceKey="{x:Static semi:PaletteKeys.ColorDanger}" />
+    <SolidColorBrush x:Key="TimelineDefaultIconFill" Color="{x:Static Colors.Gray}" />
 </ResourceDictionary>

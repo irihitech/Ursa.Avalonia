@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <Thickness x:Key="BreadcrumbCompactItemMargin">2,0</Thickness>
+    <Thickness x:Key="BreadcrumbCompactSeparatorMargin">0,0,2,0</Thickness>
+    <Thickness x:Key="BreadcrumbDefaultItemMargin">4,0</Thickness>
+    <Thickness x:Key="BreadcrumbDefaultSeparatorMargin">0,0,4,0</Thickness>
+    <StaticResource x:Key="BreadcrumbFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeSmall}" />
+</ResourceDictionary>

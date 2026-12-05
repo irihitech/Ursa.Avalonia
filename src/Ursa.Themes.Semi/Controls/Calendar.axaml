@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
@@ -197,7 +197,7 @@
                 <Grid Background="{TemplateBinding Background}" RowDefinitions="Auto, *">
                     <Grid
                         Grid.Row="0"
-                        Margin="0,0,0,16"
+                        Margin="{DynamicResource CalendarGridMargin}"
                         ColumnDefinitions="Auto, Auto,*, Auto, Auto">
                         <u:IconButton
                             Name="{x:Static u:DatePickerCalendarView.PART_FastPreviousButton}"

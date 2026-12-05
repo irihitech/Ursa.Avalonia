@@ -1,7 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:u="https://irihi.tech/ursa" xmlns:semi="https://irihi.tech/semi">
+    xmlns:u="https://irihi.tech/ursa">
     <Design.PreviewWith>
         <u:ClassSelector Width="300">
             <u:ClassSelectorGroup Header="Size">
@@ -29,12 +29,12 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate TargetType="u:ClassSelectorGroup">
-                <StackPanel Margin="0 4">
+                <StackPanel Margin="{DynamicResource ClassSelectorStackPanelMargin}">
                     <ContentPresenter
-                        Margin="12 4"
+                        Margin="{DynamicResource ClassSelectorContentPresenterMargin}"
                         Content="{TemplateBinding Header}"
                         ContentTemplate="{TemplateBinding HeaderTemplate}"
-                        FontWeight="SemiBold"
+                        FontWeight="{DynamicResource ClassSelectorHeaderFontWeight}"
                         IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <ItemsPresenter ItemsPanel="{TemplateBinding ItemsPanel}" />
                 </StackPanel>
@@ -43,11 +43,11 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type u:ClassSelectorItem}" TargetType="u:ClassSelectorItem">
-        <Setter Property="Padding" Value="12 8" />
+        <Setter Property="Padding" Value="{DynamicResource ComboBoxItemDefaultPadding}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="MinHeight" Value="{DynamicResource ComboBoxDefaultHeight}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Background" Value="{DynamicResource ComboBoxItemBackground}" />
         <Setter Property="Template">
@@ -63,9 +63,9 @@
                             Name="CheckGlyph"
                             Width="{DynamicResource CheckBoxBoxGlyphWidth}"
                             Height="{DynamicResource CheckBoxBoxGlyphHeight}"
-                            Margin="0 0 8 0"
+                            Margin="{DynamicResource SelectionIndicatorMargin}"
                             VerticalAlignment="Center"
-                            Data="{DynamicResource {x:Static semi:IconKeys.Tick}}"
+                            Data="{DynamicResource MenuCheckGlyph}"
                             Opacity="0"
                             Theme="{DynamicResource InnerPathIcon}" />
                         <ContentPresenter

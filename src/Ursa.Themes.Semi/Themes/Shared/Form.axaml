@@ -1,0 +1,7 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Thickness x:Key="FormGroupHeaderMargin">0,28,0,0</Thickness>
+    <Thickness x:Key="FormItemMargin">0,8</Thickness>
+    <Thickness x:Key="FormLabelPanelMargin">0,0,0,4</Thickness>
+    <x:Double x:Key="FormGroupSeparatorThickness">1</x:Double>
+    <Thickness x:Key="FormGroupSeparatorMargin">0,8</Thickness>
+</ResourceDictionary>

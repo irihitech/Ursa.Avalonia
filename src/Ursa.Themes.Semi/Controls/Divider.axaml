@@ -23,7 +23,7 @@
 
     <ControlTheme x:Key="{x:Type u:Divider}" TargetType="u:Divider">
         <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="{DynamicResource DefaultFontSize}" />
 
         <Style Selector="^[Orientation=Horizontal]">
             <Style Selector="^[HorizontalContentAlignment=Left]">
