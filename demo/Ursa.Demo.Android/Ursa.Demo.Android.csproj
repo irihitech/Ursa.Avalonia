@@ -5,7 +5,7 @@
         <TargetFramework>net10.0-android</TargetFramework>
         <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
         <Nullable>enable</Nullable>
-        <ApplicationId>com.irihitech.Ursa</ApplicationId>
+        <ApplicationId>tech.irihi.ursa.demo</ApplicationId>
         <!-- versionCode: 2.3.2 -> 020302. -->
         <AndroidNumericVersion>$([System.Text.RegularExpressions.Regex]::Match($(Version), ^\d+\.\d+\.\d+).Value)</AndroidNumericVersion>
         <ApplicationVersion>$([System.Text.RegularExpressions.Regex]::Replace($([System.Text.RegularExpressions.Regex]::Replace($(AndroidNumericVersion), \b(\d)\b, 0$1)), \D, ))</ApplicationVersion>
