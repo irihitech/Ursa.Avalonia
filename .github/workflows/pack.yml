@@ -1,12 +1,21 @@
-name: Pack to NuGet
+name: Pack
 
 on:
   workflow_dispatch:
     inputs:
+      Target:
+        description: 'Where the packages go'
+        type: choice
+        options: [NuGet, Nightly]
+        default: NuGet
       Upload_to_NuGet:
-        description: 'Upload to NuGet'
+        description: 'Upload to NuGet (Target: NuGet)'
         default: true
         type: boolean
+      Version_Prefix:
+        description: 'Version prefix (Target: Nightly)'
+        default: '2.3.999'
+        type: string
       Ursa:
         description: 'Pack Ursa'
         default: true
@@ -25,62 +34,85 @@ on:
         type: boolean
   workflow_call:
     inputs:
+      Target:
+        type: string
+        default: NuGet
       Upload_to_NuGet:
         type: boolean
         default: false
       Ursa:
-        default: true
         type: boolean
+        default: true
       Ursa_Themes_Semi:
+        type: boolean
         default: true
-        type: boolean
       PrismExtension:
-        default: false
         type: boolean
+        default: false
       ReactiveUIExtension:
-        default: false
         type: boolean
-    secrets: {}
+        default: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
 
 jobs:
-  Pack_to_NuGet:
+  Pack:
     runs-on: ubuntu-latest
     permissions:
-        id-token: write
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Pack Ursa
-        if: ${{ inputs.Ursa }}
-        run: dotnet pack src/Ursa -o nugets
+      - name: Nightly version
+        if: ${{ inputs.Target == 'Nightly' }}
+        run: echo "PACK_ARGS=/p:Version=${{ inputs.Version_Prefix }}-nightly-$(date +'%Y%m%d%H%M%S')" >> "$GITHUB_ENV"
 
-      - name: Pack Ursa.Themes.Semi
-        if: ${{ inputs.Ursa_Themes_Semi }}
-        run: dotnet pack src/Ursa.Themes.Semi -o nugets
-
-      - name: Pack Prism Extension
-        if: ${{ inputs.PrismExtension }}
-        run: dotnet pack src/Ursa.PrismExtension -o nugets
-
-      - name: Pack ReactiveUI Extension
-        if: ${{ inputs.ReactiveUIExtension }}
-        run: dotnet pack src/Ursa.ReactiveUIExtension -o nugets
+      - name: Pack
+        env:
+          URSA: ${{ inputs.Ursa }}
+          URSA_THEMES_SEMI: ${{ inputs.Ursa_Themes_Semi }}
+          PRISM_EXTENSION: ${{ inputs.PrismExtension }}
+          REACTIVEUI_EXTENSION: ${{ inputs.ReactiveUIExtension }}
+        run: |
+          set -eu
+          status=0
+          for entry in \
+            Ursa:URSA \
+            Ursa.Themes.Semi:URSA_THEMES_SEMI \
+            Ursa.PrismExtension:PRISM_EXTENSION \
+            Ursa.ReactiveUIExtension:REACTIVEUI_EXTENSION; do
+            project="${entry%%:*}"
+            flag="${entry##*:}"
+            if [ "${!flag}" != true ]; then continue; fi
+            dotnet pack "src/$project" -o nugets ${PACK_ARGS:-} || status=1
+          done
+          exit $status
 
       - name: NuGet login (OIDC → temp API key)
         uses: NuGet/login@v1
         id: login
-        if: ${{ inputs.Upload_to_NuGet }}
+        if: ${{ inputs.Target == 'NuGet' && inputs.Upload_to_NuGet }}
         with:
-            user: ${{ secrets.NUGET_USER }}
+          user: ${{ secrets.NUGET_USER }}
 
       - name: NuGet push
-        if: ${{ inputs.Upload_to_NuGet }}
+        if: ${{ inputs.Target == 'NuGet' && inputs.Upload_to_NuGet }}
         run: dotnet nuget push nugets/*.nupkg --api-key ${{steps.login.outputs.NUGET_API_KEY}} --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Add Nightly NuGet Source
+        if: ${{ inputs.Target == 'Nightly' }}
+        run: dotnet nuget add source ${{ secrets.IRIHI_NUGET_NIGHTLY_FEED }} -n irihi.tech -u ${{ secrets.IRIHI_NUGET_USERNAME }} -p ${{ secrets.IRIHI_NUGET_PASSWORD }} --store-password-in-clear-text
+
+      - name: Publish Nightly Package
+        if: ${{ inputs.Target == 'Nightly' }}
+        run: dotnet nuget push "nugets/*.nupkg" --api-key ${{ secrets.IRIHI_NUGET_API_KEY }} --source irihi.tech --skip-duplicate
 
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: nugets
           path: nugets
-        if: always()
