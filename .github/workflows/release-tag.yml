@@ -85,12 +85,24 @@ jobs:
         env:
           SELECTED: ${{ needs.publish.outputs.selected }}
           ANDROID: ${{ needs.publish.outputs.android-names }}
+          # Package id : the input that selects it.
+          PACKAGES: >-
+            Irihi.Ursa:${{ inputs.Ursa }}
+            Irihi.Ursa.Themes.Semi:${{ inputs.Ursa_Themes_Semi }}
+            Irihi.Ursa.PrismExtension:${{ inputs.PrismExtension }}
+            Irihi.Ursa.ReactiveUIExtension:${{ inputs.ReactiveUIExtension }}
         run: |
           set -euo pipefail
           {
             echo '| Artifact | Status |'
             echo '| --- | --- |'
-            echo "| NuGet packages | $(ls dist/*.nupkg >/dev/null 2>&1 && echo ok || echo MISSING) |"
+            # [0-9] keeps Irihi.Ursa from matching Irihi.Ursa.Themes.Semi.
+            for entry in $PACKAGES; do
+              id="${entry%%:*}"
+              if [ "${entry##*:}" != true ]; then continue; fi
+              if ls dist/"$id".[0-9]*.nupkg >/dev/null 2>&1; then status=ok; else status=MISSING; fi
+              echo "| $id | $status |"
+            done
             for name in ${SELECTED//,/ } ${ANDROID//,/ }; do
               if ls dist/"$name".* >/dev/null 2>&1; then status=ok; else status=MISSING; fi
               echo "| $name | $status |"
