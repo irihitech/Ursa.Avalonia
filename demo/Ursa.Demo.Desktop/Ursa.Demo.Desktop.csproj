@@ -7,6 +7,7 @@
     <Nullable>enable</Nullable>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>..\Ursa.Demo\Assets\ursa.ico</ApplicationIcon>
     <!-- Uncomment below to enable Native AOT compilation-->
     <!--<PublishAot>true</PublishAot>-->
   </PropertyGroup>

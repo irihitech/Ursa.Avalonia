@@ -37,9 +37,9 @@
                     </Border>
                 </u:Avatar.HoverMask>
             </u:Avatar>
-            <u:Avatar Source="../../Assets/Ursa.ico" />
-            <u:Avatar Source="../../Assets/IRIHI.png" />
-            <u:Avatar Source="../../Assets/WORLD.png" />
+            <u:Avatar Source="/Assets/ursa.ico" />
+            <u:Avatar Source="/Assets/IRIHI.png" />
+            <u:Avatar Source="/Assets/WORLD.png" />
         </StackPanel>
         <StackPanel Orientation="Horizontal">
             <u:Avatar Classes="Red" />
@@ -75,7 +75,7 @@
             <u:Avatar Classes="Square Default Green" />
             <u:Avatar Classes="Square Medium Green" />
             <u:Avatar Classes="Square Large Green" />
-            <u:Avatar Classes="Square ExtraLarge Green" Source="../../Assets/Ursa.ico">
+            <u:Avatar Classes="Square ExtraLarge Green" Source="/Assets/ursa.ico">
                 <u:Avatar.HoverMask>
                     <Border Opacity="0.6">
                         <Panel>

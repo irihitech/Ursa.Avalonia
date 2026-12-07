@@ -27,7 +27,7 @@
                 CornerRadius="2"
                 IsActive="{Binding #active.IsChecked}"
                 IsLoading="{Binding #loading.IsChecked}">
-                <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="../../Assets/Ursa.ico" />
+                <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="/Assets/IRIHI.png" />
             </u:Skeleton>
             <UniformGrid
                 Grid.Column="1"

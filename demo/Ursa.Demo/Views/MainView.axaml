@@ -3,8 +3,8 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:dataTemplates="clr-namespace:Ursa.Demo.DataTemplates"
+    xmlns:branding="clr-namespace:Irihi.Branding;assembly=Irihi.Branding"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:iri="https://irihi.tech/shared"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:u="https://irihi.tech/ursa"
     xmlns:vm="using:Ursa.Demo.ViewModels"
@@ -139,7 +139,7 @@
                                     u:NavMenu.CanToggle="True"
                                     Background="Transparent"
                                     DockPanel.Dock="Left">
-                                    <iri:IrihiLogo Width="32" Fill="{DynamicResource SemiGrey7}" />
+                                    <branding:IrihiIcon Size="32" Icon="Ursa" />
                                 </Panel>
                                 <TextBlock
                                     VerticalAlignment="Center"
