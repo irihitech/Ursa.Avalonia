@@ -2,7 +2,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
-    xmlns:converters="using:Ursa.Converters">
+    xmlns:converters="using:Ursa.Converters" xmlns:semi="https://irihi.tech/semi">
     <Design.PreviewWith>
         <StackPanel Orientation="Horizontal" Margin="20" Width="300" Spacing="10">
             <u:Badge Header="5">
@@ -15,7 +15,7 @@
                 <u:Badge.Header>
                     <PathIcon
                         Theme="{StaticResource InnerPathIcon}"
-                        Data="{StaticResource SemiIconLock}" />
+                        Data="{StaticResource {x:Static semi:IconKeys.Lock}}" />
                 </u:Badge.Header>
                 <u:Avatar Classes="Square Blue" Content="YL" />
             </u:Badge>

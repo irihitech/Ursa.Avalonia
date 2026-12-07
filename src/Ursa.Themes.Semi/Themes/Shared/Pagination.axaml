@@ -1,7 +1,7 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="PaginationFastBackwardGlyph" ResourceKey="SemiIconDoubleChevronLeft" />
-    <StaticResource x:Key="PaginationFastForwardGlyph" ResourceKey="SemiIconDoubleChevronRight" />
-    <StaticResource x:Key="PaginationBackwardGlyph" ResourceKey="SemiIconChevronLeft" />
-    <StaticResource x:Key="PaginationForwardGlyph" ResourceKey="SemiIconChevronRight" />
-    <StaticResource x:Key="PaginationMoreGlyph" ResourceKey="SemiIconMore" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="PaginationFastBackwardGlyph" ResourceKey="{x:Static semi:IconKeys.DoubleChevronLeft}" />
+    <StaticResource x:Key="PaginationFastForwardGlyph" ResourceKey="{x:Static semi:IconKeys.DoubleChevronRight}" />
+    <StaticResource x:Key="PaginationBackwardGlyph" ResourceKey="{x:Static semi:IconKeys.ChevronLeft}" />
+    <StaticResource x:Key="PaginationForwardGlyph" ResourceKey="{x:Static semi:IconKeys.ChevronRight}" />
+    <StaticResource x:Key="PaginationMoreGlyph" ResourceKey="{x:Static semi:IconKeys.More}" />
 </ResourceDictionary>

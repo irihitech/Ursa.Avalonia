@@ -1,9 +1,9 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="BannerInformationIconGeometry" ResourceKey="SemiIconInfoCircle" />
-    <StaticResource x:Key="BannerSuccessIconGeometry" ResourceKey="SemiIconTickCircle" />
-    <StaticResource x:Key="BannerWarningIconGeometry" ResourceKey="SemiIconAlertTriangle" />
-    <StaticResource x:Key="BannerErrorIconGeometry" ResourceKey="SemiIconAlertCircle" />
-    <StaticResource x:Key="BannerCloseIconGeometry" ResourceKey="SemiIconClose" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="BannerInformationIconGeometry" ResourceKey="{x:Static semi:IconKeys.InfoCircle}" />
+    <StaticResource x:Key="BannerSuccessIconGeometry" ResourceKey="{x:Static semi:IconKeys.TickCircle}" />
+    <StaticResource x:Key="BannerWarningIconGeometry" ResourceKey="{x:Static semi:IconKeys.AlertTriangle}" />
+    <StaticResource x:Key="BannerErrorIconGeometry" ResourceKey="{x:Static semi:IconKeys.AlertCircle}" />
+    <StaticResource x:Key="BannerCloseIconGeometry" ResourceKey="{x:Static semi:IconKeys.Close}" />
 
     <CornerRadius x:Key="BannerCornerRadius">3</CornerRadius>
     <Thickness x:Key="BannerBorderPadding">12</Thickness>

@@ -1,7 +1,7 @@
 <ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:u="https://irihi.tech/ursa">
+    xmlns:u="https://irihi.tech/ursa" xmlns:semi="https://irihi.tech/semi">
     <Design.PreviewWith>
         <u:ClassSelector Width="300">
             <u:ClassSelectorGroup Header="Size">
@@ -65,7 +65,7 @@
                             Height="{DynamicResource CheckBoxBoxGlyphHeight}"
                             Margin="0 0 8 0"
                             VerticalAlignment="Center"
-                            Data="{DynamicResource SemiIconTick}"
+                            Data="{DynamicResource {x:Static semi:IconKeys.Tick}}"
                             Opacity="0"
                             Theme="{DynamicResource InnerPathIcon}" />
                         <ContentPresenter

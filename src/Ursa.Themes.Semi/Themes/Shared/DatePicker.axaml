@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
     <!--CalenderDayButton-->
     <x:Double x:Key="CalenderDayMinWidth">32</x:Double>
     <x:Double x:Key="CalenderDayMinHeight">32</x:Double>
@@ -25,6 +25,6 @@
     <x:Double x:Key="CalenderViewMinHeight">260</x:Double>
     <x:Double x:Key="CalenderViewPathIconWidth">12</x:Double>
     <x:Double x:Key="CalenderViewPathIconHeight">12</x:Double>
-    <StaticResource x:Key="CalendarViewFastForwardGlyph" ResourceKey="SemiIconDoubleChevronLeft" />
-    <StaticResource x:Key="CalendarViewFastBackwardGlyph" ResourceKey="SemiIconDoubleChevronRight" />
+    <StaticResource x:Key="CalendarViewFastForwardGlyph" ResourceKey="{x:Static semi:IconKeys.DoubleChevronLeft}" />
+    <StaticResource x:Key="CalendarViewFastBackwardGlyph" ResourceKey="{x:Static semi:IconKeys.DoubleChevronRight}" />
 </ResourceDictionary>

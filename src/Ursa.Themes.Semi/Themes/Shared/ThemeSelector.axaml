@@ -1,5 +1,5 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ThemeSelectorButtonDarkGlyph" ResourceKey="SemiIconMoon" />
-    <StaticResource x:Key="ThemeSelectorButtonLightGlyph" ResourceKey="SemiIconSun" />
-    <StaticResource x:Key="ThemeSelectorButtonDefaultGlyph" ResourceKey="SemiIconContrast" />
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="ThemeSelectorButtonDarkGlyph" ResourceKey="{x:Static semi:IconKeys.Moon}" />
+    <StaticResource x:Key="ThemeSelectorButtonLightGlyph" ResourceKey="{x:Static semi:IconKeys.Sun}" />
+    <StaticResource x:Key="ThemeSelectorButtonDefaultGlyph" ResourceKey="{x:Static semi:IconKeys.Contrast}" />
 </ResourceDictionary>

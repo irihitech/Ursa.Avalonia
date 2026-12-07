@@ -1,7 +1,7 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="DialogQuestionIconGlyph" ResourceKey="SemiIconHelpCircle" />
-    <StaticResource x:Key="DialogInformationIconGlyph" ResourceKey="SemiIconInfoCircle" />
-    <StaticResource x:Key="DialogWarningIconGlyph" ResourceKey="SemiIconAlertTriangle" />
-    <StaticResource x:Key="DialogErrorIconGlyph" ResourceKey="SemiIconAlertCircle" />
-    <StaticResource x:Key="DialogSuccessIconGlyph" ResourceKey="SemiIconTickCircle" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="DialogQuestionIconGlyph" ResourceKey="{x:Static semi:IconKeys.HelpCircle}" />
+    <StaticResource x:Key="DialogInformationIconGlyph" ResourceKey="{x:Static semi:IconKeys.InfoCircle}" />
+    <StaticResource x:Key="DialogWarningIconGlyph" ResourceKey="{x:Static semi:IconKeys.AlertTriangle}" />
+    <StaticResource x:Key="DialogErrorIconGlyph" ResourceKey="{x:Static semi:IconKeys.AlertCircle}" />
+    <StaticResource x:Key="DialogSuccessIconGlyph" ResourceKey="{x:Static semi:IconKeys.TickCircle}" />
 </ResourceDictionary>
