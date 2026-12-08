@@ -1,0 +1,6 @@
+<Project>
+    <!-- The one place the version is bumped. -->
+    <PropertyGroup>
+        <Version>2.3.2</Version>
+    </PropertyGroup>
+</Project>

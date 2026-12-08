@@ -3,6 +3,10 @@ name: Release Tag
 on:
   workflow_dispatch:
     inputs:
+      Tag_Name:
+        description: 'Release tag (e.g. v2.3.2). Leave empty to use the current ref tag.'
+        default: ''
+        type: string
       Upload_to_NuGet:
         description: 'Upload to NuGet'
         default: false
@@ -24,6 +28,14 @@ on:
         default: false
         type: boolean
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
 jobs:
   nuget:
     uses: ./.github/workflows/pack.yml
@@ -39,34 +51,72 @@ jobs:
     uses: ./.github/workflows/publish.yml
 
   draft-release:
-    needs: [ nuget,publish ]
+    needs: [ nuget, publish ]
+    # Still runs when a platform fails, so the draft lists what is missing.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/download-artifact@v8
-
-      - name: Display structure of downloaded files
-        run: ls -R
-
-      - name: Zip artifacts
+      - name: Resolve tag
+        id: tag
+        env:
+          TAG_NAME: ${{ inputs.Tag_Name }}
         run: |
-          zip -rj Ursa.Demo.Desktop.win-x64.zip Ursa.Demo.Desktop.win-x64
-          zip -rj Ursa.Demo.Desktop.win-x64.NativeAOT.zip Ursa.Demo.Desktop.win-x64.NativeAOT
-          zip -rj Ursa.Demo.Desktop.linux-x64.zip Ursa.Demo.Desktop.linux-x64
-          zip -rj Ursa.Demo.Desktop.linux-x64.NativeAOT.zip Ursa.Demo.Desktop.linux-x64.NativeAOT
-          zip -rj Ursa.Demo.Desktop.osx-arm64.zip Ursa.Demo.Desktop.osx-arm64
-          cd Ursa.Demo.Desktop.osx-arm64.NativeAOT
-          zip -r ../Ursa.Demo.Desktop.osx-arm64.NativeAOT.zip .
+          set -eu
+          tag="$TAG_NAME"
+          if [ -z "$tag" ]; then
+            if [[ "$GITHUB_REF" != refs/tags/* ]]; then
+              echo "::error::Tag_Name is empty and the run was not started from a tag."
+              exit 1
+            fi
+            tag="$GITHUB_REF_NAME"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-      - name: Display structure of zipped files
-        run: ls -R
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: '*'
+          path: dist
+          merge-multiple: true
+
+      - name: Check for missing artifacts
+        env:
+          SELECTED: ${{ needs.publish.outputs.selected }}
+          ANDROID: ${{ needs.publish.outputs.android-names }}
+          # Package id : the input that selects it.
+          PACKAGES: >-
+            Irihi.Ursa:${{ inputs.Ursa }}
+            Irihi.Ursa.Themes.Semi:${{ inputs.Ursa_Themes_Semi }}
+            Irihi.Ursa.PrismExtension:${{ inputs.PrismExtension }}
+            Irihi.Ursa.ReactiveUIExtension:${{ inputs.ReactiveUIExtension }}
+        run: |
+          set -euo pipefail
+          {
+            echo '| Artifact | Status |'
+            echo '| --- | --- |'
+            # [0-9] keeps Irihi.Ursa from matching Irihi.Ursa.Themes.Semi.
+            for entry in $PACKAGES; do
+              id="${entry%%:*}"
+              if [ "${entry##*:}" != true ]; then continue; fi
+              if ls dist/"$id".[0-9]*.nupkg >/dev/null 2>&1; then status=ok; else status=MISSING; fi
+              echo "| $id | $status |"
+            done
+            for name in ${SELECTED//,/ } ${ANDROID//,/ }; do
+              if ls dist/"$name".* >/dev/null 2>&1; then status=ok; else status=MISSING; fi
+              echo "| $name | $status |"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if grep -q MISSING "$GITHUB_STEP_SUMMARY"; then
+            echo "::warning::Some artifacts are missing, see the job summary. Check the draft before publishing it."
+          fi
 
       - name: Release
         uses: softprops/action-gh-release@v3
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           generate_release_notes: true
           draft: true
-          files: |
-            nugets/*.nupkg
-            android-arm64/*.apk
-            *.zip
+          tag_name: ${{ steps.tag.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          files: dist/*

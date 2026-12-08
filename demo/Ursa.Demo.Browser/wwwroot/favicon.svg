@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 720 720">
+  <style>
+    .navy { fill: #002C6B; }
+    .ursa-grey5 { fill: #6B7075; }
+    .ursa-blue5 { fill: #0064FA; }
+    @media (prefers-color-scheme: dark) {
+      .navy { fill: #EFF8FF; }
+      .ursa-grey5 { fill: #888D92; }
+      .ursa-blue5 { fill: #54A9FF; }
+    }
+  </style>
+  <path class="navy" d="M72 36H648A72 72 0 0 1 720 108V612A72 72 0 0 1 648 684H72A72 72 0 0 1 0 612V108A72 72 0 0 1 72 36ZM72 144H648A36 36 0 0 1 684 180V612A36 36 0 0 1 648 648H72A36 36 0 0 1 36 612V180A36 36 0 0 1 72 144Z M420 90A24 24 0 1 1 468 90A24 24 0 1 1 420 90ZM528 90A24 24 0 1 1 576 90A24 24 0 1 1 528 90ZM636 90A24 24 0 1 1 684 90A24 24 0 1 1 636 90Z" fill-rule="evenodd"/>
+  <path class="ursa-grey5" d="M450 180H630A18 18 0 0 1 648 198V306A18 18 0 0 1 630 324H450A18 18 0 0 1 432 306V198A18 18 0 0 1 450 180Z" fill-rule="nonzero"/>
+  <path class="ursa-blue5" d="M450 360H630A18 18 0 0 1 648 378V594A18 18 0 0 1 630 612H450A18 18 0 0 1 432 594V378A18 18 0 0 1 450 360Z" fill-rule="nonzero"/>
+  <path class="ursa-grey5" d="M90 504H378A18 18 0 0 1 396 522V594A18 18 0 0 1 378 612H90A18 18 0 0 1 72 594V522A18 18 0 0 1 90 504Z" fill-rule="nonzero"/>
+  <path class="navy" d="M72 180H360V252H216V324H144V468H72ZM216 324H288V396H216ZM288 396H360V468H288Z" fill-rule="nonzero"/>
+</svg>

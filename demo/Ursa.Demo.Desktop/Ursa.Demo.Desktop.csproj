@@ -1,29 +1,33 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-    <PropertyGroup>
-        <OutputType>WinExe</OutputType>
-        <!--If you are willing to use Windows/MacOS native APIs you will need to create 3 projects.
-        One for Windows with net8.0-windows TFM, one for MacOS with net8.0-macos and one with net8.0 TFM for Linux.-->
-        <TargetFramework>net10.0</TargetFramework>
-        <Nullable>enable</Nullable>
-        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
-        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-        <!-- Uncomment below to enable Native AOT compilation-->
-        <!--<PublishAot>true</PublishAot>-->
-    </PropertyGroup>
+  <Import Project="..\..\src\Version.props"/>
 
-    <PropertyGroup>
-        <ApplicationManifest>app.manifest</ApplicationManifest>
-    </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>..\Ursa.Demo\Assets\ursa.ico</ApplicationIcon>
+    <!-- Uncomment below to enable Native AOT compilation-->
+    <!--<PublishAot>true</PublishAot>-->
+  </PropertyGroup>
 
-    <ItemGroup>
-        <TrimmerRootAssembly Include="Ursa.Demo"/>
-    </ItemGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
 
-    <ItemGroup>
-        <PackageReference Include="Avalonia.Desktop"/>
-    </ItemGroup>
+  <Import Project="Ursa.Demo.Desktop.macOS.targets"/>
 
-    <ItemGroup>
-        <ProjectReference Include="..\Ursa.Demo\Ursa.Demo.csproj"/>
-    </ItemGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Ursa.Demo"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ursa.Demo\Ursa.Demo.csproj"/>
+  </ItemGroup>
+
 </Project>

@@ -27,6 +27,18 @@
             <Setter Property="Padding" Value="24 12" />
         </Style>
     </Application.Styles>
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <WindowIcon x:Key="DemoAppIcon">/Assets/ursa.ico</WindowIcon>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <WindowIcon x:Key="DemoAppIcon">/Assets/ursa-dark.ico</WindowIcon>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
     <NativeMenu.Menu>
         <NativeMenu>
             <NativeMenuItem
