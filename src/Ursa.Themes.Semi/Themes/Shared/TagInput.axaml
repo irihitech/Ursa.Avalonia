@@ -1,3 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StaticResource x:Key="ClosableTagCloseIconGlyph" ResourceKey="SemiIconClose" />
+    <!--  Shared by TagInput, MultiAutoCompleteBox and MultiComboBox. The first tag text aligns with TextBoxContentPadding (12), and so does the input text when there are no tags.  -->
+    <Thickness x:Key="TagInputItemsMargin">2 0 0 0</Thickness>
+    <Thickness x:Key="TagInputTextBoxMargin">10 0 0 0</Thickness>
 </ResourceDictionary>

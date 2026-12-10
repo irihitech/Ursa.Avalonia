@@ -71,6 +71,7 @@
                                     Background="{x:Null}"
                                     HorizontalScrollBarVisibility="Disabled">
                                     <u:MultiComboBoxSelectedItemList
+                                        Margin="{DynamicResource TagInputItemsMargin}"
                                         VerticalAlignment="Center"
                                         ItemTemplate="{TemplateBinding SelectedItemTemplate}"
                                         ItemsSource="{TemplateBinding SelectedItems}"
