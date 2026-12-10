@@ -31,6 +31,7 @@
                         <u:MultiComboBoxSelectedItemList
                             Name="PART_ItemsControl"
                             HorizontalAlignment="Stretch"
+                            Margin="{DynamicResource TagInputItemsMargin}"
                             RemoveCommand="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Close}"
                             ItemTemplate="{TemplateBinding ItemTemplate}"
                             ItemsSource="{TemplateBinding Tags}">
@@ -38,7 +39,7 @@
                                 <ItemsPanelTemplate>
                                     <u:WrapPanelWithTrailingItem TrailingWrapWidth="24" >
                                         <u:WrapPanelWithTrailingItem.TrailingItem>
-                                            <TextBox VerticalAlignment="Center" MinHeight="24" Margin="{DynamicResource TextBoxContentPadding}" Theme="{DynamicResource TagInputTextBoxTheme}" />
+                                            <TextBox VerticalAlignment="Center" MinHeight="24" Margin="{DynamicResource TagInputTextBoxMargin}" Theme="{DynamicResource TagInputTextBoxTheme}" />
                                         </u:WrapPanelWithTrailingItem.TrailingItem>
                                     </u:WrapPanelWithTrailingItem>
                                 </ItemsPanelTemplate>

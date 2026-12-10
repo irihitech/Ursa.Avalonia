@@ -15,6 +15,7 @@
                         VerticalAlignment="Stretch"
                         Background="{DynamicResource TextBoxDefaultBackground}"
                         BorderBrush="{DynamicResource TextBoxDefaultBorderBrush}"
+                        BorderThickness="{DynamicResource TextBoxBorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}">
                         <Grid ColumnDefinitions="Auto, *, Auto">
                             <ContentPresenter
@@ -29,7 +30,7 @@
                             <u:MultiComboBoxSelectedItemList
                                 Name="{x:Static u:MultiAutoCompleteBox.PART_SelectedItemsControl}"
                                 Grid.Column="1"
-                                Margin="8,0,0,0"
+                                Margin="{DynamicResource TagInputItemsMargin}"
                                 VerticalAlignment="Center"
                                 ItemTemplate="{TemplateBinding SelectedItemTemplate}"
                                 ItemsSource="{TemplateBinding SelectedItems}"
@@ -40,6 +41,7 @@
                                             <u:WrapPanelWithTrailingItem.TrailingItem>
                                                 <TextBox
                                                     MinWidth="24"
+                                                    Margin="{DynamicResource TagInputTextBoxMargin}"
                                                     VerticalAlignment="Center"
                                                     Theme="{DynamicResource TagInputTextBoxTheme}" />
                                             </u:WrapPanelWithTrailingItem.TrailingItem>
