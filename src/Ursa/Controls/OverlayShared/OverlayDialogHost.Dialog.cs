@@ -84,13 +84,13 @@ public partial class OverlayDialogHost
 
         if (layer.Mask is not null)
         {
-            Children.Remove(layer.Mask);
             if (layer.Modal)
             {
                 _modalCount--;
                 SetCurrentValue(IsInModalStatusProperty, _modalCount > 0);
                 if (!IsAnimationDisabled) await MaskDisappearAnimation.RunAsync(layer.Mask);
             }
+            Children.Remove(layer.Mask);
         }
 
         ResetZIndices();
