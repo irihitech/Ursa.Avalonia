@@ -24,9 +24,40 @@ public partial class OverlayDialogHost: Canvas
         internal readonly PureRectangle? Mask = mask;
         internal readonly OverlayFeedbackElement Element = element;
         internal readonly bool Modal = modal;
+        internal bool IsClosing;
     }
 
     private int _modalCount;
+    private bool _isDetaching;
+    private bool ShouldAnimateClose => !IsAnimationDisabled && !_isDetaching && this.IsAttachedToVisualTree();
+
+    private DialogPair? FindActiveLayer(OverlayFeedbackElement element) =>
+        _layers.FirstOrDefault(a => !a.IsClosing && a.Element == element);
+
+    private void BeginCloseLayer(DialogPair layer)
+    {
+        layer.IsClosing = true;
+        layer.Element.IsHitTestVisible = false;
+        if (layer.Mask is { } mask)
+        {
+            mask.IsHitTestVisible = false;
+            mask.RemoveHandler(PointerReleasedEvent, ClickMaskToCloseDialog);
+            mask.RemoveHandler(PointerPressedEvent, DragMaskToMoveWindow);
+        }
+        if (layer.Modal)
+        {
+            _modalCount--;
+            SetCurrentValue(IsInModalStatusProperty, _modalCount > 0);
+        }
+    }
+
+    private void CompleteCloseLayer(DialogPair layer)
+    {
+        if (!_layers.Remove(layer)) return;
+        if (layer.Element.Parent == this) Children.Remove(layer.Element);
+        if (layer.Mask is not null) Children.Remove(layer.Mask);
+        ResetZIndices();
+    }
 
     public static readonly AttachedProperty<bool> IsModalStatusScopeProperty =
         AvaloniaProperty.RegisterAttached<OverlayDialogHost, Control, bool>("IsModalStatusScope");
@@ -147,11 +178,8 @@ public partial class OverlayDialogHost: Canvas
     private void ClickMaskToCloseDialog(object? sender, PointerReleasedEventArgs e)
     {
         if (sender is not PureRectangle border) return;
-        var layer = _layers.FirstOrDefault(a => a.Mask == border);
-        if (layer is null) return;
-        border.RemoveHandler(PointerReleasedEvent, ClickMaskToCloseDialog);
-        border.RemoveHandler(PointerPressedEvent, DragMaskToMoveWindow);
-        layer.Element.Close();
+        var layer = _layers.FirstOrDefault(a => !a.IsClosing && a.Mask == border);
+        layer?.Element.Close();
     }
     private IDisposable? _modalStatusSubscription;
     private int? _toplevelHash;
@@ -176,12 +204,23 @@ public partial class OverlayDialogHost: Canvas
     
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
-        while (_layers.Count>0)
+        OverlayDialogManager.UnregisterHost(HostId, _toplevelHash);
+        _isDetaching = true;
+        try
         {
-            _layers[0].Element.Close();
+            foreach (var layer in _layers.ToArray())
+            {
+                if (layer.IsClosing)
+                    CompleteCloseLayer(layer);
+                else
+                    layer.Element.Close();
+            }
+        }
+        finally
+        {
+            _isDetaching = false;
         }
         _modalStatusSubscription?.Dispose();
-        OverlayDialogManager.UnregisterHost(HostId, _toplevelHash);
         base.OnDetachedFromVisualTree(e);
     }
     
@@ -196,6 +235,7 @@ public partial class OverlayDialogHost: Canvas
                 rect.Width = this.Bounds.Width;
                 rect.Height = this.Bounds.Height;
             }
+            if (_layers[i].IsClosing) continue;
             if (_layers[i].Element is DialogControlBase d)
             {
                 ResetDialogPosition(d, e.NewSize);
@@ -209,19 +249,13 @@ public partial class OverlayDialogHost: Canvas
     
     private void ResetZIndices()
     {
-        int index = 0;
-        for (int i = 0; i < _layers.Count; i++)
+        var index = 0;
+        foreach (var layer in _layers)
         {
-            if(_layers[i].Mask is { } mask)
-            {
-                mask.ZIndex = index;
-                index++;
-            }
-            if(_layers[i].Element is { } dialog)
-            {
-                dialog.ZIndex = index;
-                index++;
-            }
+            if (layer.Mask is { } mask) mask.ZIndex = index++;
+            // A dialog leaves immediately; a drawer remains until its slide completes.
+            if (!layer.IsClosing || layer.Element is DrawerControlBase)
+                layer.Element.ZIndex = index++;
         }
     }
     
@@ -245,7 +279,7 @@ public partial class OverlayDialogHost: Canvas
 
     internal T? Recall<T>()
     {
-        var element = _layers.LastOrDefault(a => a.Element.Content?.GetType() == typeof(T));
+        var element = _layers.LastOrDefault(a => !a.IsClosing && a.Element.Content?.GetType() == typeof(T));
         return element?.Element.Content is T t ? t : default;
     }
 }
