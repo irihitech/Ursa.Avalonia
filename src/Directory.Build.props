@@ -16,6 +16,7 @@
 		<NoWarn>
 			AVP1022;AVLN5001
 		</NoWarn>
+        <AvaloniaXamlIlCompactHelperNames>false</AvaloniaXamlIlCompactHelperNames>
     </PropertyGroup>
 
     <Import Project="Version.props"/>
