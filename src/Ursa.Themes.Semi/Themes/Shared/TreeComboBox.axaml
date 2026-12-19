@@ -1,0 +1,8 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="TreeComboBoxBorderThickness" ResourceKey="{x:Static semi:VariableKeys.BorderThicknessControl}" />
+    <StaticResource x:Key="TreeComboBoxItemCornerRadius" ResourceKey="{x:Static semi:VariableKeys.BorderRadiusSmall}" />
+    <Thickness x:Key="TreeComboBoxLeadingContentMargin">8,0,0,0</Thickness>
+    <StaticResource x:Key="TreeComboBoxMarginMultiplierConverterIndent" ResourceKey="{x:Static semi:VariableKeys.SpacingBaseLoose}" />
+    <Thickness x:Key="TreeComboBoxTrailingContentMargin">0,0,8,0</Thickness>
+</ResourceDictionary>

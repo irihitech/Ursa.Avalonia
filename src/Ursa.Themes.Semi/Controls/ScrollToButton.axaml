@@ -6,7 +6,7 @@
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="VerticalAlignment" Value="Bottom" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Margin" Value="0, 0, 16, 16" />
+        <Setter Property="Margin" Value="{DynamicResource ScrollToButtonMargin}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:ScrollToButton">
                 <Border
@@ -15,7 +15,7 @@
                     CornerRadius="{DynamicResource ButtonCornerRadius}">
                     <PathIcon
                         Name="PART_Icon"
-                        Margin="8"
+                        Margin="{DynamicResource ScrollToButtonIconMargin}"
                         Theme="{StaticResource InnerPathIcon}"
                         Data="{DynamicResource ScrollToButtonIconGlyph}"
                         Foreground="{DynamicResource ButtonDefaultPrimaryForeground}" />
@@ -46,7 +46,7 @@
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="VerticalAlignment" Value="Bottom" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Margin" Value="0, 0, 16, 16" />
+        <Setter Property="Margin" Value="{DynamicResource ScrollToButtonMargin}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:ScrollToButton">
                 <Border
@@ -55,7 +55,7 @@
                     CornerRadius="{DynamicResource ButtonCornerRadius}">
                     <PathIcon
                         Name="PART_Icon"
-                        Margin="8"
+                        Margin="{DynamicResource ScrollToButtonIconMargin}"
                         Theme="{StaticResource InnerPathIcon}"
                         Data="{DynamicResource ScrollToButtonIconGlyph}"
                         Foreground="{DynamicResource ButtonSolidForeground}" />

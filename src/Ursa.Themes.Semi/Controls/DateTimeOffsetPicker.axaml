@@ -18,7 +18,7 @@
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="Padding" Value="8 0" />
+        <Setter Property="Padding" Value="{DynamicResource PickerTextPadding}" />
         <Setter Property="MinHeight"
                 Value="{DynamicResource CalendarDatePickerDefaultHeight}" />
         <Setter Property="PlaceholderForeground"
@@ -73,7 +73,7 @@
                                 <Button
                                     Name="ClearButton"
                                     Grid.Column="1"
-                                    Margin="8 0"
+                                    Margin="{DynamicResource PickerAccessoryMargin}"
                                     Command="{Binding $parent[iri:IClearControl].Clear}"
                                     Content="{DynamicResource IconButtonClearData}"
                                     Focusable="False"
@@ -82,7 +82,7 @@
                                 <PathIcon
                                     Name="PART_Button"
                                     Grid.Column="1"
-                                    Margin="8 0"
+                                    Margin="{DynamicResource PickerAccessoryMargin}"
                                     IsVisible="{Binding !#ClearButton.IsVisible}"
                                     Data="{DynamicResource DateTimePickerGlyph}"
                                     Focusable="False"
@@ -90,14 +90,14 @@
                                 <Popup
                                     Name="PART_Popup"
                                     Grid.Column="0"
-                                    HorizontalOffset="-4"
+                                    HorizontalOffset="{DynamicResource PickerPopupHorizontalOffset}"
                                     IsLightDismissEnabled="True"
                                     IsOpen="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsDropdownOpen, Mode=TwoWay}"
                                     Placement="BottomEdgeAlignedLeft"
                                     PlacementTarget="{TemplateBinding}">
                                     <Border
                                         Margin="{DynamicResource ComboBoxPopupBorderMargin}"
-                                        Padding="8"
+                                        Padding="{DynamicResource PickerPopupContentPadding}"
                                         Background="{DynamicResource ComboBoxPopupBackground}"
                                         BorderBrush="{DynamicResource ComboBoxPopupBorderBrush}"
                                         BorderThickness="{DynamicResource ComboBoxPopupBorderThickness}"
@@ -108,7 +108,7 @@
                                                 DockPanel.Dock="Bottom"
                                                 IsVisible="{TemplateBinding NeedConfirmation}">
                                                 <Button
-                                                    Margin="8"
+                                                    Margin="{DynamicResource PickerCalendarMargin}"
                                                     HorizontalAlignment="Right"
                                                     Command="{Binding $parent[u:DateTimeOffsetPicker].Confirm}"
                                                     Content="{DynamicResource STRING_DATE_TIME_CONFIRM}" />

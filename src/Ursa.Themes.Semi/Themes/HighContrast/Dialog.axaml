@@ -1,5 +1,12 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <SolidColorBrush x:Key="OverlayDialogMaskBrush" Opacity="0.5" Color="#000000" />
-    <StaticResource x:Key="DialogBackground" ResourceKey="SemiColorWindow" />
-    <StaticResource x:Key="DialogInfoIconForeground" ResourceKey="SemiColorHotlight" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <SolidColorBrush x:Key="OverlayDialogMaskBrush" Opacity="0.5" Color="{StaticResource {x:Static semi:PaletteKeys.BlackColor}}" />
+    <StaticResource x:Key="DialogBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindow}" />
+    <StaticResource x:Key="DialogInfoIconForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="DialogQuestionIconForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="DialogExclamationIconForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindowText}" />
+    <StaticResource x:Key="DialogSuccessIconForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="DialogWarningIconForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="DialogErrorIconForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="DialogBoxShadow" ResourceKey="{x:Static semi:PaletteKeys.ShadowElevated}" />
 </ResourceDictionary>

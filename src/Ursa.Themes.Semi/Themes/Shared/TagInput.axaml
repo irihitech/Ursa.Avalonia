@@ -1,6 +1,17 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ClosableTagCloseIconGlyph" ResourceKey="SemiIconClose" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="ClosableTagCloseIconGlyph" ResourceKey="{x:Static semi:IconKeys.Close}" />
     <!--  Shared by TagInput, MultiAutoCompleteBox and MultiComboBox. The first tag text aligns with TextBoxContentPadding (12), and so does the input text when there are no tags.  -->
     <Thickness x:Key="TagInputItemsMargin">2 0 0 0</Thickness>
     <Thickness x:Key="TagInputTextBoxMargin">10 0 0 0</Thickness>
+    <StaticResource x:Key="TagInputBorderCornerRadius" ResourceKey="{x:Static semi:VariableKeys.BorderRadiusSmall}" />
+    <StaticResource x:Key="TagInputBorderMargin" ResourceKey="{x:Static semi:VariableKeys.BorderThicknessControl}" />
+    <Thickness x:Key="TagInputBorderPadding">8,4,4,4</Thickness>
+    <StaticResource x:Key="TagInputClosableTagBorderThickness" ResourceKey="{x:Static semi:VariableKeys.BorderThicknessControl}" />
+    <Thickness x:Key="TagInputCloseButtonMargin">4,0,0,0</Thickness>
+    <StaticResource x:Key="TagInputCloseIconSize" ResourceKey="{x:Static semi:VariableKeys.WidthIconSmall}" />
+    <StaticResource x:Key="TagInputContentPresenterFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeSmall}" />
+    <StaticResource x:Key="TagInputItemsControlMinHeight" ResourceKey="{x:Static semi:VariableKeys.HeightControlSmall}" />
+    <x:Double x:Key="TagInputItemsControlTrailingWrapWidth">24</x:Double>
+    <x:Double x:Key="TagInputRootBorderMinHeight">30</x:Double>
 </ResourceDictionary>

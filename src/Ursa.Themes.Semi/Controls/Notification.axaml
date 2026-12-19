@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
@@ -143,7 +143,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame Cue="0%">
                             <Setter Property="Opacity" Value="0" />
                         </KeyFrame>
@@ -154,7 +154,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.15">
+                        Duration="00:00:00.150">
                         <KeyFrame Cue="0%">
                             <Setter Property="ScaleTransform.ScaleY" Value="0" />
                         </KeyFrame>
@@ -173,7 +173,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="-500" />
                         </KeyFrame>
@@ -188,7 +188,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="500" />
                         </KeyFrame>
@@ -203,7 +203,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="-500" />
                         </KeyFrame>
@@ -218,7 +218,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="500" />
                         </KeyFrame>
@@ -233,7 +233,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.Y" Value="-100" />
                         </KeyFrame>
@@ -248,7 +248,7 @@
                     <Animation
                         Easing="QuadraticEaseIn"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.Y" Value="100" />
                         </KeyFrame>
@@ -266,7 +266,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame Cue="0%">
                             <Setter Property="Opacity" Value="1" />
                         </KeyFrame>
@@ -277,7 +277,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.15">
+                        Duration="00:00:00.150">
                         <KeyFrame Cue="0%">
                             <Setter Property="ScaleTransform.ScaleY" Value="1" />
                         </KeyFrame>
@@ -296,7 +296,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="0" />
                         </KeyFrame>
@@ -311,7 +311,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="0" />
                         </KeyFrame>
@@ -326,7 +326,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="0" />
                         </KeyFrame>
@@ -341,7 +341,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.X" Value="0" />
                         </KeyFrame>
@@ -356,7 +356,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.Y" Value="0" />
                         </KeyFrame>
@@ -371,7 +371,7 @@
                     <Animation
                         Easing="QuadraticEaseOut"
                         FillMode="Forward"
-                        Duration="0:0:0.3">
+                        Duration="00:00:00.300">
                         <KeyFrame KeySpline="0.62,0.63,0,1.13" Cue="0%">
                             <Setter Property="TranslateTransform.Y" Value="0" />
                         </KeyFrame>
@@ -388,7 +388,7 @@
                 <Animation
                     Easing="QuadraticEaseOut"
                     FillMode="Forward"
-                    Duration="0:0:0.3">
+                    Duration="00:00:00.300">
                     <KeyFrame Cue="100%">
                         <Setter Property="IsClosed" Value="True" />
                     </KeyFrame>
