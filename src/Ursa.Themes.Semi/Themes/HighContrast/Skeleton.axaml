@@ -3,16 +3,16 @@
     <LinearGradientBrush x:Key="SkeletonStartAnimationBackground"
                       StartPoint="0%,100%"
                       EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
-        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorButtonText}}" />
-        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.GrayTextColor}}" />
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.ButtonTextColor}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.GrayTextColor}}" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SkeletonEndAnimationBackground"
                       StartPoint="0%,100%"
                       EndPoint="100%,100%">
-        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
-        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorButtonText}}" />
-        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.ColorGrayText}}" />
+        <GradientStop Offset="0" Color="{StaticResource {x:Static semi:HighContrastKeys.GrayTextColor}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.ButtonTextColor}}" />
+        <GradientStop Offset="1" Color="{StaticResource {x:Static semi:HighContrastKeys.GrayTextColor}}" />
     </LinearGradientBrush>
     <StaticResource x:Key="SkeletonDefaultBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorGrayText}" />
 </ResourceDictionary>
