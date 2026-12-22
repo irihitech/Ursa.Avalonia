@@ -7,9 +7,8 @@ namespace Ursa.Controls;
 
 public partial class Form
 {
-
-    public static readonly StyledProperty<GridLength> LabelWidthProperty = AvaloniaProperty.Register<Form, GridLength>(
-        nameof(LabelWidth));
+    public static readonly StyledProperty<GridLength> LabelWidthProperty =
+        AvaloniaProperty.Register<Form, GridLength>(nameof(LabelWidth));
 
     /// <summary>
     /// Behavior:
@@ -23,8 +22,10 @@ public partial class Form
         set => SetValue(LabelWidthProperty, value);
     }
 
-    public static readonly StyledProperty<Position> LabelPositionProperty = AvaloniaProperty.Register<Form, Position>(
-        nameof(LabelPosition), defaultValue: Position.Top);
+    public static readonly StyledProperty<Position> LabelPositionProperty =
+        AvaloniaProperty.Register<Form, Position>(
+            nameof(LabelPosition),
+            defaultValue: Position.Top);
 
     public Position LabelPosition
     {
@@ -32,8 +33,10 @@ public partial class Form
         set => SetValue(LabelPositionProperty, value);
     }
 
-    public static readonly StyledProperty<HorizontalAlignment> LabelAlignmentProperty = AvaloniaProperty.Register<Form, HorizontalAlignment>(
-        nameof(LabelAlignment), defaultValue: HorizontalAlignment.Left);
+    public static readonly StyledProperty<HorizontalAlignment> LabelAlignmentProperty =
+        AvaloniaProperty.Register<Form, HorizontalAlignment>(
+            nameof(LabelAlignment),
+            defaultValue: HorizontalAlignment.Left);
 
     public HorizontalAlignment LabelAlignment
     {

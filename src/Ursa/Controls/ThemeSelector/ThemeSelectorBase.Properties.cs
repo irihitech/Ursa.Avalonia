@@ -6,9 +6,8 @@ namespace Ursa.Controls;
 
 public abstract partial class ThemeSelectorBase
 {
-
-    public static readonly StyledProperty<ThemeVariant?> SelectedThemeProperty = AvaloniaProperty.Register<ThemeSelectorBase, ThemeVariant?>(
-        nameof(SelectedTheme));
+    public static readonly StyledProperty<ThemeVariant?> SelectedThemeProperty =
+        AvaloniaProperty.Register<ThemeSelectorBase, ThemeVariant?>(nameof(SelectedTheme));
 
     public ThemeVariant? SelectedTheme
     {
@@ -16,8 +15,8 @@ public abstract partial class ThemeSelectorBase
         set => SetValue(SelectedThemeProperty, value);
     }
 
-    public static readonly StyledProperty<ThemeSelectorMode> ModeProperty = AvaloniaProperty.Register<ThemeSelectorBase, ThemeSelectorMode>(
-        nameof(Mode));
+    public static readonly StyledProperty<ThemeSelectorMode> ModeProperty =
+        AvaloniaProperty.Register<ThemeSelectorBase, ThemeSelectorMode>(nameof(Mode));
 
     public ThemeSelectorMode Mode
     {
@@ -26,8 +25,7 @@ public abstract partial class ThemeSelectorBase
     }
 
     public static readonly StyledProperty<ThemeVariantScope?> TargetScopeProperty =
-        AvaloniaProperty.Register<ThemeSelectorBase, ThemeVariantScope?>(
-            nameof(TargetScope));
+        AvaloniaProperty.Register<ThemeSelectorBase, ThemeVariantScope?>(nameof(TargetScope));
 
     public ThemeVariantScope? TargetScope
     {

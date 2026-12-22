@@ -10,14 +10,6 @@ public partial class MarkdownLine
     public static readonly StyledProperty<string?> MarkdownProperty =
         AvaloniaProperty.Register<MarkdownLine, string?>(nameof(Markdown));
 
-    /// <summary>Defines the <see cref="CodeBackground"/> property.</summary>
-    public static readonly StyledProperty<IBrush?> CodeBackgroundProperty =
-        AvaloniaProperty.Register<MarkdownLine, IBrush?>(nameof(CodeBackground));
-
-    /// <summary>Defines the <see cref="CodeFontFamily"/> property.</summary>
-    public static readonly StyledProperty<FontFamily?> CodeFontFamilyProperty =
-        AvaloniaProperty.Register<MarkdownLine, FontFamily?>(nameof(CodeFontFamily));
-
     /// <summary>
     /// Gets or sets the Markdown source text.  When set the text is parsed and
     /// the resulting inline elements replace <see cref="TextBlock.Inlines"/>.
@@ -28,6 +20,10 @@ public partial class MarkdownLine
         set => SetValue(MarkdownProperty, value);
     }
 
+    /// <summary>Defines the <see cref="CodeBackground"/> property.</summary>
+    public static readonly StyledProperty<IBrush?> CodeBackgroundProperty =
+        AvaloniaProperty.Register<MarkdownLine, IBrush?>(nameof(CodeBackground));
+
     /// <summary>
     /// Gets or sets the background brush applied to inline code spans
     /// (<c>`code`</c>).  Defaults to <see langword="null"/> (no background).
@@ -37,6 +33,10 @@ public partial class MarkdownLine
         get => GetValue(CodeBackgroundProperty);
         set => SetValue(CodeBackgroundProperty, value);
     }
+
+    /// <summary>Defines the <see cref="CodeFontFamily"/> property.</summary>
+    public static readonly StyledProperty<FontFamily?> CodeFontFamilyProperty =
+        AvaloniaProperty.Register<MarkdownLine, FontFamily?>(nameof(CodeFontFamily));
 
     /// <summary>
     /// Gets or sets the font family applied to inline code spans

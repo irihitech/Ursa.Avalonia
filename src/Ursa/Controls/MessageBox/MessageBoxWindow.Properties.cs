@@ -22,6 +22,12 @@ public partial class MessageBoxWindow
     public static readonly StyledProperty<IObservable<string>?> TitleSourceProperty =
         AvaloniaProperty.Register<MessageBoxWindow, IObservable<string>?>(nameof(TitleSource));
 
+    public IObservable<string>? TitleSource
+    {
+        get => GetValue(TitleSourceProperty);
+        set => SetValue(TitleSourceProperty, value);
+    }
+
     /// <summary>
     /// Observable source for the message content. When set, the control subscribes to this
     /// observable and forwards each value to the <see cref="ContentControl.Content"/> property.
@@ -29,12 +35,6 @@ public partial class MessageBoxWindow
     /// </summary>
     public static readonly StyledProperty<IObservable<string>?> ContentSourceProperty =
         AvaloniaProperty.Register<MessageBoxWindow, IObservable<string>?>(nameof(ContentSource));
-
-    public IObservable<string>? TitleSource
-    {
-        get => GetValue(TitleSourceProperty);
-        set => SetValue(TitleSourceProperty, value);
-    }
 
     public IObservable<string>? ContentSource
     {

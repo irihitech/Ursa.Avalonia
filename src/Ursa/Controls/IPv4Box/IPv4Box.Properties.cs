@@ -8,8 +8,11 @@ namespace Ursa.Controls;
 
 public partial class IPv4Box
 {
-    public static readonly StyledProperty<IPAddress?> IPAddressProperty = AvaloniaProperty.Register<IPv4Box, IPAddress?>(
-        nameof(IPAddress), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<IPAddress?> IPAddressProperty =
+        AvaloniaProperty.Register<IPv4Box, IPAddress?>(
+            nameof(IPAddress),
+            defaultBindingMode: BindingMode.TwoWay);
+
     public IPAddress? IPAddress
     {
         get => GetValue(IPAddressProperty);
@@ -18,6 +21,7 @@ public partial class IPv4Box
 
     public static readonly StyledProperty<TextAlignment> TextAlignmentProperty =
         TextBox.TextAlignmentProperty.AddOwner<IPv4Box>();
+
     public TextAlignment TextAlignment
     {
         get => GetValue(TextAlignmentProperty);
@@ -26,6 +30,7 @@ public partial class IPv4Box
 
     public static readonly StyledProperty<IBrush?> SelectionBrushProperty =
         TextBox.SelectionBrushProperty.AddOwner<IPv4Box>();
+
     public IBrush? SelectionBrush
     {
         get => GetValue(SelectionBrushProperty);
@@ -34,29 +39,34 @@ public partial class IPv4Box
 
     public static readonly StyledProperty<IBrush?> SelectionForegroundBrushProperty =
         TextBox.SelectionForegroundBrushProperty.AddOwner<IPv4Box>();
+
     public IBrush? SelectionForegroundBrush
     {
         get => GetValue(SelectionForegroundBrushProperty);
         set => SetValue(SelectionForegroundBrushProperty, value);
     }
 
-    public static readonly StyledProperty<IBrush?> CaretBrushProperty = TextBox.CaretBrushProperty.AddOwner<IPv4Box>();
+    public static readonly StyledProperty<IBrush?> CaretBrushProperty =
+        TextBox.CaretBrushProperty.AddOwner<IPv4Box>();
+
     public IBrush? CaretBrush
     {
         get => GetValue(CaretBrushProperty);
         set => SetValue(CaretBrushProperty, value);
     }
 
-    public static readonly StyledProperty<bool> ShowLeadingZeroProperty = AvaloniaProperty.Register<IPv4Box, bool>(
-        nameof(ShowLeadingZero));
+    public static readonly StyledProperty<bool> ShowLeadingZeroProperty =
+        AvaloniaProperty.Register<IPv4Box, bool>(nameof(ShowLeadingZero));
+
     public bool ShowLeadingZero
     {
         get => GetValue(ShowLeadingZeroProperty);
         set => SetValue(ShowLeadingZeroProperty, value);
     }
 
-    public static readonly StyledProperty<IPv4BoxInputMode> InputModeProperty = AvaloniaProperty.Register<IPv4Box, IPv4BoxInputMode>(
-        nameof(InputMode));
+    public static readonly StyledProperty<IPv4BoxInputMode> InputModeProperty =
+        AvaloniaProperty.Register<IPv4Box, IPv4BoxInputMode>(nameof(InputMode));
+
     public IPv4BoxInputMode InputMode
     {
         get => GetValue(InputModeProperty);

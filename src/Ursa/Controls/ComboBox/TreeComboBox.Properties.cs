@@ -20,16 +20,12 @@ public partial class TreeComboBox
         set => SetValue(MaxDropDownHeightProperty, value);
     }
 
-    [SuppressMessage("AvaloniaProperty", "AVP1013",
+    [SuppressMessage(
+        "AvaloniaProperty",
+        "AVP1013",
         Justification = "Obsolete property alias for backward compatibility.")]
     public static readonly StyledProperty<string?> PlaceholderTextProperty =
         TextBox.PlaceholderTextProperty.AddOwner<TreeComboBox>();
-
-    public static readonly StyledProperty<IBrush?> PlaceholderForegroundProperty =
-        TextBox.PlaceholderForegroundProperty.AddOwner<TreeComboBox>();
-
-    [Obsolete("Use PlaceholderTextProperty instead.")]
-    public static readonly StyledProperty<string?> WatermarkProperty = PlaceholderTextProperty;
 
     public string? PlaceholderText
     {
@@ -37,11 +33,18 @@ public partial class TreeComboBox
         set => SetValue(PlaceholderTextProperty, value);
     }
 
+    public static readonly StyledProperty<IBrush?> PlaceholderForegroundProperty =
+        TextBox.PlaceholderForegroundProperty.AddOwner<TreeComboBox>();
+
     public IBrush? PlaceholderForeground
     {
         get => GetValue(PlaceholderForegroundProperty);
         set => SetValue(PlaceholderForegroundProperty, value);
     }
+
+    [Obsolete("Use PlaceholderTextProperty instead.")]
+    public static readonly StyledProperty<string?> WatermarkProperty =
+        PlaceholderTextProperty;
 
     [Obsolete("Use PlaceholderText instead.")]
     public string? Watermark
@@ -87,8 +90,10 @@ public partial class TreeComboBox
         set => SetValue(SelectedItemTemplateProperty, value);
     }
 
-    public static readonly DirectProperty<TreeComboBox, object?> SelectionBoxItemProperty = AvaloniaProperty.RegisterDirect<TreeComboBox, object?>(
-        nameof(SelectionBoxItem), o => o.SelectionBoxItem);
+    public static readonly DirectProperty<TreeComboBox, object?> SelectionBoxItemProperty =
+        AvaloniaProperty.RegisterDirect<TreeComboBox, object?>(
+            nameof(SelectionBoxItem),
+            o => o.SelectionBoxItem);
 
     public object? SelectionBoxItem
     {
@@ -98,7 +103,9 @@ public partial class TreeComboBox
 
     public static readonly DirectProperty<TreeComboBox, object?> SelectedItemProperty =
         AvaloniaProperty.RegisterDirect<TreeComboBox, object?>(
-            nameof(SelectedItem), o => o.SelectedItem, (o, v) => o.SelectedItem = v,
+            nameof(SelectedItem),
+            o => o.SelectedItem,
+            (o, v) => o.SelectedItem = v,
             defaultBindingMode: BindingMode.TwoWay);
 
     public object? SelectedItem
@@ -107,8 +114,8 @@ public partial class TreeComboBox
         set => SetAndRaise(SelectedItemProperty, ref field, value);
     }
 
-    public static readonly StyledProperty<object?> InnerLeftContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(InnerLeftContent));
+    public static readonly StyledProperty<object?> InnerLeftContentProperty =
+        AvaloniaProperty.Register<TreeComboBox, object?>(nameof(InnerLeftContent));
 
     public object? InnerLeftContent
     {
@@ -116,8 +123,8 @@ public partial class TreeComboBox
         set => SetValue(InnerLeftContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> InnerRightContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(InnerRightContent));
+    public static readonly StyledProperty<object?> InnerRightContentProperty =
+        AvaloniaProperty.Register<TreeComboBox, object?>(nameof(InnerRightContent));
 
     public object? InnerRightContent
     {
@@ -125,8 +132,8 @@ public partial class TreeComboBox
         set => SetValue(InnerRightContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> PopupInnerTopContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(PopupInnerTopContent));
+    public static readonly StyledProperty<object?> PopupInnerTopContentProperty =
+        AvaloniaProperty.Register<TreeComboBox, object?>(nameof(PopupInnerTopContent));
 
     public object? PopupInnerTopContent
     {
@@ -134,8 +141,8 @@ public partial class TreeComboBox
         set => SetValue(PopupInnerTopContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> PopupInnerBottomContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(PopupInnerBottomContent));
+    public static readonly StyledProperty<object?> PopupInnerBottomContentProperty =
+        AvaloniaProperty.Register<TreeComboBox, object?>(nameof(PopupInnerBottomContent));
 
     public object? PopupInnerBottomContent
     {

@@ -11,8 +11,10 @@ namespace Ursa.Controls;
 
 public abstract partial class NumericUpDown
 {
-    public static readonly StyledProperty<bool> AllowDragProperty = AvaloniaProperty.Register<NumericUpDown, bool>(
-        nameof(AllowDrag), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<bool> AllowDragProperty =
+        AvaloniaProperty.Register<NumericUpDown, bool>(
+            nameof(AllowDrag),
+            defaultBindingMode: BindingMode.TwoWay);
 
     public bool AllowDrag
     {
@@ -20,8 +22,10 @@ public abstract partial class NumericUpDown
         set => SetValue(AllowDragProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsReadOnlyProperty = AvaloniaProperty.Register<NumericUpDown, bool>(
-        nameof(IsReadOnly), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<bool> IsReadOnlyProperty =
+        AvaloniaProperty.Register<NumericUpDown, bool>(
+            nameof(IsReadOnly),
+            defaultBindingMode: BindingMode.TwoWay);
 
     public bool IsReadOnly
     {
@@ -30,7 +34,8 @@ public abstract partial class NumericUpDown
     }
 
     public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
-       ContentControl.HorizontalContentAlignmentProperty.AddOwner<NumericUpDown>();
+        ContentControl.HorizontalContentAlignmentProperty.AddOwner<NumericUpDown>();
+
     public HorizontalAlignment HorizontalContentAlignment
     {
         get => GetValue(HorizontalContentAlignmentProperty);
@@ -38,8 +43,7 @@ public abstract partial class NumericUpDown
     }
 
     public static readonly StyledProperty<object?> InnerLeftContentProperty =
-        AvaloniaProperty.Register<NumericUpDown, object?>(
-            nameof(InnerLeftContent));
+        AvaloniaProperty.Register<NumericUpDown, object?>(nameof(InnerLeftContent));
 
     public object? InnerLeftContent
     {
@@ -48,8 +52,7 @@ public abstract partial class NumericUpDown
     }
 
     public static readonly StyledProperty<object?> InnerRightContentProperty =
-        AvaloniaProperty.Register<NumericUpDown, object?>(
-            nameof(InnerRightContent));
+        AvaloniaProperty.Register<NumericUpDown, object?>(nameof(InnerRightContent));
 
     public object? InnerRightContent
     {
@@ -78,7 +81,8 @@ public abstract partial class NumericUpDown
     }
 
     [Obsolete("Use PlaceholderTextProperty instead.")]
-    public static readonly StyledProperty<string?> WatermarkProperty = PlaceholderTextProperty;
+    public static readonly StyledProperty<string?> WatermarkProperty =
+        PlaceholderTextProperty;
 
     [Obsolete("Use PlaceholderText instead.")]
     public string? Watermark
@@ -87,8 +91,10 @@ public abstract partial class NumericUpDown
         set => SetValue(PlaceholderTextProperty, value);
     }
 
-    public static readonly StyledProperty<NumberFormatInfo?> NumberFormatProperty = AvaloniaProperty.Register<NumericUpDown, NumberFormatInfo?>(
-        nameof(NumberFormat), defaultValue: NumberFormatInfo.CurrentInfo);
+    public static readonly StyledProperty<NumberFormatInfo?> NumberFormatProperty =
+        AvaloniaProperty.Register<NumericUpDown, NumberFormatInfo?>(
+            nameof(NumberFormat),
+            defaultValue: NumberFormatInfo.CurrentInfo);
 
     public NumberFormatInfo? NumberFormat
     {
@@ -96,8 +102,10 @@ public abstract partial class NumericUpDown
         set => SetValue(NumberFormatProperty, value);
     }
 
-    public static readonly StyledProperty<string> FormatStringProperty = AvaloniaProperty.Register<NumericUpDown, string>(
-        nameof(FormatString), string.Empty);
+    public static readonly StyledProperty<string> FormatStringProperty =
+        AvaloniaProperty.Register<NumericUpDown, string>(
+            nameof(FormatString),
+            string.Empty);
 
     public string FormatString
     {
@@ -105,8 +113,10 @@ public abstract partial class NumericUpDown
         set => SetValue(FormatStringProperty, value);
     }
 
-    public static readonly StyledProperty<NumberStyles> ParsingNumberStyleProperty = AvaloniaProperty.Register<NumericUpDown, NumberStyles>(
-        nameof(ParsingNumberStyle), defaultValue: NumberStyles.Any);
+    public static readonly StyledProperty<NumberStyles> ParsingNumberStyleProperty =
+        AvaloniaProperty.Register<NumericUpDown, NumberStyles>(
+            nameof(ParsingNumberStyle),
+            defaultValue: NumberStyles.Any);
 
     public NumberStyles ParsingNumberStyle
     {
@@ -114,8 +124,8 @@ public abstract partial class NumericUpDown
         set => SetValue(ParsingNumberStyleProperty, value);
     }
 
-    public static readonly StyledProperty<IValueConverter?> TextConverterProperty = AvaloniaProperty.Register<NumericUpDown, IValueConverter?>(
-        nameof(TextConverter));
+    public static readonly StyledProperty<IValueConverter?> TextConverterProperty =
+        AvaloniaProperty.Register<NumericUpDown, IValueConverter?>(nameof(TextConverter));
 
     public IValueConverter? TextConverter
     {
@@ -123,8 +133,10 @@ public abstract partial class NumericUpDown
         set => SetValue(TextConverterProperty, value);
     }
 
-    public static readonly StyledProperty<bool> AllowSpinProperty = AvaloniaProperty.Register<NumericUpDown, bool>(
-        nameof(AllowSpin), true);
+    public static readonly StyledProperty<bool> AllowSpinProperty =
+        AvaloniaProperty.Register<NumericUpDown, bool>(
+            nameof(AllowSpin),
+            true);
 
     public bool AllowSpin
     {
@@ -145,9 +157,12 @@ public abstract partial class NumericUpDown
 #pragma warning disable AVP1002
 public abstract partial class NumericUpDownBase<T>
 {
-    public static readonly StyledProperty<T?> ValueProperty = AvaloniaProperty.Register<NumericUpDownBase<T>, T?>(
-
-        nameof(Value), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true, coerce: CoerceCurrentValue);
+    public static readonly StyledProperty<T?> ValueProperty =
+        AvaloniaProperty.Register<NumericUpDownBase<T>, T?>(
+            nameof(Value),
+            defaultBindingMode: BindingMode.TwoWay,
+            enableDataValidation: true,
+            coerce: CoerceCurrentValue);
 
     public T? Value
     {
@@ -155,8 +170,11 @@ public abstract partial class NumericUpDownBase<T>
         set => SetValue(ValueProperty, value);
     }
 
-    public static readonly StyledProperty<T> MaximumProperty = AvaloniaProperty.Register<NumericUpDownBase<T>, T>(
-        nameof(Maximum), defaultBindingMode: BindingMode.TwoWay, coerce: CoerceMaximum);
+    public static readonly StyledProperty<T> MaximumProperty =
+        AvaloniaProperty.Register<NumericUpDownBase<T>, T>(
+            nameof(Maximum),
+            defaultBindingMode: BindingMode.TwoWay,
+            coerce: CoerceMaximum);
 
     public T Maximum
     {
@@ -164,8 +182,11 @@ public abstract partial class NumericUpDownBase<T>
         set => SetValue(MaximumProperty, value);
     }
 
-    public static readonly StyledProperty<T> MinimumProperty = AvaloniaProperty.Register<NumericUpDownBase<T>, T>(
-        nameof(Minimum), defaultBindingMode: BindingMode.TwoWay, coerce: CoerceMinimum);
+    public static readonly StyledProperty<T> MinimumProperty =
+        AvaloniaProperty.Register<NumericUpDownBase<T>, T>(
+            nameof(Minimum),
+            defaultBindingMode: BindingMode.TwoWay,
+            coerce: CoerceMinimum);
 
     public T Minimum
     {
@@ -173,8 +194,8 @@ public abstract partial class NumericUpDownBase<T>
         set => SetValue(MinimumProperty, value);
     }
 
-    public static readonly StyledProperty<T> StepProperty = AvaloniaProperty.Register<NumericUpDownBase<T>, T>(
-        nameof(Step));
+    public static readonly StyledProperty<T> StepProperty =
+        AvaloniaProperty.Register<NumericUpDownBase<T>, T>(nameof(Step));
 
     public T Step
     {
@@ -184,7 +205,8 @@ public abstract partial class NumericUpDownBase<T>
 
     public static readonly StyledProperty<T?> EmptyInputValueProperty =
         AvaloniaProperty.Register<NumericUpDownBase<T>, T?>(
-            nameof(EmptyInputValue), defaultValue: null);
+            nameof(EmptyInputValue),
+            defaultValue: null);
 
     public T? EmptyInputValue
     {
@@ -192,8 +214,8 @@ public abstract partial class NumericUpDownBase<T>
         set => SetValue(EmptyInputValueProperty, value);
     }
 
-    public static readonly StyledProperty<ICommand?> CommandProperty = AvaloniaProperty.Register<NumericUpDownBase<T>, ICommand?>(
-        nameof(Command));
+    public static readonly StyledProperty<ICommand?> CommandProperty =
+        AvaloniaProperty.Register<NumericUpDownBase<T>, ICommand?>(nameof(Command));
 
     public ICommand? Command
     {

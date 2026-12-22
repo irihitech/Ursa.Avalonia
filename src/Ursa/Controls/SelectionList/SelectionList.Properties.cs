@@ -6,8 +6,7 @@ namespace Ursa.Controls;
 public partial class SelectionList
 {
     public static readonly StyledProperty<Control?> IndicatorProperty =
-        AvaloniaProperty.Register<SelectionList, Control?>(
-            nameof(Indicator));
+        AvaloniaProperty.Register<SelectionList, Control?>(nameof(Indicator));
 
     public Control? Indicator
     {

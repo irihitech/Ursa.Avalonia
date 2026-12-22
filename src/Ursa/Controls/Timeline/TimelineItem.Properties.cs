@@ -5,9 +5,8 @@ namespace Ursa.Controls;
 
 public partial class TimelineItem
 {
-
-    public static readonly StyledProperty<object?> IconProperty = AvaloniaProperty.Register<TimelineItem, object?>(
-        nameof(Icon));
+    public static readonly StyledProperty<object?> IconProperty =
+        AvaloniaProperty.Register<TimelineItem, object?>(nameof(Icon));
 
     public object? Icon
     {
@@ -15,8 +14,8 @@ public partial class TimelineItem
         set => SetValue(IconProperty, value);
     }
 
-    public static readonly StyledProperty<IDataTemplate?> IconTemplateProperty = AvaloniaProperty.Register<TimelineItem, IDataTemplate?>(
-        nameof(IconTemplate));
+    public static readonly StyledProperty<IDataTemplate?> IconTemplateProperty =
+        AvaloniaProperty.Register<TimelineItem, IDataTemplate?>(nameof(IconTemplate));
 
     public IDataTemplate? IconTemplate
     {
@@ -24,8 +23,8 @@ public partial class TimelineItem
         set => SetValue(IconTemplateProperty, value);
     }
 
-    public static readonly StyledProperty<TimelineItemType> TypeProperty = AvaloniaProperty.Register<TimelineItem, TimelineItemType>(
-        nameof(Type));
+    public static readonly StyledProperty<TimelineItemType> TypeProperty =
+        AvaloniaProperty.Register<TimelineItem, TimelineItemType>(nameof(Type));
 
     public TimelineItemType Type
     {
@@ -33,8 +32,10 @@ public partial class TimelineItem
         set => SetValue(TypeProperty, value);
     }
 
-    public static readonly StyledProperty<TimelineItemPosition> PositionProperty = AvaloniaProperty.Register<TimelineItem, TimelineItemPosition>(
-        nameof(Position), defaultValue: TimelineItemPosition.Right);
+    public static readonly StyledProperty<TimelineItemPosition> PositionProperty =
+        AvaloniaProperty.Register<TimelineItem, TimelineItemPosition>(
+            nameof(Position),
+            defaultValue: TimelineItemPosition.Right);
 
     public TimelineItemPosition Position
     {
@@ -42,8 +43,11 @@ public partial class TimelineItem
         set => SetValue(PositionProperty, value);
     }
 
-    public static readonly DirectProperty<TimelineItem, double> LeftWidthProperty = AvaloniaProperty.RegisterDirect<TimelineItem, double>(
-        nameof(LeftWidth), o => o.LeftWidth, (o, v) => o.LeftWidth = v);
+    public static readonly DirectProperty<TimelineItem, double> LeftWidthProperty =
+        AvaloniaProperty.RegisterDirect<TimelineItem, double>(
+            nameof(LeftWidth),
+            o => o.LeftWidth,
+            (o, v) => o.LeftWidth = v);
 
     public double LeftWidth
     {
@@ -51,8 +55,11 @@ public partial class TimelineItem
         set => SetAndRaise(LeftWidthProperty, ref field, value);
     }
 
-    public static readonly DirectProperty<TimelineItem, double> IconWidthProperty = AvaloniaProperty.RegisterDirect<TimelineItem, double>(
-        nameof(IconWidth), o => o.IconWidth, (o, v) => o.IconWidth = v);
+    public static readonly DirectProperty<TimelineItem, double> IconWidthProperty =
+        AvaloniaProperty.RegisterDirect<TimelineItem, double>(
+            nameof(IconWidth),
+            o => o.IconWidth,
+            (o, v) => o.IconWidth = v);
 
     public double IconWidth
     {
@@ -60,8 +67,11 @@ public partial class TimelineItem
         set => SetAndRaise(IconWidthProperty, ref field, value);
     }
 
-    public static readonly DirectProperty<TimelineItem, double> RightWidthProperty = AvaloniaProperty.RegisterDirect<TimelineItem, double>(
-        nameof(RightWidth), o => o.RightWidth, (o, v) => o.RightWidth = v);
+    public static readonly DirectProperty<TimelineItem, double> RightWidthProperty =
+        AvaloniaProperty.RegisterDirect<TimelineItem, double>(
+            nameof(RightWidth),
+            o => o.RightWidth,
+            (o, v) => o.RightWidth = v);
 
     public double RightWidth
     {
@@ -69,8 +79,8 @@ public partial class TimelineItem
         set => SetAndRaise(RightWidthProperty, ref field, value);
     }
 
-    public static readonly StyledProperty<DateTime> TimeProperty = AvaloniaProperty.Register<TimelineItem, DateTime>(
-        nameof(Time));
+    public static readonly StyledProperty<DateTime> TimeProperty =
+        AvaloniaProperty.Register<TimelineItem, DateTime>(nameof(Time));
 
     public DateTime Time
     {
@@ -78,8 +88,8 @@ public partial class TimelineItem
         set => SetValue(TimeProperty, value);
     }
 
-    public static readonly StyledProperty<string?> TimeFormatProperty = AvaloniaProperty.Register<TimelineItem, string?>(
-        nameof(TimeFormat));
+    public static readonly StyledProperty<string?> TimeFormatProperty =
+        AvaloniaProperty.Register<TimelineItem, string?>(nameof(TimeFormat));
 
     public string? TimeFormat
     {

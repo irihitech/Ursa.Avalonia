@@ -7,8 +7,8 @@ namespace Ursa.Controls;
 
 public partial class EnumItemTuple
 {
-    public static readonly StyledProperty<string?> DisplayNameProperty = AvaloniaProperty.Register<EnumItemTuple, string?>(
-        nameof(DisplayName));
+    public static readonly StyledProperty<string?> DisplayNameProperty =
+        AvaloniaProperty.Register<EnumItemTuple, string?>(nameof(DisplayName));
 
     public string? DisplayName
     {
@@ -16,8 +16,8 @@ public partial class EnumItemTuple
         set => SetValue(DisplayNameProperty, value);
     }
 
-    public static readonly StyledProperty<object?> ValueProperty = AvaloniaProperty.Register<EnumItemTuple, object?>(
-        nameof(Value));
+    public static readonly StyledProperty<object?> ValueProperty =
+        AvaloniaProperty.Register<EnumItemTuple, object?>(nameof(Value));
 
     [Content]
     public object? Value
@@ -29,8 +29,10 @@ public partial class EnumItemTuple
 
 public partial class EnumSelector
 {
-    public static readonly StyledProperty<Type?> EnumTypeProperty = AvaloniaProperty.Register<EnumSelector, Type?>(
-        nameof(EnumType), validate: OnTypeValidate);
+    public static readonly StyledProperty<Type?> EnumTypeProperty =
+        AvaloniaProperty.Register<EnumSelector, Type?>(
+            nameof(EnumType),
+            validate: OnTypeValidate);
 
     public Type? EnumType
     {
@@ -38,8 +40,11 @@ public partial class EnumSelector
         set => SetValue(EnumTypeProperty, value);
     }
 
-    public static readonly StyledProperty<object?> ValueProperty = AvaloniaProperty.Register<EnumSelector, object?>(
-        nameof(Value), defaultBindingMode: BindingMode.TwoWay, coerce:OnValueCoerce);
+    public static readonly StyledProperty<object?> ValueProperty =
+        AvaloniaProperty.Register<EnumSelector, object?>(
+            nameof(Value),
+            defaultBindingMode: BindingMode.TwoWay,
+            coerce: OnValueCoerce);
 
     public object? Value
     {
@@ -47,8 +52,11 @@ public partial class EnumSelector
         set => SetValue(ValueProperty, value);
     }
 
-    public static readonly DirectProperty<EnumSelector, EnumItemTuple?> SelectedValueProperty = AvaloniaProperty.RegisterDirect<EnumSelector, EnumItemTuple?>(
-        nameof(SelectedValue), o => o.SelectedValue, (o, v) => o.SelectedValue = v);
+    public static readonly DirectProperty<EnumSelector, EnumItemTuple?> SelectedValueProperty =
+        AvaloniaProperty.RegisterDirect<EnumSelector, EnumItemTuple?>(
+            nameof(SelectedValue),
+            o => o.SelectedValue,
+            (o, v) => o.SelectedValue = v);
 
     public EnumItemTuple? SelectedValue
     {
@@ -56,8 +64,10 @@ public partial class EnumSelector
         private set => SetAndRaise(SelectedValueProperty, ref field, value);
     }
 
-    public static readonly DirectProperty<EnumSelector, IList<EnumItemTuple>?> ValuesProperty = AvaloniaProperty.RegisterDirect<EnumSelector, IList<EnumItemTuple>?>(
-        nameof(Values), o => o.Values);
+    public static readonly DirectProperty<EnumSelector, IList<EnumItemTuple>?> ValuesProperty =
+        AvaloniaProperty.RegisterDirect<EnumSelector, IList<EnumItemTuple>?>(
+            nameof(Values),
+            o => o.Values);
 
     public IList<EnumItemTuple>? Values
     {
@@ -65,8 +75,8 @@ public partial class EnumSelector
         private set => SetAndRaise(ValuesProperty, ref field, value);
     }
 
-    public static readonly StyledProperty<bool> DisplayDescriptionProperty = AvaloniaProperty.Register<EnumSelector, bool>(
-        nameof(DisplayDescription));
+    public static readonly StyledProperty<bool> DisplayDescriptionProperty =
+        AvaloniaProperty.Register<EnumSelector, bool>(nameof(DisplayDescription));
 
     public bool DisplayDescription
     {
@@ -74,8 +84,8 @@ public partial class EnumSelector
         set => SetValue(DisplayDescriptionProperty, value);
     }
 
-    public static readonly StyledProperty<IList?> EnumValuesProperty = AvaloniaProperty.Register<EnumSelector, IList?>(
-        nameof(EnumValues));
+    public static readonly StyledProperty<IList?> EnumValuesProperty =
+        AvaloniaProperty.Register<EnumSelector, IList?>(nameof(EnumValues));
 
     [Content]
     public IList? EnumValues

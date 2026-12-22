@@ -5,8 +5,8 @@ namespace Ursa.Controls;
 
 public partial class NumPadButton
 {
-    public static readonly StyledProperty<Key?> NumKeyProperty = AvaloniaProperty.Register<NumPadButton, Key?>(
-        nameof(NumKey));
+    public static readonly StyledProperty<Key?> NumKeyProperty =
+        AvaloniaProperty.Register<NumPadButton, Key?>(nameof(NumKey));
 
     public Key? NumKey
     {
@@ -14,8 +14,8 @@ public partial class NumPadButton
         set => SetValue(NumKeyProperty, value);
     }
 
-    public static readonly StyledProperty<Key?> FunctionKeyProperty = AvaloniaProperty.Register<NumPadButton, Key?>(
-        nameof(FunctionKey));
+    public static readonly StyledProperty<Key?> FunctionKeyProperty =
+        AvaloniaProperty.Register<NumPadButton, Key?>(nameof(FunctionKey));
 
     public Key? FunctionKey
     {
@@ -23,8 +23,8 @@ public partial class NumPadButton
         set => SetValue(FunctionKeyProperty, value);
     }
 
-    public static readonly StyledProperty<bool> NumModeProperty = AvaloniaProperty.Register<NumPadButton, bool>(
-        nameof(NumMode));
+    public static readonly StyledProperty<bool> NumModeProperty =
+        AvaloniaProperty.Register<NumPadButton, bool>(nameof(NumMode));
 
     public bool NumMode
     {
@@ -32,8 +32,8 @@ public partial class NumPadButton
         set => SetValue(NumModeProperty, value);
     }
 
-    public static readonly StyledProperty<object?> NumContentProperty = AvaloniaProperty.Register<NumPadButton, object?>(
-        nameof(NumContent));
+    public static readonly StyledProperty<object?> NumContentProperty =
+        AvaloniaProperty.Register<NumPadButton, object?>(nameof(NumContent));
 
     public object? NumContent
     {
@@ -41,8 +41,8 @@ public partial class NumPadButton
         set => SetValue(NumContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> FunctionContentProperty = AvaloniaProperty.Register<NumPadButton, object?>(
-        nameof(FunctionContent));
+    public static readonly StyledProperty<object?> FunctionContentProperty =
+        AvaloniaProperty.Register<NumPadButton, object?>(nameof(FunctionContent));
 
     public object? FunctionContent
     {

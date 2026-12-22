@@ -7,36 +7,44 @@ namespace Ursa.Controls;
 
 public partial class RangeSlider
 {
-    public static readonly StyledProperty<double> MinimumProperty = RangeTrack.MinimumProperty.AddOwner<RangeSlider>();
+    public static readonly StyledProperty<double> MinimumProperty =
+        RangeTrack.MinimumProperty.AddOwner<RangeSlider>();
+
     public double Minimum
     {
         get => GetValue(MinimumProperty);
         set => SetValue(MinimumProperty, value);
     }
 
-    public static readonly StyledProperty<double> MaximumProperty = RangeTrack.MaximumProperty.AddOwner<RangeSlider>();
+    public static readonly StyledProperty<double> MaximumProperty =
+        RangeTrack.MaximumProperty.AddOwner<RangeSlider>();
+
     public double Maximum
     {
         get => GetValue(MaximumProperty);
         set => SetValue(MaximumProperty, value);
     }
 
-    public static readonly StyledProperty<double> LowerValueProperty = RangeTrack.LowerValueProperty.AddOwner<RangeSlider>();
+    public static readonly StyledProperty<double> LowerValueProperty =
+        RangeTrack.LowerValueProperty.AddOwner<RangeSlider>();
+
     public double LowerValue
     {
         get => GetValue(LowerValueProperty);
         set => SetValue(LowerValueProperty, value);
     }
 
-    public static readonly StyledProperty<double> UpperValueProperty = RangeTrack.UpperValueProperty.AddOwner<RangeSlider>();
+    public static readonly StyledProperty<double> UpperValueProperty =
+        RangeTrack.UpperValueProperty.AddOwner<RangeSlider>();
+
     public double UpperValue
     {
         get => GetValue(UpperValueProperty);
         set => SetValue(UpperValueProperty, value);
     }
 
-    public static readonly StyledProperty<double> TrackWidthProperty = AvaloniaProperty.Register<RangeSlider, double>(
-        nameof(TrackWidth));
+    public static readonly StyledProperty<double> TrackWidthProperty =
+        AvaloniaProperty.Register<RangeSlider, double>(nameof(TrackWidth));
 
     public double TrackWidth
     {
@@ -44,7 +52,8 @@ public partial class RangeSlider
         set => SetValue(TrackWidthProperty, value);
     }
 
-    public static readonly StyledProperty<Orientation> OrientationProperty = RangeTrack.OrientationProperty.AddOwner<RangeSlider>();
+    public static readonly StyledProperty<Orientation> OrientationProperty =
+        RangeTrack.OrientationProperty.AddOwner<RangeSlider>();
 
     public Orientation Orientation
     {
@@ -61,8 +70,8 @@ public partial class RangeSlider
         set => SetValue(IsDirectionReversedProperty, value);
     }
 
-    public static readonly StyledProperty<double> TickFrequencyProperty = AvaloniaProperty.Register<RangeSlider, double>(
-        nameof(TickFrequency));
+    public static readonly StyledProperty<double> TickFrequencyProperty =
+        AvaloniaProperty.Register<RangeSlider, double>(nameof(TickFrequency));
 
     public double TickFrequency
     {
@@ -88,8 +97,8 @@ public partial class RangeSlider
         set => SetValue(TickPlacementProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsSnapToTickProperty = AvaloniaProperty.Register<RangeSlider, bool>(
-        nameof(IsSnapToTick));
+    public static readonly StyledProperty<bool> IsSnapToTickProperty =
+        AvaloniaProperty.Register<RangeSlider, bool>(nameof(IsSnapToTick));
 
     public bool IsSnapToTick
     {

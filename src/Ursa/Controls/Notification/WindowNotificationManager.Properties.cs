@@ -9,7 +9,8 @@ public partial class WindowNotificationManager
     /// Defines the <see cref="Position"/> property.
     /// </summary>
     public static readonly StyledProperty<NotificationPosition> PositionProperty =
-        AvaloniaProperty.Register<WindowNotificationManager, NotificationPosition>(nameof(Position),
+        AvaloniaProperty.Register<WindowNotificationManager, NotificationPosition>(
+            nameof(Position),
             NotificationPosition.TopRight);
 
     /// <summary>

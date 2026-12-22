@@ -5,16 +5,7 @@ namespace Ursa.Controls;
 public partial class StandardDialogControl
 {
     public static readonly StyledProperty<string?> TitleProperty =
-        AvaloniaProperty.Register<StandardDialogControl, string?>(
-            nameof(Title));
-
-    public static readonly StyledProperty<DialogButton> ButtonsProperty =
-        AvaloniaProperty.Register<StandardDialogControl, DialogButton>(
-            nameof(Buttons));
-
-    public static readonly StyledProperty<DialogMode> ModeProperty =
-        AvaloniaProperty.Register<StandardDialogControl, DialogMode>(
-            nameof(Mode));
+        AvaloniaProperty.Register<StandardDialogControl, string?>(nameof(Title));
 
     public string? Title
     {
@@ -22,11 +13,17 @@ public partial class StandardDialogControl
         set => SetValue(TitleProperty, value);
     }
 
+    public static readonly StyledProperty<DialogButton> ButtonsProperty =
+        AvaloniaProperty.Register<StandardDialogControl, DialogButton>(nameof(Buttons));
+
     public DialogButton Buttons
     {
         get => GetValue(ButtonsProperty);
         set => SetValue(ButtonsProperty, value);
     }
+
+    public static readonly StyledProperty<DialogMode> ModeProperty =
+        AvaloniaProperty.Register<StandardDialogControl, DialogMode>(nameof(Mode));
 
     public DialogMode Mode
     {

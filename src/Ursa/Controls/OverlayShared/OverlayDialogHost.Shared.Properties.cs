@@ -9,23 +9,13 @@ public partial class OverlayDialogHost
     public static readonly AttachedProperty<bool> IsModalStatusScopeProperty =
         AvaloniaProperty.RegisterAttached<OverlayDialogHost, Control, bool>("IsModalStatusScope");
 
-    public static void SetIsModalStatusScope(Control obj, bool value) => obj.SetValue(IsModalStatusScopeProperty, value);
     internal static bool GetIsModalStatusScope(Control obj) => obj.GetValue(IsModalStatusScopeProperty);
+
+    public static void SetIsModalStatusScope(Control obj, bool value) =>
+        obj.SetValue(IsModalStatusScopeProperty, value);
 
     public static readonly AttachedProperty<bool> IsInModalStatusProperty =
         AvaloniaProperty.RegisterAttached<OverlayDialogHost, Control, bool>(nameof(IsInModalStatus));
-
-    internal static void SetIsInModalStatus(Control obj, bool value) => obj.SetValue(IsInModalStatusProperty, value);
-    public static bool GetIsInModalStatus(Control obj) => obj.GetValue(IsInModalStatusProperty);
-
-    public static readonly StyledProperty<bool> IsModalStatusReporterProperty = AvaloniaProperty.Register<OverlayDialogHost, bool>(
-        nameof(IsModalStatusReporter));
-
-    public bool IsModalStatusReporter
-    {
-        get => GetValue(IsModalStatusReporterProperty);
-        set => SetValue(IsModalStatusReporterProperty, value);
-    }
 
     public bool IsInModalStatus
     {
@@ -33,9 +23,21 @@ public partial class OverlayDialogHost
         set => SetValue(IsInModalStatusProperty, value);
     }
 
+    public static bool GetIsInModalStatus(Control obj) => obj.GetValue(IsInModalStatusProperty);
+
+    internal static void SetIsInModalStatus(Control obj, bool value) => obj.SetValue(IsInModalStatusProperty, value);
+
+    public static readonly StyledProperty<bool> IsModalStatusReporterProperty =
+        AvaloniaProperty.Register<OverlayDialogHost, bool>(nameof(IsModalStatusReporter));
+
+    public bool IsModalStatusReporter
+    {
+        get => GetValue(IsModalStatusReporterProperty);
+        set => SetValue(IsModalStatusReporterProperty, value);
+    }
+
     public static readonly StyledProperty<IBrush?> OverlayMaskBrushProperty =
-        AvaloniaProperty.Register<OverlayDialogHost, IBrush?>(
-            nameof(OverlayMaskBrush));
+        AvaloniaProperty.Register<OverlayDialogHost, IBrush?>(nameof(OverlayMaskBrush));
 
     public IBrush? OverlayMaskBrush
     {

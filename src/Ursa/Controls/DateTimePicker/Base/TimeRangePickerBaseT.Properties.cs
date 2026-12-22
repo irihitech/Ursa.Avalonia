@@ -8,17 +8,21 @@ public abstract partial class TimeRangePickerBase<T>
 {
     public static readonly StyledProperty<T?> SelectedStartTimeProperty =
         AvaloniaProperty.Register<TimeRangePickerBase<T>, T?>(
-            nameof(SelectedStartTime), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public static readonly StyledProperty<T?> SelectedEndTimeProperty =
-        AvaloniaProperty.Register<TimeRangePickerBase<T>, T?>(
-            nameof(SelectedEndTime), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
+            nameof(SelectedStartTime),
+            defaultBindingMode: BindingMode.TwoWay,
+            enableDataValidation: true);
 
     public T? SelectedStartTime
     {
         get => GetValue(SelectedStartTimeProperty);
         set => SetValue(SelectedStartTimeProperty, value);
     }
+
+    public static readonly StyledProperty<T?> SelectedEndTimeProperty =
+        AvaloniaProperty.Register<TimeRangePickerBase<T>, T?>(
+            nameof(SelectedEndTime),
+            defaultBindingMode: BindingMode.TwoWay,
+            enableDataValidation: true);
 
     public T? SelectedEndTime
     {

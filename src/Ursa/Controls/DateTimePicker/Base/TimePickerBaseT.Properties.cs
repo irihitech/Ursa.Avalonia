@@ -8,7 +8,9 @@ public abstract partial class TimePickerBase<T>
 {
     public static readonly StyledProperty<T?> SelectedTimeProperty =
         AvaloniaProperty.Register<TimePickerBase<T>, T?>(
-            nameof(SelectedTime), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
+            nameof(SelectedTime),
+            defaultBindingMode: BindingMode.TwoWay,
+            enableDataValidation: true);
 
     public T? SelectedTime
     {

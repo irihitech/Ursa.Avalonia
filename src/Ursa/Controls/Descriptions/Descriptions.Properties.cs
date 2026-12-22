@@ -10,7 +10,6 @@ namespace Ursa.Controls;
 
 public partial class Descriptions
 {
-
     public static readonly StyledProperty<IDataTemplate?> LabelTemplateProperty =
         LabeledContentControl.LabelTemplateProperty.AddOwner<Descriptions>();
 
@@ -21,8 +20,8 @@ public partial class Descriptions
         set => SetValue(LabelTemplateProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> LabelMemberBindingProperty = AvaloniaProperty.Register<Descriptions, BindingBase?>(
-        nameof(LabelMemberBinding));
+    public static readonly StyledProperty<BindingBase?> LabelMemberBindingProperty =
+        AvaloniaProperty.Register<Descriptions, BindingBase?>(nameof(LabelMemberBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -63,7 +62,9 @@ public partial class Descriptions
     }
 
     public static readonly StyledProperty<Orientation> OrientationProperty =
-        AvaloniaProperty.Register<Descriptions, Orientation>(nameof(Orientation), Orientation.Vertical);
+        AvaloniaProperty.Register<Descriptions, Orientation>(
+            nameof(Orientation),
+            Orientation.Vertical);
 
     public Orientation Orientation
     {

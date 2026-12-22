@@ -6,9 +6,8 @@ namespace Ursa.Controls;
 
 public partial class Banner
 {
-
-    public static readonly StyledProperty<bool> CanCloseProperty = AvaloniaProperty.Register<Banner, bool>(
-        nameof(CanClose));
+    public static readonly StyledProperty<bool> CanCloseProperty =
+        AvaloniaProperty.Register<Banner, bool>(nameof(CanClose));
 
     [ExcludeFromCodeCoverage]
     public bool CanClose
@@ -17,8 +16,10 @@ public partial class Banner
         set => SetValue(CanCloseProperty, value);
     }
 
-    public static readonly StyledProperty<bool> ShowIconProperty = AvaloniaProperty.Register<Banner, bool>(
-        nameof(ShowIcon), true);
+    public static readonly StyledProperty<bool> ShowIconProperty =
+        AvaloniaProperty.Register<Banner, bool>(
+            nameof(ShowIcon),
+            true);
 
     [ExcludeFromCodeCoverage]
     public bool ShowIcon
@@ -27,8 +28,8 @@ public partial class Banner
         set => SetValue(ShowIconProperty, value);
     }
 
-    public static readonly StyledProperty<object?> IconProperty = AvaloniaProperty.Register<Banner, object?>(
-        nameof(Icon));
+    public static readonly StyledProperty<object?> IconProperty =
+        AvaloniaProperty.Register<Banner, object?>(nameof(Icon));
 
     [ExcludeFromCodeCoverage]
     public object? Icon
@@ -37,8 +38,8 @@ public partial class Banner
         set => SetValue(IconProperty, value);
     }
 
-    public static readonly StyledProperty<NotificationType> TypeProperty = AvaloniaProperty.Register<Banner, NotificationType>(
-        nameof(Type));
+    public static readonly StyledProperty<NotificationType> TypeProperty =
+        AvaloniaProperty.Register<Banner, NotificationType>(nameof(Type));
 
     [ExcludeFromCodeCoverage]
     public NotificationType Type

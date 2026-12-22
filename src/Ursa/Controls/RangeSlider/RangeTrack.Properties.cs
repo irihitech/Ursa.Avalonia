@@ -8,8 +8,11 @@ namespace Ursa.Controls;
 
 public partial class RangeTrack
 {
-    public static readonly StyledProperty<double> MinimumProperty = AvaloniaProperty.Register<RangeTrack, double>(
-        nameof(Minimum), coerce: CoerceMinimum, defaultBindingMode:BindingMode.TwoWay);
+    public static readonly StyledProperty<double> MinimumProperty =
+        AvaloniaProperty.Register<RangeTrack, double>(
+            nameof(Minimum),
+            coerce: CoerceMinimum,
+            defaultBindingMode: BindingMode.TwoWay);
 
     public double Minimum
     {
@@ -17,8 +20,11 @@ public partial class RangeTrack
         set => SetValue(MinimumProperty, value);
     }
 
-    public static readonly StyledProperty<double> MaximumProperty = AvaloniaProperty.Register<RangeTrack, double>(
-        nameof(Maximum), coerce: CoerceMaximum, defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<double> MaximumProperty =
+        AvaloniaProperty.Register<RangeTrack, double>(
+            nameof(Maximum),
+            coerce: CoerceMaximum,
+            defaultBindingMode: BindingMode.TwoWay);
 
     public double Maximum
     {
@@ -26,8 +32,11 @@ public partial class RangeTrack
         set => SetValue(MaximumProperty, value);
     }
 
-    public static readonly StyledProperty<double> LowerValueProperty = AvaloniaProperty.Register<RangeTrack, double>(
-        nameof(LowerValue), coerce: CoerceLowerValue, defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<double> LowerValueProperty =
+        AvaloniaProperty.Register<RangeTrack, double>(
+            nameof(LowerValue),
+            coerce: CoerceLowerValue,
+            defaultBindingMode: BindingMode.TwoWay);
 
     public double LowerValue
     {
@@ -35,8 +44,11 @@ public partial class RangeTrack
         set => SetValue(LowerValueProperty, value);
     }
 
-    public static readonly StyledProperty<double> UpperValueProperty = AvaloniaProperty.Register<RangeTrack, double>(
-        nameof(UpperValue), coerce: CoerceUpperValue, defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<double> UpperValueProperty =
+        AvaloniaProperty.Register<RangeTrack, double>(
+            nameof(UpperValue),
+            coerce: CoerceUpperValue,
+            defaultBindingMode: BindingMode.TwoWay);
 
     public double UpperValue
     {
@@ -44,8 +56,8 @@ public partial class RangeTrack
         set => SetValue(UpperValueProperty, value);
     }
 
-    public static readonly StyledProperty<Orientation> OrientationProperty = AvaloniaProperty.Register<RangeTrack, Orientation>(
-        nameof(Orientation));
+    public static readonly StyledProperty<Orientation> OrientationProperty =
+        AvaloniaProperty.Register<RangeTrack, Orientation>(nameof(Orientation));
 
     public Orientation Orientation
     {
@@ -53,8 +65,8 @@ public partial class RangeTrack
         set => SetValue(OrientationProperty, value);
     }
 
-    public static readonly StyledProperty<Control?> UpperSectionProperty = AvaloniaProperty.Register<RangeTrack, Control?>(
-        nameof(UpperSection));
+    public static readonly StyledProperty<Control?> UpperSectionProperty =
+        AvaloniaProperty.Register<RangeTrack, Control?>(nameof(UpperSection));
 
     public Control? UpperSection
     {
@@ -62,8 +74,8 @@ public partial class RangeTrack
         set => SetValue(UpperSectionProperty, value);
     }
 
-    public static readonly StyledProperty<Control?> LowerSectionProperty = AvaloniaProperty.Register<RangeTrack, Control?>(
-        nameof(LowerSection));
+    public static readonly StyledProperty<Control?> LowerSectionProperty =
+        AvaloniaProperty.Register<RangeTrack, Control?>(nameof(LowerSection));
 
     public Control? LowerSection
     {
@@ -71,8 +83,8 @@ public partial class RangeTrack
         set => SetValue(LowerSectionProperty, value);
     }
 
-    public static readonly StyledProperty<Control?> InnerSectionProperty = AvaloniaProperty.Register<RangeTrack, Control?>(
-        nameof(InnerSection));
+    public static readonly StyledProperty<Control?> InnerSectionProperty =
+        AvaloniaProperty.Register<RangeTrack, Control?>(nameof(InnerSection));
 
     public Control? InnerSection
     {
@@ -80,8 +92,8 @@ public partial class RangeTrack
         set => SetValue(InnerSectionProperty, value);
     }
 
-    public static readonly StyledProperty<Control?> TrackBackgroundProperty = AvaloniaProperty.Register<RangeTrack, Control?>(
-        nameof(TrackBackground));
+    public static readonly StyledProperty<Control?> TrackBackgroundProperty =
+        AvaloniaProperty.Register<RangeTrack, Control?>(nameof(TrackBackground));
 
     public Control? TrackBackground
     {
@@ -89,8 +101,8 @@ public partial class RangeTrack
         set => SetValue(TrackBackgroundProperty, value);
     }
 
-    public static readonly StyledProperty<Thumb?> UpperThumbProperty = AvaloniaProperty.Register<RangeTrack, Thumb?>(
-        nameof(UpperThumb));
+    public static readonly StyledProperty<Thumb?> UpperThumbProperty =
+        AvaloniaProperty.Register<RangeTrack, Thumb?>(nameof(UpperThumb));
 
     public Thumb? UpperThumb
     {
@@ -98,8 +110,8 @@ public partial class RangeTrack
         set => SetValue(UpperThumbProperty, value);
     }
 
-    public static readonly StyledProperty<Thumb?> LowerThumbProperty = AvaloniaProperty.Register<RangeTrack, Thumb?>(
-        nameof(LowerThumb));
+    public static readonly StyledProperty<Thumb?> LowerThumbProperty =
+        AvaloniaProperty.Register<RangeTrack, Thumb?>(nameof(LowerThumb));
 
     public Thumb? LowerThumb
     {
@@ -107,8 +119,8 @@ public partial class RangeTrack
         set => SetValue(LowerThumbProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsDirectionReversedProperty = AvaloniaProperty.Register<RangeTrack, bool>(
-        nameof(IsDirectionReversed));
+    public static readonly StyledProperty<bool> IsDirectionReversedProperty =
+        AvaloniaProperty.Register<RangeTrack, bool>(nameof(IsDirectionReversed));
 
     public bool IsDirectionReversed
     {

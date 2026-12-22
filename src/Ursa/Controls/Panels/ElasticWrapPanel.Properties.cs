@@ -5,6 +5,13 @@ namespace Ursa.Controls;
 
 public partial class ElasticWrapPanel
 {
+    /// <summary>
+    /// Fixed to [Right (Horizontal Mode) | Bottom (Vertical Mode)]
+    /// which will cause line breaks
+    /// </summary>
+    public static readonly AttachedProperty<bool> FixToRBProperty =
+        AvaloniaProperty.RegisterAttached<ElasticWrapPanel, Control, bool>("FixToRB");
+
     public static bool GetIsFixToRB(Control element)
     {
         _ = element ?? throw new ArgumentNullException(nameof(element));
@@ -17,12 +24,8 @@ public partial class ElasticWrapPanel
         element.SetValue(FixToRBProperty, value);
     }
 
-    /// <summary>
-    /// Fixed to [Right (Horizontal Mode) | Bottom (Vertical Mode)]
-    /// which will cause line breaks
-    /// </summary>
-    public static readonly AttachedProperty<bool> FixToRBProperty =
-        AvaloniaProperty.RegisterAttached<ElasticWrapPanel, Control, bool>("FixToRB");
+    public static readonly StyledProperty<bool> IsFillHorizontalProperty =
+        AvaloniaProperty.Register<ElasticWrapPanel, bool>(nameof(IsFillHorizontal));
 
     public bool IsFillHorizontal
     {
@@ -30,8 +33,8 @@ public partial class ElasticWrapPanel
         set => SetValue(IsFillHorizontalProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsFillHorizontalProperty =
-        AvaloniaProperty.Register<ElasticWrapPanel, bool>(nameof(IsFillHorizontal));
+    public static readonly StyledProperty<bool> IsFillVerticalProperty =
+        AvaloniaProperty.Register<ElasticWrapPanel, bool>(nameof(IsFillVertical));
 
     public bool IsFillVertical
     {
@@ -39,11 +42,10 @@ public partial class ElasticWrapPanel
         set => SetValue(IsFillVerticalProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsFillVerticalProperty =
-        AvaloniaProperty.Register<ElasticWrapPanel, bool>(nameof(IsFillVertical));
-
-    public static readonly DirectProperty<ElasticWrapPanel, int> LineCountProperty = AvaloniaProperty.RegisterDirect<ElasticWrapPanel, int>(
-        nameof(LineCount), o => o.LineCount);
+    public static readonly DirectProperty<ElasticWrapPanel, int> LineCountProperty =
+        AvaloniaProperty.RegisterDirect<ElasticWrapPanel, int>(
+            nameof(LineCount),
+            o => o.LineCount);
 
     public int LineCount
     {

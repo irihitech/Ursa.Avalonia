@@ -4,8 +4,8 @@ namespace Ursa.Controls;
 
 public partial class TitleBar
 {
-    public static readonly StyledProperty<object?> LeftContentProperty = AvaloniaProperty.Register<TitleBar, object?>(
-        nameof(LeftContent));
+    public static readonly StyledProperty<object?> LeftContentProperty =
+        AvaloniaProperty.Register<TitleBar, object?>(nameof(LeftContent));
 
     public object? LeftContent
     {
@@ -13,8 +13,8 @@ public partial class TitleBar
         set => SetValue(LeftContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> CenterContentProperty = AvaloniaProperty.Register<TitleBar, object?>(
-        nameof(CenterContent));
+    public static readonly StyledProperty<object?> CenterContentProperty =
+        AvaloniaProperty.Register<TitleBar, object?>(nameof(CenterContent));
 
     public object? CenterContent
     {
@@ -22,8 +22,8 @@ public partial class TitleBar
         set => SetValue(CenterContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> RightContentProperty = AvaloniaProperty.Register<TitleBar, object?>(
-        nameof(RightContent));
+    public static readonly StyledProperty<object?> RightContentProperty =
+        AvaloniaProperty.Register<TitleBar, object?>(nameof(RightContent));
 
     public object? RightContent
     {

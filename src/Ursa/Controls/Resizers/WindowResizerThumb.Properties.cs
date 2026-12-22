@@ -4,9 +4,8 @@ namespace Ursa.Controls;
 
 public partial class WindowResizerThumb
 {
-
-    public static readonly StyledProperty<ResizeDirection> ResizeDirectionProperty = AvaloniaProperty.Register<WindowResizerThumb, ResizeDirection>(
-        nameof(ResizeDirection));
+    public static readonly StyledProperty<ResizeDirection> ResizeDirectionProperty =
+        AvaloniaProperty.Register<WindowResizerThumb, ResizeDirection>(nameof(ResizeDirection));
 
     public ResizeDirection ResizeDirection
     {

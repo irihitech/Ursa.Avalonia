@@ -5,7 +5,8 @@ namespace Ursa.Controls;
 
 public partial class SelectionListItem
 {
-    public static readonly StyledProperty<bool> IsSelectedProperty = SelectingItemsControl.IsSelectedProperty.AddOwner<SelectionListItem>();
+    public static readonly StyledProperty<bool> IsSelectedProperty =
+        SelectingItemsControl.IsSelectedProperty.AddOwner<SelectionListItem>();
 
     public bool IsSelected
     {

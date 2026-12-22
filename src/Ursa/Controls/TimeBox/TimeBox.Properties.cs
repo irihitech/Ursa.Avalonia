@@ -7,8 +7,10 @@ namespace Ursa.Controls;
 
 public partial class TimeBox
 {
-    public static readonly StyledProperty<TimeSpan?> TimeProperty = AvaloniaProperty.Register<TimeBox, TimeSpan?>(
-        nameof(Time), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<TimeSpan?> TimeProperty =
+        AvaloniaProperty.Register<TimeBox, TimeSpan?>(
+            nameof(Time),
+            defaultBindingMode: BindingMode.TwoWay);
 
     public TimeSpan? Time
     {
@@ -43,7 +45,8 @@ public partial class TimeBox
         set => SetValue(SelectionForegroundBrushProperty, value);
     }
 
-    public static readonly StyledProperty<IBrush?> CaretBrushProperty = TextBox.CaretBrushProperty.AddOwner<TimeBox>();
+    public static readonly StyledProperty<IBrush?> CaretBrushProperty =
+        TextBox.CaretBrushProperty.AddOwner<TimeBox>();
 
     public IBrush? CaretBrush
     {
@@ -51,8 +54,8 @@ public partial class TimeBox
         set => SetValue(CaretBrushProperty, value);
     }
 
-    public static readonly StyledProperty<bool> ShowLeadingZeroProperty = AvaloniaProperty.Register<TimeBox, bool>(
-        nameof(ShowLeadingZero));
+    public static readonly StyledProperty<bool> ShowLeadingZeroProperty =
+        AvaloniaProperty.Register<TimeBox, bool>(nameof(ShowLeadingZero));
 
     public bool ShowLeadingZero
     {
@@ -61,8 +64,7 @@ public partial class TimeBox
     }
 
     public static readonly StyledProperty<TimeBoxInputMode> InputModeProperty =
-        AvaloniaProperty.Register<TimeBox, TimeBoxInputMode>(
-            nameof(InputMode));
+        AvaloniaProperty.Register<TimeBox, TimeBoxInputMode>(nameof(InputMode));
 
     public TimeBoxInputMode InputMode
     {
@@ -70,8 +72,10 @@ public partial class TimeBox
         set => SetValue(InputModeProperty, value);
     }
 
-    public static readonly StyledProperty<bool> AllowDragProperty = AvaloniaProperty.Register<TimeBox, bool>(
-        nameof(AllowDrag), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<bool> AllowDragProperty =
+        AvaloniaProperty.Register<TimeBox, bool>(
+            nameof(AllowDrag),
+            defaultBindingMode: BindingMode.TwoWay);
 
     public bool AllowDrag
     {
@@ -79,8 +83,9 @@ public partial class TimeBox
         set => SetValue(AllowDragProperty, value);
     }
 
-    public static readonly StyledProperty<TimeBoxDragOrientation> DragOrientationProperty
-        = AvaloniaProperty.Register<TimeBox, TimeBoxDragOrientation>(nameof(DragOrientation),
+    public static readonly StyledProperty<TimeBoxDragOrientation> DragOrientationProperty =
+        AvaloniaProperty.Register<TimeBox, TimeBoxDragOrientation>(
+            nameof(DragOrientation),
             defaultValue: TimeBoxDragOrientation.Horizontal);
 
     public TimeBoxDragOrientation DragOrientation
@@ -89,8 +94,10 @@ public partial class TimeBox
         set => SetValue(DragOrientationProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsTimeLoopProperty = AvaloniaProperty.Register<TimeBox, bool>(
-        nameof(IsTimeLoop), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<bool> IsTimeLoopProperty =
+        AvaloniaProperty.Register<TimeBox, bool>(
+            nameof(IsTimeLoop),
+            defaultBindingMode: BindingMode.TwoWay);
 
     public bool IsTimeLoop
     {

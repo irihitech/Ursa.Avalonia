@@ -5,25 +5,42 @@ namespace Ursa.Controls;
 
 public partial class VirtualizingUniformGrid
 {
-    // ─────────────────────────────────────────────────────────────
-    //  Styled properties
-    // ─────────────────────────────────────────────────────────────
-
     /// <summary>Defines the <see cref="Columns"/> property.</summary>
     public static readonly StyledProperty<int> ColumnsProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, int>(
-            nameof(Columns), defaultValue: 4,
+            nameof(Columns),
+            defaultValue: 4,
             validate: static v => v > 0);
+
+    public int Columns
+    {
+        get => GetValue(ColumnsProperty);
+        set => SetValue(ColumnsProperty, value);
+    }
 
     /// <summary>Defines the <see cref="ItemWidth"/> property.</summary>
     public static readonly StyledProperty<double> ItemWidthProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
-            nameof(ItemWidth), defaultValue: double.NaN);
+            nameof(ItemWidth),
+            defaultValue: double.NaN);
+
+    public double ItemWidth
+    {
+        get => GetValue(ItemWidthProperty);
+        set => SetValue(ItemWidthProperty, value);
+    }
 
     /// <summary>Defines the <see cref="ItemHeight"/> property.</summary>
     public static readonly StyledProperty<double> ItemHeightProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
-            nameof(ItemHeight), defaultValue: double.NaN);
+            nameof(ItemHeight),
+            defaultValue: double.NaN);
+
+    public double ItemHeight
+    {
+        get => GetValue(ItemHeightProperty);
+        set => SetValue(ItemHeightProperty, value);
+    }
 
     /// <summary>Defines the <see cref="CacheLength"/> property.</summary>
     /// <remarks>
@@ -33,8 +50,15 @@ public partial class VirtualizingUniformGrid
     /// </remarks>
     public static readonly StyledProperty<double> CacheLengthProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
-            nameof(CacheLength), 0.5,
+            nameof(CacheLength),
+            0.5,
             validate: static v => v is >= 0 and <= 2);
+
+    public double CacheLength
+    {
+        get => GetValue(CacheLengthProperty);
+        set => SetValue(CacheLengthProperty, value);
+    }
 
     /// <summary>Defines the <see cref="UniformItemHeight"/> property.</summary>
     /// <remarks>
@@ -45,42 +69,8 @@ public partial class VirtualizingUniformGrid
     /// </remarks>
     public static readonly StyledProperty<bool> UniformItemHeightProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, bool>(
-            nameof(UniformItemHeight), defaultValue: true);
-
-    // ─────────────────────────────────────────────────────────────
-    //  Recycle-key attached property (marks container reuse key)
-    // ─────────────────────────────────────────────────────────────
-
-    private static readonly AttachedProperty<object?> RecycleKeyProperty =
-        AvaloniaProperty.RegisterAttached<VirtualizingUniformGrid, Control, object?>("RecycleKey");
-
-    // ─────────────────────────────────────────────────────────────
-    //  CLR properties
-    // ─────────────────────────────────────────────────────────────
-
-    public int Columns
-    {
-        get => GetValue(ColumnsProperty);
-        set => SetValue(ColumnsProperty, value);
-    }
-
-    public double ItemWidth
-    {
-        get => GetValue(ItemWidthProperty);
-        set => SetValue(ItemWidthProperty, value);
-    }
-
-    public double ItemHeight
-    {
-        get => GetValue(ItemHeightProperty);
-        set => SetValue(ItemHeightProperty, value);
-    }
-
-    public double CacheLength
-    {
-        get => GetValue(CacheLengthProperty);
-        set => SetValue(CacheLengthProperty, value);
-    }
+            nameof(UniformItemHeight),
+            defaultValue: true);
 
     /// <summary>
     /// Gets or sets whether all rows share the same height (default <see langword="true"/>).
@@ -91,4 +81,8 @@ public partial class VirtualizingUniformGrid
         get => GetValue(UniformItemHeightProperty);
         set => SetValue(UniformItemHeightProperty, value);
     }
+
+    // Recycle-key attached property (marks container reuse key)
+    private static readonly AttachedProperty<object?> RecycleKeyProperty =
+        AvaloniaProperty.RegisterAttached<VirtualizingUniformGrid, Control, object?>("RecycleKey");
 }

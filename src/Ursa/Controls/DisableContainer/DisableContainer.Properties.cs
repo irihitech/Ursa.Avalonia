@@ -6,8 +6,8 @@ namespace Ursa.Controls;
 
 public partial class DisableContainer
 {
-    public static readonly StyledProperty<InputElement?> ContentProperty = AvaloniaProperty.Register<DisableContainer, InputElement?>(
-        nameof(Content));
+    public static readonly StyledProperty<InputElement?> ContentProperty =
+        AvaloniaProperty.Register<DisableContainer, InputElement?>(nameof(Content));
 
     [Content]
     public InputElement? Content
@@ -16,8 +16,8 @@ public partial class DisableContainer
         set => SetValue(ContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> DisabledTipProperty = AvaloniaProperty.Register<DisableContainer, object?>(
-        nameof(DisabledTip));
+    public static readonly StyledProperty<object?> DisabledTipProperty =
+        AvaloniaProperty.Register<DisableContainer, object?>(nameof(DisabledTip));
 
     public object? DisabledTip
     {

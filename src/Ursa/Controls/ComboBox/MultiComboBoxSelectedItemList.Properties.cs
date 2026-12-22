@@ -5,8 +5,8 @@ namespace Ursa.Controls;
 
 public partial class MultiComboBoxSelectedItemList
 {
-    public static readonly StyledProperty<ICommand?> RemoveCommandProperty = AvaloniaProperty.Register<MultiComboBoxSelectedItemList, ICommand?>(
-        nameof(RemoveCommand));
+    public static readonly StyledProperty<ICommand?> RemoveCommandProperty =
+        AvaloniaProperty.Register<MultiComboBoxSelectedItemList, ICommand?>(nameof(RemoveCommand));
 
     public ICommand? RemoveCommand
     {

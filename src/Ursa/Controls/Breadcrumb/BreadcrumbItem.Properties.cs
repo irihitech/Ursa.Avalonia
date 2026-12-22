@@ -4,7 +4,8 @@ namespace Ursa.Controls;
 
 public partial class BreadcrumbItem
 {
-    public static readonly StyledProperty<object?> SeparatorProperty = AvaloniaProperty.Register<BreadcrumbItem, object?>(nameof(Separator));
+    public static readonly StyledProperty<object?> SeparatorProperty =
+        AvaloniaProperty.Register<BreadcrumbItem, object?>(nameof(Separator));
 
     public object? Separator
     {
@@ -12,7 +13,8 @@ public partial class BreadcrumbItem
         set => SetValue(SeparatorProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsReadOnlyProperty = AvaloniaProperty.Register<BreadcrumbItem, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty =
+        AvaloniaProperty.Register<BreadcrumbItem, bool>(nameof(IsReadOnly));
 
     public bool IsReadOnly
     {

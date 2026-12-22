@@ -8,7 +8,9 @@ public abstract partial class WindowMessageManager
     /// Defines the <see cref="MaxItems"/> property.
     /// </summary>
     public static readonly StyledProperty<int> MaxItemsProperty =
-        AvaloniaProperty.Register<WindowMessageManager, int>(nameof(MaxItems), 5);
+        AvaloniaProperty.Register<WindowMessageManager, int>(
+            nameof(MaxItems),
+            5);
 
     /// <summary>
     /// Defines the maximum number of messages visible at once.

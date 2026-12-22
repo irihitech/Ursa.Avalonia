@@ -6,9 +6,8 @@ namespace Ursa.Controls;
 
 public partial class ScrollToButton
 {
-
-    public static readonly StyledProperty<Control> TargetProperty = AvaloniaProperty.Register<ScrollToButton, Control>(
-        nameof(Target));
+    public static readonly StyledProperty<Control> TargetProperty =
+        AvaloniaProperty.Register<ScrollToButton, Control>(nameof(Target));
 
     public Control Target
     {
@@ -16,8 +15,8 @@ public partial class ScrollToButton
         set => SetValue(TargetProperty, value);
     }
 
-    public static readonly StyledProperty<Position> DirectionProperty = AvaloniaProperty.Register<ScrollToButton, Position>(
-        nameof(Direction));
+    public static readonly StyledProperty<Position> DirectionProperty =
+        AvaloniaProperty.Register<ScrollToButton, Position>(nameof(Direction));
 
     public Position Direction
     {

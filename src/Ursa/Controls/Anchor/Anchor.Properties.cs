@@ -8,15 +8,7 @@ namespace Ursa.Controls;
 public partial class Anchor
 {
     public static readonly StyledProperty<ScrollViewer?> TargetContainerProperty =
-        AvaloniaProperty.Register<Anchor, ScrollViewer?>(
-            nameof(TargetContainer));
-
-    public static readonly StyledProperty<bool> IsAnimatedProperty =
-        AvaloniaProperty.Register<Anchor, bool>(
-            nameof(IsAnimated), true);
-
-    public static readonly AttachedProperty<string?> IdProperty =
-        AvaloniaProperty.RegisterAttached<Anchor, Visual, string?>("Id");
+        AvaloniaProperty.Register<Anchor, ScrollViewer?>(nameof(TargetContainer));
 
     public ScrollViewer? TargetContainer
     {
@@ -24,10 +16,23 @@ public partial class Anchor
         set => SetValue(TargetContainerProperty, value);
     }
 
+    public static readonly StyledProperty<bool> IsAnimatedProperty =
+        AvaloniaProperty.Register<Anchor, bool>(
+            nameof(IsAnimated),
+            true);
+
     public bool IsAnimated
     {
         get => GetValue(IsAnimatedProperty);
         set => SetValue(IsAnimatedProperty, value);
+    }
+
+    public static readonly AttachedProperty<string?> IdProperty =
+        AvaloniaProperty.RegisterAttached<Anchor, Visual, string?>("Id");
+
+    public static string? GetId(Visual obj)
+    {
+        return obj.GetValue(IdProperty);
     }
 
     public static void SetId(Visual obj, string? value)
@@ -35,13 +40,8 @@ public partial class Anchor
         obj.SetValue(IdProperty, value);
     }
 
-    public static string? GetId(Visual obj)
-    {
-        return obj.GetValue(IdProperty);
-    }
-
-    public static readonly StyledProperty<double> TopOffsetProperty = AvaloniaProperty.Register<Anchor, double>(
-        nameof(TopOffset));
+    public static readonly StyledProperty<double> TopOffsetProperty =
+        AvaloniaProperty.Register<Anchor, double>(nameof(TopOffset));
 
     public double TopOffset
     {
@@ -50,8 +50,7 @@ public partial class Anchor
     }
 
     public static readonly StyledProperty<BindingBase?> AnchorIdMemberBindingProperty =
-        AvaloniaProperty.Register<Anchor, BindingBase?>(
-            nameof(AnchorIdMemberBinding));
+        AvaloniaProperty.Register<Anchor, BindingBase?>(nameof(AnchorIdMemberBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]

@@ -5,9 +5,8 @@ namespace Ursa.Controls;
 
 public abstract partial class LabeledContentControl
 {
-
-    public static readonly StyledProperty<object?> LabelProperty = AvaloniaProperty.Register<LabeledContentControl, object?>(
-        nameof(Label));
+    public static readonly StyledProperty<object?> LabelProperty =
+        AvaloniaProperty.Register<LabeledContentControl, object?>(nameof(Label));
 
     public object? Label
     {
@@ -15,8 +14,8 @@ public abstract partial class LabeledContentControl
         set => SetValue(LabelProperty, value);
     }
 
-    public static readonly StyledProperty<IDataTemplate?> LabelTemplateProperty = AvaloniaProperty.Register<LabeledContentControl, IDataTemplate?>(
-        nameof(LabelTemplate));
+    public static readonly StyledProperty<IDataTemplate?> LabelTemplateProperty =
+        AvaloniaProperty.Register<LabeledContentControl, IDataTemplate?>(nameof(LabelTemplate));
 
     public IDataTemplate? LabelTemplate
     {

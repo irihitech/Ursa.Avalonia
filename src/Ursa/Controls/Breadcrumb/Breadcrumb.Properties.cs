@@ -7,8 +7,8 @@ namespace Ursa.Controls;
 
 public partial class Breadcrumb
 {
-    public static readonly StyledProperty<BindingBase?> IconBindingProperty = AvaloniaProperty.Register<Breadcrumb, BindingBase?>(
-        nameof(IconBinding));
+    public static readonly StyledProperty<BindingBase?> IconBindingProperty =
+        AvaloniaProperty.Register<Breadcrumb, BindingBase?>(nameof(IconBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -18,8 +18,8 @@ public partial class Breadcrumb
         set => SetValue(IconBindingProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> CommandBindingProperty = AvaloniaProperty.Register<Breadcrumb, BindingBase?>(
-        nameof(CommandBinding));
+    public static readonly StyledProperty<BindingBase?> CommandBindingProperty =
+        AvaloniaProperty.Register<Breadcrumb, BindingBase?>(nameof(CommandBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -29,8 +29,8 @@ public partial class Breadcrumb
         set => SetValue(CommandBindingProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> CommandParameterBindingProperty = AvaloniaProperty.Register<Breadcrumb, BindingBase?>(
-        nameof(CommandParameterBinding));
+    public static readonly StyledProperty<BindingBase?> CommandParameterBindingProperty =
+        AvaloniaProperty.Register<Breadcrumb, BindingBase?>(nameof(CommandParameterBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -40,8 +40,8 @@ public partial class Breadcrumb
         set => SetValue(CommandParameterBindingProperty, value);
     }
 
-    public static readonly StyledProperty<object?> SeparatorProperty = AvaloniaProperty.Register<Breadcrumb, object?>(
-        nameof(Separator));
+    public static readonly StyledProperty<object?> SeparatorProperty =
+        AvaloniaProperty.Register<Breadcrumb, object?>(nameof(Separator));
 
     /// <summary>
     /// Separator between items.
@@ -53,8 +53,8 @@ public partial class Breadcrumb
         set => SetValue(SeparatorProperty, value);
     }
 
-    public static readonly StyledProperty<IDataTemplate?> IconTemplateProperty = AvaloniaProperty.Register<Breadcrumb, IDataTemplate?>(
-        nameof(IconTemplate));
+    public static readonly StyledProperty<IDataTemplate?> IconTemplateProperty =
+        AvaloniaProperty.Register<Breadcrumb, IDataTemplate?>(nameof(IconTemplate));
 
     public IDataTemplate? IconTemplate
     {

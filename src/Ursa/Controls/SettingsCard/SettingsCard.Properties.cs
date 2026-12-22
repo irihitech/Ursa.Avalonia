@@ -212,7 +212,9 @@ public partial class SettingsCard
     /// Defines the <see cref="IsExpanded"/> styled property.
     /// </summary>
     public static readonly StyledProperty<bool> IsExpandedProperty =
-        AvaloniaProperty.Register<SettingsCard, bool>(nameof(IsExpanded), defaultBindingMode: BindingMode.TwoWay);
+        AvaloniaProperty.Register<SettingsCard, bool>(
+            nameof(IsExpanded),
+            defaultBindingMode: BindingMode.TwoWay);
 
     /// <summary>
     /// Gets or sets a value indicating whether <see cref="Detail"/> is expanded.

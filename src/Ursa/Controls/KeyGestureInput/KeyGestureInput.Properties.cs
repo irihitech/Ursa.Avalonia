@@ -8,8 +8,8 @@ namespace Ursa.Controls;
 
 public partial class KeyGestureInput
 {
-    public static readonly StyledProperty<KeyGesture?> GestureProperty = AvaloniaProperty.Register<KeyGestureInput, KeyGesture?>(
-        nameof(Gesture));
+    public static readonly StyledProperty<KeyGesture?> GestureProperty =
+        AvaloniaProperty.Register<KeyGestureInput, KeyGesture?>(nameof(Gesture));
 
     public KeyGesture? Gesture
     {
@@ -19,7 +19,9 @@ public partial class KeyGestureInput
 
     public static readonly DirectProperty<KeyGestureInput, IReadOnlyList<string>> KeysProperty =
         AvaloniaProperty.RegisterDirect<KeyGestureInput, IReadOnlyList<string>>(
-            nameof(Keys), o => o.Keys, (o, v) => o.Keys = v);
+            nameof(Keys),
+            o => o.Keys,
+            (o, v) => o.Keys = v);
 
     /// <summary>
     /// Gets the platform-styled display strings of the current gesture, one per key, in
@@ -33,8 +35,8 @@ public partial class KeyGestureInput
         private set => SetAndRaise(KeysProperty, ref field, value);
     } = [];
 
-    public static readonly StyledProperty<IList<Key>?> AcceptableKeysProperty = AvaloniaProperty.Register<KeyGestureInput, IList<Key>?>(
-        nameof(AcceptableKeys));
+    public static readonly StyledProperty<IList<Key>?> AcceptableKeysProperty =
+        AvaloniaProperty.Register<KeyGestureInput, IList<Key>?>(nameof(AcceptableKeys));
 
     public IList<Key>? AcceptableKeys
     {
@@ -42,8 +44,10 @@ public partial class KeyGestureInput
         set => SetValue(AcceptableKeysProperty, value);
     }
 
-    public static readonly StyledProperty<bool> ConsiderKeyModifiersProperty = AvaloniaProperty.Register<KeyGestureInput, bool>(
-        nameof(ConsiderKeyModifiers), true);
+    public static readonly StyledProperty<bool> ConsiderKeyModifiersProperty =
+        AvaloniaProperty.Register<KeyGestureInput, bool>(
+            nameof(ConsiderKeyModifiers),
+            true);
 
     public bool ConsiderKeyModifiers
     {
@@ -51,8 +55,8 @@ public partial class KeyGestureInput
         set => SetValue(ConsiderKeyModifiersProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsReadOnlyProperty = AvaloniaProperty.Register<KeyGestureInput, bool>(
-        nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty =
+        AvaloniaProperty.Register<KeyGestureInput, bool>(nameof(IsReadOnly));
 
     /// <summary>
     /// Gets or sets whether the control only displays the current gesture and ignores key input.
@@ -63,8 +67,8 @@ public partial class KeyGestureInput
         set => SetValue(IsReadOnlyProperty, value);
     }
 
-    public static readonly StyledProperty<bool> RequireModifierProperty = AvaloniaProperty.Register<KeyGestureInput, bool>(
-        nameof(RequireModifier));
+    public static readonly StyledProperty<bool> RequireModifierProperty =
+        AvaloniaProperty.Register<KeyGestureInput, bool>(nameof(RequireModifier));
 
     /// <summary>
     /// Gets or sets whether a gesture is only accepted when at least one modifier key is held,
@@ -76,8 +80,10 @@ public partial class KeyGestureInput
         set => SetValue(RequireModifierProperty, value);
     }
 
-    public static readonly StyledProperty<bool> ClearOnModifierReleaseProperty = AvaloniaProperty.Register<KeyGestureInput, bool>(
-        nameof(ClearOnModifierRelease), true);
+    public static readonly StyledProperty<bool> ClearOnModifierReleaseProperty =
+        AvaloniaProperty.Register<KeyGestureInput, bool>(
+            nameof(ClearOnModifierRelease),
+            true);
 
     /// <summary>
     /// Gets or sets whether a pending modifier-only recording follows the modifiers as
@@ -99,8 +105,10 @@ public partial class KeyGestureInput
         set => SetValue(PlaceholderTextProperty, value);
     }
 
-    public static readonly StyledProperty<bool> AllowClearProperty = AvaloniaProperty.Register<KeyGestureInput, bool>(
-        nameof(AllowClear), true);
+    public static readonly StyledProperty<bool> AllowClearProperty =
+        AvaloniaProperty.Register<KeyGestureInput, bool>(
+            nameof(AllowClear),
+            true);
 
     /// <summary>
     /// Gets or sets whether the built-in clear button is available on focus/hover.
@@ -156,8 +164,8 @@ public partial class KeyGestureInput
         set => SetValue(VerticalContentAlignmentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> InnerLeftContentProperty = AvaloniaProperty.Register<KeyGestureInput, object?>(
-        nameof(InnerLeftContent));
+    public static readonly StyledProperty<object?> InnerLeftContentProperty =
+        AvaloniaProperty.Register<KeyGestureInput, object?>(nameof(InnerLeftContent));
 
     public object? InnerLeftContent
     {
@@ -165,8 +173,8 @@ public partial class KeyGestureInput
         set => SetValue(InnerLeftContentProperty, value);
     }
 
-    public static readonly StyledProperty<object?> InnerRightContentProperty = AvaloniaProperty.Register<KeyGestureInput, object?>(
-        nameof(InnerRightContent));
+    public static readonly StyledProperty<object?> InnerRightContentProperty =
+        AvaloniaProperty.Register<KeyGestureInput, object?>(nameof(InnerRightContent));
 
     public object? InnerRightContent
     {

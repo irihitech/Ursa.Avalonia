@@ -5,7 +5,9 @@ namespace Ursa.Controls;
 public partial class DateTimePicker
 {
     public static readonly StyledProperty<DateTimeKind> DefaultDateKindProperty =
-        AvaloniaProperty.Register<DateTimePicker, DateTimeKind>(nameof(DefaultDateKind), DateTimeKind.Unspecified);
+        AvaloniaProperty.Register<DateTimePicker, DateTimeKind>(
+            nameof(DefaultDateKind),
+            DateTimeKind.Unspecified);
 
     public DateTimeKind DefaultDateKind
     {

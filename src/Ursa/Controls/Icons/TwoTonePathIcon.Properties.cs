@@ -6,9 +6,8 @@ namespace Ursa.Controls;
 
 public partial class TwoTonePathIcon
 {
-
-    public static readonly StyledProperty<IBrush?> StrokeBrushProperty = AvaloniaProperty.Register<TwoTonePathIcon, IBrush?>(
-        nameof(StrokeBrush));
+    public static readonly StyledProperty<IBrush?> StrokeBrushProperty =
+        AvaloniaProperty.Register<TwoTonePathIcon, IBrush?>(nameof(StrokeBrush));
 
     public IBrush? StrokeBrush
     {
@@ -16,8 +15,8 @@ public partial class TwoTonePathIcon
         set => SetValue(StrokeBrushProperty, value);
     }
 
-    public static readonly StyledProperty<Geometry> DataProperty = AvaloniaProperty.Register<TwoTonePathIcon, Geometry>(
-        nameof(Data));
+    public static readonly StyledProperty<Geometry> DataProperty =
+        AvaloniaProperty.Register<TwoTonePathIcon, Geometry>(nameof(Data));
 
     public Geometry Data
     {
@@ -25,8 +24,10 @@ public partial class TwoTonePathIcon
         set => SetValue(DataProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsActiveProperty = AvaloniaProperty.Register<TwoTonePathIcon, bool>(
-        nameof(IsActive), defaultBindingMode: BindingMode.TwoWay);
+    public static readonly StyledProperty<bool> IsActiveProperty =
+        AvaloniaProperty.Register<TwoTonePathIcon, bool>(
+            nameof(IsActive),
+            defaultBindingMode: BindingMode.TwoWay);
 
     public bool IsActive
     {
@@ -34,8 +35,8 @@ public partial class TwoTonePathIcon
         set => SetValue(IsActiveProperty, value);
     }
 
-    public static readonly StyledProperty<IBrush?> ActiveForegroundProperty = AvaloniaProperty.Register<TwoTonePathIcon, IBrush?>(
-        nameof(ActiveForeground));
+    public static readonly StyledProperty<IBrush?> ActiveForegroundProperty =
+        AvaloniaProperty.Register<TwoTonePathIcon, IBrush?>(nameof(ActiveForeground));
 
     public IBrush? ActiveForeground
     {
@@ -43,8 +44,8 @@ public partial class TwoTonePathIcon
         set => SetValue(ActiveForegroundProperty, value);
     }
 
-    public static readonly StyledProperty<IBrush?> ActiveStrokeBrushProperty = AvaloniaProperty.Register<TwoTonePathIcon, IBrush?>(
-        nameof(ActiveStrokeBrush));
+    public static readonly StyledProperty<IBrush?> ActiveStrokeBrushProperty =
+        AvaloniaProperty.Register<TwoTonePathIcon, IBrush?>(nameof(ActiveStrokeBrush));
 
     public IBrush? ActiveStrokeBrush
     {
@@ -53,8 +54,8 @@ public partial class TwoTonePathIcon
     }
 
     public static readonly StyledProperty<double> StrokeThicknessProperty =
-        AvaloniaProperty.Register<TwoTonePathIcon, double>(
-            nameof(StrokeThickness));
+        AvaloniaProperty.Register<TwoTonePathIcon, double>(nameof(StrokeThickness));
+
     public double StrokeThickness
     {
         get => GetValue(StrokeThicknessProperty);

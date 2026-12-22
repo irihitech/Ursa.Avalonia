@@ -6,9 +6,8 @@ namespace Ursa.Controls;
 
 public partial class LoadingContainer
 {
-
-    public static readonly StyledProperty<object?> IndicatorProperty = AvaloniaProperty.Register<LoadingContainer, object?>(
-        nameof(Indicator));
+    public static readonly StyledProperty<object?> IndicatorProperty =
+        AvaloniaProperty.Register<LoadingContainer, object?>(nameof(Indicator));
 
     public object? Indicator
     {
@@ -16,8 +15,8 @@ public partial class LoadingContainer
         set => SetValue(IndicatorProperty, value);
     }
 
-    public static readonly StyledProperty<object?> LoadingMessageProperty = AvaloniaProperty.Register<LoadingContainer, object?>(
-        nameof(LoadingMessage));
+    public static readonly StyledProperty<object?> LoadingMessageProperty =
+        AvaloniaProperty.Register<LoadingContainer, object?>(nameof(LoadingMessage));
 
     public object? LoadingMessage
     {
@@ -25,8 +24,8 @@ public partial class LoadingContainer
         set => SetValue(LoadingMessageProperty, value);
     }
 
-    public static readonly StyledProperty<IBrush?> MessageForegroundProperty = AvaloniaProperty.Register<LoadingContainer, IBrush?>(
-        nameof(MessageForeground));
+    public static readonly StyledProperty<IBrush?> MessageForegroundProperty =
+        AvaloniaProperty.Register<LoadingContainer, IBrush?>(nameof(MessageForeground));
 
     public IBrush? MessageForeground
     {
@@ -34,8 +33,8 @@ public partial class LoadingContainer
         set => SetValue(MessageForegroundProperty, value);
     }
 
-    public static readonly StyledProperty<IDataTemplate> LoadingMessageTemplateProperty = AvaloniaProperty.Register<LoadingContainer, IDataTemplate>(
-        nameof(LoadingMessageTemplate));
+    public static readonly StyledProperty<IDataTemplate> LoadingMessageTemplateProperty =
+        AvaloniaProperty.Register<LoadingContainer, IDataTemplate>(nameof(LoadingMessageTemplate));
 
     public IDataTemplate LoadingMessageTemplate
     {
@@ -43,8 +42,8 @@ public partial class LoadingContainer
         set => SetValue(LoadingMessageTemplateProperty, value);
     }
 
-    public static readonly StyledProperty<bool> IsLoadingProperty = AvaloniaProperty.Register<LoadingContainer, bool>(
-        nameof(IsLoading));
+    public static readonly StyledProperty<bool> IsLoadingProperty =
+        AvaloniaProperty.Register<LoadingContainer, bool>(nameof(IsLoading));
 
     public bool IsLoading
     {

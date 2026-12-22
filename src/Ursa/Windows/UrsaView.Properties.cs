@@ -12,42 +12,6 @@ public partial class UrsaView
         UrsaWindow.IsTitleBarVisibleProperty.AddOwner<UrsaView>();
 
     /// <summary>
-    ///     Defines the content on the left side of the control.
-    /// </summary>
-    public static readonly StyledProperty<object?> LeftContentProperty =
-        UrsaWindow.LeftContentProperty.AddOwner<UrsaView>();
-
-    /// <summary>
-    ///     Defines the content on the right side of the control.
-    /// </summary>
-    public static readonly StyledProperty<object?> RightContentProperty =
-        UrsaWindow.RightContentProperty.AddOwner<UrsaView>();
-
-    /// <summary>
-    ///     Defines the content of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<object?> TitleBarContentProperty =
-        UrsaWindow.TitleBarContentProperty.AddOwner<UrsaView>();
-
-    /// <summary>
-    ///     Defines the margin of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<Thickness> TitleBarMarginProperty =
-        UrsaWindow.TitleBarMarginProperty.AddOwner<UrsaView>();
-
-    /// <summary>
-    ///     Defines the padding of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<Thickness> TitleBarPaddingProperty =
-        UrsaWindow.TitleBarPaddingProperty.AddOwner<UrsaView>();
-
-    /// <summary>
-    ///     Defines the background of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<IBrush?> TitleBarBackgroundProperty =
-        UrsaWindow.TitleBarBackgroundProperty.AddOwner<UrsaView>();
-
-    /// <summary>
     ///     Gets or sets a value indicating whether the title bar is visible.
     /// </summary>
     public bool IsTitleBarVisible
@@ -55,6 +19,12 @@ public partial class UrsaView
         get => GetValue(IsTitleBarVisibleProperty);
         set => SetValue(IsTitleBarVisibleProperty, value);
     }
+
+    /// <summary>
+    ///     Defines the content on the left side of the control.
+    /// </summary>
+    public static readonly StyledProperty<object?> LeftContentProperty =
+        UrsaWindow.LeftContentProperty.AddOwner<UrsaView>();
 
     /// <summary>
     ///     Gets or sets the content on the left side of the control.
@@ -66,6 +36,12 @@ public partial class UrsaView
     }
 
     /// <summary>
+    ///     Defines the content on the right side of the control.
+    /// </summary>
+    public static readonly StyledProperty<object?> RightContentProperty =
+        UrsaWindow.RightContentProperty.AddOwner<UrsaView>();
+
+    /// <summary>
     ///     Gets or sets the content on the right side of the control.
     /// </summary>
     public object? RightContent
@@ -73,6 +49,12 @@ public partial class UrsaView
         get => GetValue(RightContentProperty);
         set => SetValue(RightContentProperty, value);
     }
+
+    /// <summary>
+    ///     Defines the content of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<object?> TitleBarContentProperty =
+        UrsaWindow.TitleBarContentProperty.AddOwner<UrsaView>();
 
     /// <summary>
     ///     Gets or sets the content of the title bar.
@@ -84,6 +66,12 @@ public partial class UrsaView
     }
 
     /// <summary>
+    ///     Defines the margin of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<Thickness> TitleBarMarginProperty =
+        UrsaWindow.TitleBarMarginProperty.AddOwner<UrsaView>();
+
+    /// <summary>
     ///     Gets or sets the margin of the title bar.
     /// </summary>
     public Thickness TitleBarMargin
@@ -93,6 +81,12 @@ public partial class UrsaView
     }
 
     /// <summary>
+    ///     Defines the padding of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<Thickness> TitleBarPaddingProperty =
+        UrsaWindow.TitleBarPaddingProperty.AddOwner<UrsaView>();
+
+    /// <summary>
     ///     Gets or sets the padding of the title bar.
     /// </summary>
     public Thickness TitleBarPadding
@@ -100,6 +94,12 @@ public partial class UrsaView
         get => GetValue(TitleBarPaddingProperty);
         set => SetValue(TitleBarPaddingProperty, value);
     }
+
+    /// <summary>
+    ///     Defines the background of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<IBrush?> TitleBarBackgroundProperty =
+        UrsaWindow.TitleBarBackgroundProperty.AddOwner<UrsaView>();
 
     /// <summary>
     ///     Gets or sets the background of the title bar.

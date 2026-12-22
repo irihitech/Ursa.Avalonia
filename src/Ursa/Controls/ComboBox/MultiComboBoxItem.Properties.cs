@@ -4,8 +4,8 @@ namespace Ursa.Controls;
 
 public partial class MultiComboBoxItem
 {
-    public static readonly StyledProperty<bool> IsSelectedProperty = AvaloniaProperty.Register<MultiComboBoxItem, bool>(
-        nameof(IsSelected));
+    public static readonly StyledProperty<bool> IsSelectedProperty =
+        AvaloniaProperty.Register<MultiComboBoxItem, bool>(nameof(IsSelected));
 
     public bool IsSelected
     {

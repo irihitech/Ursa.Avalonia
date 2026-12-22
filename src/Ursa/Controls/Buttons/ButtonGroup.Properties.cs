@@ -6,8 +6,8 @@ namespace Ursa.Controls;
 
 public partial class ButtonGroup
 {
-    public static readonly StyledProperty<BindingBase?> CommandBindingProperty = AvaloniaProperty.Register<ButtonGroup, BindingBase?>(
-        nameof(CommandBinding));
+    public static readonly StyledProperty<BindingBase?> CommandBindingProperty =
+        AvaloniaProperty.Register<ButtonGroup, BindingBase?>(nameof(CommandBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -17,8 +17,8 @@ public partial class ButtonGroup
         set => SetValue(CommandBindingProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> CommandParameterBindingProperty = AvaloniaProperty.Register<ButtonGroup, BindingBase?>(
-        nameof(CommandParameterBinding));
+    public static readonly StyledProperty<BindingBase?> CommandParameterBindingProperty =
+        AvaloniaProperty.Register<ButtonGroup, BindingBase?>(nameof(CommandParameterBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -28,8 +28,8 @@ public partial class ButtonGroup
         set => SetValue(CommandParameterBindingProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> ContentBindingProperty = AvaloniaProperty.Register<ButtonGroup, BindingBase?>(
-        nameof(ContentBinding));
+    public static readonly StyledProperty<BindingBase?> ContentBindingProperty =
+        AvaloniaProperty.Register<ButtonGroup, BindingBase?>(nameof(ContentBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]

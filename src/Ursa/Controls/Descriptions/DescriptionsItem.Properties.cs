@@ -5,9 +5,8 @@ namespace Ursa.Controls;
 
 public partial class DescriptionsItem
 {
-
-    public static readonly StyledProperty<Position> LabelPositionProperty = AvaloniaProperty.Register<DescriptionsItem, Position>(
-        nameof(LabelPosition));
+    public static readonly StyledProperty<Position> LabelPositionProperty =
+        AvaloniaProperty.Register<DescriptionsItem, Position>(nameof(LabelPosition));
 
     public Position LabelPosition
     {
@@ -15,8 +14,8 @@ public partial class DescriptionsItem
         set => SetValue(LabelPositionProperty, value);
     }
 
-    public static readonly StyledProperty<ItemAlignment> ItemAlignmentProperty = AvaloniaProperty.Register<DescriptionsItem, ItemAlignment>(
-        nameof(ItemAlignment));
+    public static readonly StyledProperty<ItemAlignment> ItemAlignmentProperty =
+        AvaloniaProperty.Register<DescriptionsItem, ItemAlignment>(nameof(ItemAlignment));
 
     public ItemAlignment ItemAlignment
     {
@@ -24,8 +23,8 @@ public partial class DescriptionsItem
         set => SetValue(ItemAlignmentProperty, value);
     }
 
-    public static readonly StyledProperty<double> LabelWidthProperty = AvaloniaProperty.Register<DescriptionsItem, double>(
-        nameof(LabelWidth));
+    public static readonly StyledProperty<double> LabelWidthProperty =
+        AvaloniaProperty.Register<DescriptionsItem, double>(nameof(LabelWidth));
 
     public double LabelWidth
     {

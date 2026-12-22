@@ -9,83 +9,7 @@ public partial class UrsaWindow
     /// Defines the visibility of the full-screen button.
     /// </summary>
     public static readonly StyledProperty<bool> IsFullScreenButtonVisibleProperty =
-        AvaloniaProperty.Register<UrsaWindow, bool>(
-            nameof(IsFullScreenButtonVisible));
-
-    /// <summary>
-    /// Defines the visibility of the minimize button.
-    /// </summary>
-    public static readonly StyledProperty<bool> IsMinimizeButtonVisibleProperty =
-        AvaloniaProperty.Register<UrsaWindow, bool>(
-            nameof(IsMinimizeButtonVisible), true);
-
-    /// <summary>
-    /// Defines the visibility of the restore button.
-    /// </summary>
-    public static readonly StyledProperty<bool> IsRestoreButtonVisibleProperty =
-        AvaloniaProperty.Register<UrsaWindow, bool>(
-            nameof(IsRestoreButtonVisible), true);
-
-    /// <summary>
-    /// Defines the visibility of the close button.
-    /// </summary>
-    public static readonly StyledProperty<bool> IsCloseButtonVisibleProperty =
-        AvaloniaProperty.Register<UrsaWindow, bool>(
-            nameof(IsCloseButtonVisible), true);
-
-    /// <summary>
-    /// Defines the visibility of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<bool> IsTitleBarVisibleProperty = AvaloniaProperty.Register<UrsaWindow, bool>(
-        nameof(IsTitleBarVisible), true);
-
-    /// <summary>
-    /// Defines the visibility of the managed resizer.
-    /// </summary>
-    public static readonly StyledProperty<bool> IsManagedResizerVisibleProperty =
-        AvaloniaProperty.Register<UrsaWindow, bool>(
-            nameof(IsManagedResizerVisible));
-
-    /// <summary>
-    /// Defines the content of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<object?> TitleBarContentProperty =
-        AvaloniaProperty.Register<UrsaWindow, object?>(
-            nameof(TitleBarContent));
-
-    /// <summary>
-    /// Defines the content on the left side of the window.
-    /// </summary>
-    public static readonly StyledProperty<object?> LeftContentProperty = AvaloniaProperty.Register<UrsaWindow, object?>(
-        nameof(LeftContent));
-
-    /// <summary>
-    /// Defines the content on the right side of the window.
-    /// </summary>
-    public static readonly StyledProperty<object?> RightContentProperty =
-        AvaloniaProperty.Register<UrsaWindow, object?>(
-            nameof(RightContent));
-
-    /// <summary>
-    /// Defines the margin of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<Thickness> TitleBarMarginProperty =
-        AvaloniaProperty.Register<UrsaWindow, Thickness>(
-            nameof(TitleBarMargin));
-
-    /// <summary>
-    /// Defines the padding of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<Thickness> TitleBarPaddingProperty =
-        AvaloniaProperty.Register<UrsaWindow, Thickness>(
-            nameof(TitleBarPadding));
-
-    /// <summary>
-    /// Defines the background of the title bar.
-    /// </summary>
-    public static readonly StyledProperty<IBrush?> TitleBarBackgroundProperty =
-        AvaloniaProperty.Register<UrsaWindow, IBrush?>(
-            nameof(TitleBarBackground));
+        AvaloniaProperty.Register<UrsaWindow, bool>(nameof(IsFullScreenButtonVisible));
 
     /// <summary>
     /// Gets or sets a value indicating whether the full-screen button is visible.
@@ -97,6 +21,14 @@ public partial class UrsaWindow
     }
 
     /// <summary>
+    /// Defines the visibility of the minimize button.
+    /// </summary>
+    public static readonly StyledProperty<bool> IsMinimizeButtonVisibleProperty =
+        AvaloniaProperty.Register<UrsaWindow, bool>(
+            nameof(IsMinimizeButtonVisible),
+            true);
+
+    /// <summary>
     /// Gets or sets a value indicating whether the minimize button is visible.
     /// </summary>
     public bool IsMinimizeButtonVisible
@@ -104,6 +36,14 @@ public partial class UrsaWindow
         get => GetValue(IsMinimizeButtonVisibleProperty);
         set => SetValue(IsMinimizeButtonVisibleProperty, value);
     }
+
+    /// <summary>
+    /// Defines the visibility of the restore button.
+    /// </summary>
+    public static readonly StyledProperty<bool> IsRestoreButtonVisibleProperty =
+        AvaloniaProperty.Register<UrsaWindow, bool>(
+            nameof(IsRestoreButtonVisible),
+            true);
 
     /// <summary>
     /// Gets or sets a value indicating whether the restore button is visible.
@@ -115,6 +55,14 @@ public partial class UrsaWindow
     }
 
     /// <summary>
+    /// Defines the visibility of the close button.
+    /// </summary>
+    public static readonly StyledProperty<bool> IsCloseButtonVisibleProperty =
+        AvaloniaProperty.Register<UrsaWindow, bool>(
+            nameof(IsCloseButtonVisible),
+            true);
+
+    /// <summary>
     /// Gets or sets a value indicating whether the close button is visible.
     /// </summary>
     public bool IsCloseButtonVisible
@@ -122,6 +70,14 @@ public partial class UrsaWindow
         get => GetValue(IsCloseButtonVisibleProperty);
         set => SetValue(IsCloseButtonVisibleProperty, value);
     }
+
+    /// <summary>
+    /// Defines the visibility of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<bool> IsTitleBarVisibleProperty =
+        AvaloniaProperty.Register<UrsaWindow, bool>(
+            nameof(IsTitleBarVisible),
+            true);
 
     /// <summary>
     /// Gets or sets a value indicating whether the title bar is visible.
@@ -133,6 +89,12 @@ public partial class UrsaWindow
     }
 
     /// <summary>
+    /// Defines the visibility of the managed resizer.
+    /// </summary>
+    public static readonly StyledProperty<bool> IsManagedResizerVisibleProperty =
+        AvaloniaProperty.Register<UrsaWindow, bool>(nameof(IsManagedResizerVisible));
+
+    /// <summary>
     /// Gets or sets a value indicating whether the managed resizer is visible.
     /// </summary>
     public bool IsManagedResizerVisible
@@ -140,6 +102,12 @@ public partial class UrsaWindow
         get => GetValue(IsManagedResizerVisibleProperty);
         set => SetValue(IsManagedResizerVisibleProperty, value);
     }
+
+    /// <summary>
+    /// Defines the content of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<object?> TitleBarContentProperty =
+        AvaloniaProperty.Register<UrsaWindow, object?>(nameof(TitleBarContent));
 
     /// <summary>
     /// Gets or sets the content of the title bar.
@@ -151,6 +119,12 @@ public partial class UrsaWindow
     }
 
     /// <summary>
+    /// Defines the content on the left side of the window.
+    /// </summary>
+    public static readonly StyledProperty<object?> LeftContentProperty =
+        AvaloniaProperty.Register<UrsaWindow, object?>(nameof(LeftContent));
+
+    /// <summary>
     /// Gets or sets the content on the left side of the window.
     /// </summary>
     public object? LeftContent
@@ -158,6 +132,12 @@ public partial class UrsaWindow
         get => GetValue(LeftContentProperty);
         set => SetValue(LeftContentProperty, value);
     }
+
+    /// <summary>
+    /// Defines the content on the right side of the window.
+    /// </summary>
+    public static readonly StyledProperty<object?> RightContentProperty =
+        AvaloniaProperty.Register<UrsaWindow, object?>(nameof(RightContent));
 
     /// <summary>
     /// Gets or sets the content on the right side of the window.
@@ -169,6 +149,12 @@ public partial class UrsaWindow
     }
 
     /// <summary>
+    /// Defines the margin of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<Thickness> TitleBarMarginProperty =
+        AvaloniaProperty.Register<UrsaWindow, Thickness>(nameof(TitleBarMargin));
+
+    /// <summary>
     /// Gets or sets the margin of the title bar.
     /// </summary>
     public Thickness TitleBarMargin
@@ -178,6 +164,12 @@ public partial class UrsaWindow
     }
 
     /// <summary>
+    /// Defines the padding of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<Thickness> TitleBarPaddingProperty =
+        AvaloniaProperty.Register<UrsaWindow, Thickness>(nameof(TitleBarPadding));
+
+    /// <summary>
     /// Gets or sets the padding of the title bar.
     /// </summary>
     public Thickness TitleBarPadding
@@ -185,6 +177,12 @@ public partial class UrsaWindow
         get => GetValue(TitleBarPaddingProperty);
         set => SetValue(TitleBarPaddingProperty, value);
     }
+
+    /// <summary>
+    /// Defines the background of the title bar.
+    /// </summary>
+    public static readonly StyledProperty<IBrush?> TitleBarBackgroundProperty =
+        AvaloniaProperty.Register<UrsaWindow, IBrush?>(nameof(TitleBarBackground));
 
     /// <summary>
     /// Gets or sets the background of the title bar.

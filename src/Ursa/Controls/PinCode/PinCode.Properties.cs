@@ -5,8 +5,8 @@ namespace Ursa.Controls;
 
 public partial class PinCode
 {
-    public static readonly StyledProperty<ICommand?> CompleteCommandProperty = AvaloniaProperty.Register<PinCode, ICommand?>(
-        nameof(CompleteCommand));
+    public static readonly StyledProperty<ICommand?> CompleteCommandProperty =
+        AvaloniaProperty.Register<PinCode, ICommand?>(nameof(CompleteCommand));
 
     public ICommand? CompleteCommand
     {
@@ -14,8 +14,8 @@ public partial class PinCode
         set => SetValue(CompleteCommandProperty, value);
     }
 
-    public static readonly StyledProperty<int> CountProperty = AvaloniaProperty.Register<PinCode, int>(
-        nameof(Count));
+    public static readonly StyledProperty<int> CountProperty =
+        AvaloniaProperty.Register<PinCode, int>(nameof(Count));
 
     public int Count
     {
@@ -24,8 +24,7 @@ public partial class PinCode
     }
 
     public static readonly StyledProperty<char> PasswordCharProperty =
-        AvaloniaProperty.Register<PinCode, char>(
-            nameof(PasswordChar));
+        AvaloniaProperty.Register<PinCode, char>(nameof(PasswordChar));
 
     public char PasswordChar
     {
@@ -35,7 +34,8 @@ public partial class PinCode
 
     public static readonly StyledProperty<PinCodeMode> ModeProperty =
         AvaloniaProperty.Register<PinCode, PinCodeMode>(
-            nameof(Mode), defaultValue: PinCodeMode.Digit | PinCodeMode.Letter);
+            nameof(Mode),
+            defaultValue: PinCodeMode.Digit | PinCodeMode.Letter);
 
     public PinCodeMode Mode
     {
@@ -43,8 +43,10 @@ public partial class PinCode
         set => SetValue(ModeProperty, value);
     }
 
-    public static readonly DirectProperty<PinCode, IList<string>> DigitsProperty = AvaloniaProperty.RegisterDirect<PinCode, IList<string>>(
-        nameof(Digits), o => o.Digits);
+    public static readonly DirectProperty<PinCode, IList<string>> DigitsProperty =
+        AvaloniaProperty.RegisterDirect<PinCode, IList<string>>(
+            nameof(Digits),
+            o => o.Digits);
 
     public IList<string> Digits
     {

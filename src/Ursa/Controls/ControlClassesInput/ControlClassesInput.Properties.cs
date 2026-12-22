@@ -6,9 +6,8 @@ namespace Ursa.Controls;
 
 public partial class ControlClassesInput
 {
-
-    public static readonly StyledProperty<Control?> TargetProperty = AvaloniaProperty.Register<ControlClassesInput, Control?>(
-        nameof(Target));
+    public static readonly StyledProperty<Control?> TargetProperty =
+        AvaloniaProperty.Register<ControlClassesInput, Control?>(nameof(Target));
 
     public Control? Target
     {
@@ -31,7 +30,9 @@ public partial class ControlClassesInput
             o => o.TargetClasses,
             (o, v) => o.TargetClasses = v);
 
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("AvaloniaProperty", "AVP1032",
+    [System.Diagnostics.CodeAnalysis.SuppressMessage(
+        "AvaloniaProperty",
+        "AVP1032",
         Justification = "The direct property is internal by design; the public CLR property is the supported surface.")]
     public ObservableCollection<string>? TargetClasses
     {
@@ -42,6 +43,7 @@ public partial class ControlClassesInput
     public static readonly AttachedProperty<ControlClassesInput?> SourceProperty =
         AvaloniaProperty.RegisterAttached<ControlClassesInput, StyledElement, ControlClassesInput?>("Source");
 
-    public static void SetSource(StyledElement obj, ControlClassesInput value) => obj.SetValue(SourceProperty, value);
     public static ControlClassesInput? GetSource(StyledElement obj) => obj.GetValue(SourceProperty);
+
+    public static void SetSource(StyledElement obj, ControlClassesInput value) => obj.SetValue(SourceProperty, value);
 }

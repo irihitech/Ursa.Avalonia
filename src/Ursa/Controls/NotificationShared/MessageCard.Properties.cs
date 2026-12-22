@@ -7,6 +7,14 @@ namespace Ursa.Controls;
 public abstract partial class MessageCard
 {
     /// <summary>
+    /// Defines the <see cref="IsClosing"/> property.
+    /// </summary>
+    public static readonly DirectProperty<MessageCard, bool> IsClosingProperty =
+        AvaloniaProperty.RegisterDirect<MessageCard, bool>(
+            nameof(IsClosing),
+            o => o.IsClosing);
+
+    /// <summary>
     /// Determines if the message is already closing.
     /// </summary>
     public bool IsClosing
@@ -16,10 +24,10 @@ public abstract partial class MessageCard
     }
 
     /// <summary>
-    /// Defines the <see cref="IsClosing"/> property.
+    /// Defines the <see cref="IsClosed"/> property.
     /// </summary>
-    public static readonly DirectProperty<MessageCard, bool> IsClosingProperty =
-        AvaloniaProperty.RegisterDirect<MessageCard, bool>(nameof(IsClosing), o => o.IsClosing);
+    public static readonly StyledProperty<bool> IsClosedProperty =
+        AvaloniaProperty.Register<MessageCard, bool>(nameof(IsClosed));
 
     /// <summary>
     /// Determines if the message is closed.
@@ -31,10 +39,10 @@ public abstract partial class MessageCard
     }
 
     /// <summary>
-    /// Defines the <see cref="IsClosed"/> property.
+    /// Defines the <see cref="NotificationType" /> property
     /// </summary>
-    public static readonly StyledProperty<bool> IsClosedProperty =
-        AvaloniaProperty.Register<MessageCard, bool>(nameof(IsClosed));
+    public static readonly StyledProperty<NotificationType> NotificationTypeProperty =
+        AvaloniaProperty.Register<MessageCard, NotificationType>(nameof(NotificationType));
 
     /// <summary>
     /// Gets or sets the type of the message
@@ -45,11 +53,10 @@ public abstract partial class MessageCard
         set => SetValue(NotificationTypeProperty, value);
     }
 
-    /// <summary>
-    /// Defines the <see cref="NotificationType" /> property
-    /// </summary>
-    public static readonly StyledProperty<NotificationType> NotificationTypeProperty =
-        AvaloniaProperty.Register<MessageCard, NotificationType>(nameof(NotificationType));
+    public static readonly StyledProperty<bool> ShowIconProperty =
+        AvaloniaProperty.Register<MessageCard, bool>(
+            nameof(ShowIcon),
+            true);
 
     public bool ShowIcon
     {
@@ -57,8 +64,10 @@ public abstract partial class MessageCard
         set => SetValue(ShowIconProperty, value);
     }
 
-    public static readonly StyledProperty<bool> ShowIconProperty =
-        AvaloniaProperty.Register<MessageCard, bool>(nameof(ShowIcon), true);
+    public static readonly StyledProperty<bool> ShowCloseProperty =
+        AvaloniaProperty.Register<MessageCard, bool>(
+            nameof(ShowClose),
+            true);
 
     public bool ShowClose
     {
@@ -66,8 +75,13 @@ public abstract partial class MessageCard
         set => SetValue(ShowCloseProperty, value);
     }
 
-    public static readonly StyledProperty<bool> ShowCloseProperty =
-        AvaloniaProperty.Register<MessageCard, bool>(nameof(ShowClose), true);
+    /// <summary>
+    /// Defines the CloseOnClick property.
+    /// </summary>
+    public static readonly AttachedProperty<bool> CloseOnClickProperty =
+        AvaloniaProperty.RegisterAttached<MessageCard, Button, bool>(
+            "CloseOnClick",
+            defaultValue: false);
 
     public static bool GetCloseOnClick(Button obj)
     {
@@ -80,10 +94,4 @@ public abstract partial class MessageCard
         _ = obj ?? throw new ArgumentNullException(nameof(obj));
         obj.SetValue(CloseOnClickProperty, value);
     }
-
-    /// <summary>
-    /// Defines the CloseOnClick property.
-    /// </summary>
-    public static readonly AttachedProperty<bool> CloseOnClickProperty =
-        AvaloniaProperty.RegisterAttached<MessageCard, Button, bool>("CloseOnClick", defaultValue: false);
 }

@@ -7,7 +7,6 @@ namespace Ursa.Controls;
 
 public partial class ToolBar
 {
-
     public static readonly StyledProperty<Orientation> OrientationProperty =
         StackPanel.OrientationProperty.AddOwner<ToolBar>();
 
@@ -29,12 +28,14 @@ public partial class ToolBar
     public static readonly AttachedProperty<OverflowMode> OverflowModeProperty =
         AvaloniaProperty.RegisterAttached<ToolBar, Control, OverflowMode>("OverflowMode");
 
-    public static void SetOverflowMode(Control obj, OverflowMode value) => obj.SetValue(OverflowModeProperty, value);
     public static OverflowMode GetOverflowMode(Control obj) => obj.GetValue(OverflowModeProperty);
+
+    public static void SetOverflowMode(Control obj, OverflowMode value) => obj.SetValue(OverflowModeProperty, value);
 
     internal static readonly AttachedProperty<bool> IsOverflowItemProperty =
         AvaloniaProperty.RegisterAttached<ToolBar, Control, bool>("IsOverflowItem");
 
-    internal static void SetIsOverflowItem(Control obj, bool value) => obj.SetValue(IsOverflowItemProperty, value);
     internal static bool GetIsOverflowItem(Control obj) => obj.GetValue(IsOverflowItemProperty);
+
+    internal static void SetIsOverflowItem(Control obj, bool value) => obj.SetValue(IsOverflowItemProperty, value);
 }

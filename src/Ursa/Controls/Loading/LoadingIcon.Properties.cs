@@ -4,8 +4,8 @@ namespace Ursa.Controls;
 
 public partial class LoadingIcon
 {
-    public static readonly StyledProperty<bool> IsLoadingProperty = AvaloniaProperty.Register<LoadingIcon, bool>(
-        nameof(IsLoading));
+    public static readonly StyledProperty<bool> IsLoadingProperty =
+        AvaloniaProperty.Register<LoadingIcon, bool>(nameof(IsLoading));
 
     public bool IsLoading
     {

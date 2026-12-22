@@ -8,7 +8,9 @@ public abstract partial class DateTimePickerBase<T>
 {
     public static readonly StyledProperty<T?> SelectedDateProperty =
         AvaloniaProperty.Register<DateTimePickerBase<T>, T?>(
-            nameof(SelectedDate), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
+            nameof(SelectedDate),
+            defaultBindingMode: BindingMode.TwoWay,
+            enableDataValidation: true);
 
     public T? SelectedDate
     {

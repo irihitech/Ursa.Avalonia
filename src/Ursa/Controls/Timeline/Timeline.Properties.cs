@@ -7,9 +7,8 @@ namespace Ursa.Controls;
 
 public partial class Timeline
 {
-
-    public static readonly StyledProperty<BindingBase?> IconMemberBindingProperty = AvaloniaProperty.Register<Timeline, BindingBase?>(
-        nameof(IconMemberBinding));
+    public static readonly StyledProperty<BindingBase?> IconMemberBindingProperty =
+        AvaloniaProperty.Register<Timeline, BindingBase?>(nameof(IconMemberBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -19,8 +18,8 @@ public partial class Timeline
         set => SetValue(IconMemberBindingProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> HeaderMemberBindingProperty = AvaloniaProperty.Register<Timeline, BindingBase?>(
-        nameof(HeaderMemberBinding));
+    public static readonly StyledProperty<BindingBase?> HeaderMemberBindingProperty =
+        AvaloniaProperty.Register<Timeline, BindingBase?>(nameof(HeaderMemberBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -30,8 +29,8 @@ public partial class Timeline
         set => SetValue(HeaderMemberBindingProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> ContentMemberBindingProperty = AvaloniaProperty.Register<Timeline, BindingBase?>(
-        nameof(ContentMemberBinding));
+    public static readonly StyledProperty<BindingBase?> ContentMemberBindingProperty =
+        AvaloniaProperty.Register<Timeline, BindingBase?>(nameof(ContentMemberBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -41,8 +40,8 @@ public partial class Timeline
         set => SetValue(ContentMemberBindingProperty, value);
     }
 
-    public static readonly StyledProperty<IDataTemplate?> IconTemplateProperty = AvaloniaProperty.Register<Timeline, IDataTemplate?>(
-        nameof(IconTemplate));
+    public static readonly StyledProperty<IDataTemplate?> IconTemplateProperty =
+        AvaloniaProperty.Register<Timeline, IDataTemplate?>(nameof(IconTemplate));
 
     [InheritDataTypeFromItems(nameof(ItemsSource))]
     public IDataTemplate? IconTemplate
@@ -51,8 +50,8 @@ public partial class Timeline
         set => SetValue(IconTemplateProperty, value);
     }
 
-    public static readonly StyledProperty<IDataTemplate?> DescriptionTemplateProperty = AvaloniaProperty.Register<Timeline, IDataTemplate?>(
-        nameof(DescriptionTemplate));
+    public static readonly StyledProperty<IDataTemplate?> DescriptionTemplateProperty =
+        AvaloniaProperty.Register<Timeline, IDataTemplate?>(nameof(DescriptionTemplate));
 
     [InheritDataTypeFromItems(nameof(ItemsSource))]
     public IDataTemplate? DescriptionTemplate
@@ -61,8 +60,8 @@ public partial class Timeline
         set => SetValue(DescriptionTemplateProperty, value);
     }
 
-    public static readonly StyledProperty<BindingBase?> TimeMemberBindingProperty = AvaloniaProperty.Register<Timeline, BindingBase?>(
-        nameof(TimeMemberBinding));
+    public static readonly StyledProperty<BindingBase?> TimeMemberBindingProperty =
+        AvaloniaProperty.Register<Timeline, BindingBase?>(nameof(TimeMemberBinding));
 
     [AssignBinding]
     [InheritDataTypeFromItems(nameof(ItemsSource))]
@@ -72,8 +71,10 @@ public partial class Timeline
         set => SetValue(TimeMemberBindingProperty, value);
     }
 
-    public static readonly StyledProperty<string?> TimeFormatProperty = AvaloniaProperty.Register<Timeline, string?>(
-        nameof(TimeFormat), defaultValue:"yyyy-MM-dd HH:mm:ss");
+    public static readonly StyledProperty<string?> TimeFormatProperty =
+        AvaloniaProperty.Register<Timeline, string?>(
+            nameof(TimeFormat),
+            defaultValue: "yyyy-MM-dd HH:mm:ss");
 
     public string? TimeFormat
     {
@@ -81,8 +82,8 @@ public partial class Timeline
         set => SetValue(TimeFormatProperty, value);
     }
 
-    public static readonly StyledProperty<TimelineDisplayMode> ModeProperty = AvaloniaProperty.Register<Timeline, TimelineDisplayMode>(
-        nameof(Mode));
+    public static readonly StyledProperty<TimelineDisplayMode> ModeProperty =
+        AvaloniaProperty.Register<Timeline, TimelineDisplayMode>(nameof(Mode));
 
     public TimelineDisplayMode Mode
     {

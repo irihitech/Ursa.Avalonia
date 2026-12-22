@@ -5,7 +5,6 @@ namespace Ursa.Controls;
 
 public partial class ToolBarSeparator
 {
-
     public static readonly StyledProperty<Orientation> OrientationProperty =
         ToolBar.OrientationProperty.AddOwner<ToolBarSeparator>();
 

@@ -6,41 +6,10 @@ namespace Ursa.Controls;
 
 public partial class Clock
 {
-    public static readonly StyledProperty<DateTime> TimeProperty = AvaloniaProperty.Register<Clock, DateTime>(
-        nameof(Time), defaultBindingMode: BindingMode.TwoWay);
-
-    public static readonly StyledProperty<bool> ShowHourTicksProperty =
-        ClockTicks.ShowHourTicksProperty.AddOwner<Clock>();
-
-    public static readonly StyledProperty<bool> ShowMinuteTicksProperty =
-        ClockTicks.ShowMinuteTicksProperty.AddOwner<Clock>();
-
-    public static readonly StyledProperty<IBrush?> HandBrushProperty = AvaloniaProperty.Register<Clock, IBrush?>(
-        nameof(HandBrush));
-
-    public static readonly StyledProperty<bool> ShowHourHandProperty = AvaloniaProperty.Register<Clock, bool>(
-        nameof(ShowHourHand), true);
-
-    public static readonly StyledProperty<bool> ShowMinuteHandProperty = AvaloniaProperty.Register<Clock, bool>(
-        nameof(ShowMinuteHand), true);
-
-    public static readonly StyledProperty<bool> ShowSecondHandProperty = AvaloniaProperty.Register<Clock, bool>(
-        nameof(ShowSecondHand), true);
-
-    public static readonly StyledProperty<bool> IsSmoothProperty = AvaloniaProperty.Register<Clock, bool>(
-        nameof(IsSmooth));
-
-    public static readonly DirectProperty<Clock, double> HourAngleProperty =
-        AvaloniaProperty.RegisterDirect<Clock, double>(
-            nameof(HourAngle), o => o.HourAngle);
-
-    public static readonly DirectProperty<Clock, double> MinuteAngleProperty =
-        AvaloniaProperty.RegisterDirect<Clock, double>(
-            nameof(MinuteAngle), o => o.MinuteAngle);
-
-    public static readonly DirectProperty<Clock, double> SecondAngleProperty =
-        AvaloniaProperty.RegisterDirect<Clock, double>(
-            nameof(SecondAngle), o => o.SecondAngle, (o, v) => o.SecondAngle = v);
+    public static readonly StyledProperty<DateTime> TimeProperty =
+        AvaloniaProperty.Register<Clock, DateTime>(
+            nameof(Time),
+            defaultBindingMode: BindingMode.TwoWay);
 
     public DateTime Time
     {
@@ -48,11 +17,17 @@ public partial class Clock
         set => SetValue(TimeProperty, value);
     }
 
+    public static readonly StyledProperty<bool> ShowHourTicksProperty =
+        ClockTicks.ShowHourTicksProperty.AddOwner<Clock>();
+
     public bool ShowHourTicks
     {
         get => GetValue(ShowHourTicksProperty);
         set => SetValue(ShowHourTicksProperty, value);
     }
+
+    public static readonly StyledProperty<bool> ShowMinuteTicksProperty =
+        ClockTicks.ShowMinuteTicksProperty.AddOwner<Clock>();
 
     public bool ShowMinuteTicks
     {
@@ -60,11 +35,19 @@ public partial class Clock
         set => SetValue(ShowMinuteTicksProperty, value);
     }
 
+    public static readonly StyledProperty<IBrush?> HandBrushProperty =
+        AvaloniaProperty.Register<Clock, IBrush?>(nameof(HandBrush));
+
     public IBrush? HandBrush
     {
         get => GetValue(HandBrushProperty);
         set => SetValue(HandBrushProperty, value);
     }
+
+    public static readonly StyledProperty<bool> ShowHourHandProperty =
+        AvaloniaProperty.Register<Clock, bool>(
+            nameof(ShowHourHand),
+            true);
 
     public bool ShowHourHand
     {
@@ -72,11 +55,21 @@ public partial class Clock
         set => SetValue(ShowHourHandProperty, value);
     }
 
+    public static readonly StyledProperty<bool> ShowMinuteHandProperty =
+        AvaloniaProperty.Register<Clock, bool>(
+            nameof(ShowMinuteHand),
+            true);
+
     public bool ShowMinuteHand
     {
         get => GetValue(ShowMinuteHandProperty);
         set => SetValue(ShowMinuteHandProperty, value);
     }
+
+    public static readonly StyledProperty<bool> ShowSecondHandProperty =
+        AvaloniaProperty.Register<Clock, bool>(
+            nameof(ShowSecondHand),
+            true);
 
     public bool ShowSecondHand
     {
@@ -84,11 +77,19 @@ public partial class Clock
         set => SetValue(ShowSecondHandProperty, value);
     }
 
+    public static readonly StyledProperty<bool> IsSmoothProperty =
+        AvaloniaProperty.Register<Clock, bool>(nameof(IsSmooth));
+
     public bool IsSmooth
     {
         get => GetValue(IsSmoothProperty);
         set => SetValue(IsSmoothProperty, value);
     }
+
+    public static readonly DirectProperty<Clock, double> HourAngleProperty =
+        AvaloniaProperty.RegisterDirect<Clock, double>(
+            nameof(HourAngle),
+            o => o.HourAngle);
 
     public double HourAngle
     {
@@ -96,11 +97,22 @@ public partial class Clock
         private set => SetAndRaise(HourAngleProperty, ref field, value);
     }
 
+    public static readonly DirectProperty<Clock, double> MinuteAngleProperty =
+        AvaloniaProperty.RegisterDirect<Clock, double>(
+            nameof(MinuteAngle),
+            o => o.MinuteAngle);
+
     public double MinuteAngle
     {
         get;
         private set => SetAndRaise(MinuteAngleProperty, ref field, value);
     }
+
+    public static readonly DirectProperty<Clock, double> SecondAngleProperty =
+        AvaloniaProperty.RegisterDirect<Clock, double>(
+            nameof(SecondAngle),
+            o => o.SecondAngle,
+            (o, v) => o.SecondAngle = v);
 
     public double SecondAngle
     {
