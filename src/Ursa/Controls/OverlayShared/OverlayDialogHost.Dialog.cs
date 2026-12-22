@@ -72,28 +72,23 @@ public partial class OverlayDialogHost
         if (sender is not DialogControlBase control) return;
         if (control.IsShowAsync is false && e is RoutedEventArgs args)
             args.Handled = true;
-        var layer = _layers.FirstOrDefault(a => a.Element == control);
+        var layer = FindActiveLayer(control);
         if (layer is null) return;
-        _layers.Remove(layer);
 
         control.RemoveHandler(OverlayFeedbackElement.ClosedEvent, OnDialogControlClosing);
         control.RemoveHandler(DialogControlBase.LayerChangedEvent, OnDialogLayerChanged);
-        layer.Mask?.RemoveHandler(PointerPressedEvent, DragMaskToMoveWindow);
+        BeginCloseLayer(layer);
 
-        Children.Remove(control);
-
-        if (layer.Mask is not null)
+        try
         {
-            if (layer.Modal)
-            {
-                _modalCount--;
-                SetCurrentValue(IsInModalStatusProperty, _modalCount > 0);
-                if (!IsAnimationDisabled) await MaskDisappearAnimation.RunAsync(layer.Mask);
-            }
-            Children.Remove(layer.Mask);
+            Children.Remove(control);
+            if (layer is { Mask: not null, Modal: true } && ShouldAnimateClose)
+                await MaskDisappearAnimation.RunAsync(layer.Mask);
         }
-
-        ResetZIndices();
+        finally
+        {
+            CompleteCloseLayer(layer);
+        }
     }
 
     /// <summary>
@@ -146,28 +141,27 @@ public partial class OverlayDialogHost
     {
         if (sender is not DialogControlBase control)
             return;
-        var layer = _layers.FirstOrDefault(a => a.Element == control);
-        if (layer is null) return;
-        var index = _layers.IndexOf(layer);
-        _layers.Remove(layer);
-        var newIndex = index;
-        switch (e.ChangeType)
+        // Closing layers keep their render slots, but never consume a reorder step.
+        var active = _layers.Where(layer => !layer.IsClosing).ToList();
+        var index = active.FindIndex(layer => layer.Element == control);
+        if (index < 0) return;
+        var target = e.ChangeType switch
         {
-            case DialogLayerChangeType.BringForward:
-                newIndex = MathHelpers.SafeClamp(index + 1, 0, _layers.Count);
-                break;
-            case DialogLayerChangeType.SendBackward:
-                newIndex = MathHelpers.SafeClamp(index - 1, 0, _layers.Count);
-                break;
-            case DialogLayerChangeType.BringToFront:
-                newIndex = _layers.Count;
-                break;
-            case DialogLayerChangeType.SendToBack:
-                newIndex = 0;
-                break;
-        }
+            DialogLayerChangeType.BringForward => Math.Min(index + 1, active.Count - 1),
+            DialogLayerChangeType.SendBackward => Math.Max(index - 1, 0),
+            DialogLayerChangeType.BringToFront => active.Count - 1,
+            DialogLayerChangeType.SendToBack => 0,
+            _ => index
+        };
+        if (target == index) return;
 
-        _layers.Insert(newIndex, layer);
+        var moving = active[index];
+        active.RemoveAt(index);
+        active.Insert(target, moving);
+        for (int i = 0, j = 0; i < _layers.Count; i++)
+        {
+            if (!_layers[i].IsClosing) _layers[i] = active[j++];
+        }
         ResetZIndices();
     }
 

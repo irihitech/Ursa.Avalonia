@@ -22,7 +22,7 @@ public partial class OverlayDialogHost
             mask = CreateOverlayMask(false, true);
         }
 
-        _layers.Add(new DialogPair(mask, control));
+        _layers.Add(new DialogPair(mask, control, modal: false));
         ResetZIndices();
         var safePadding = SafePadding;
         var safeWidth = Bounds.Width - safePadding.Left - safePadding.Right;
@@ -80,6 +80,8 @@ public partial class OverlayDialogHost
         {
             await Task.WhenAll(animation.RunAsync(control), MaskAppearAnimation.RunAsync(mask));
         }
+
+        if (_layers.LastOrDefault(layer => !layer.IsClosing)?.Element != control) return;
 
         var element = control.GetVisualDescendants().OfType<InputElement>()
             .FirstOrDefault(FocusHelper.GetDialogFocusHint);
@@ -192,42 +194,25 @@ public partial class OverlayDialogHost
 
     private async void OnDrawerControlClosing(object? sender, ResultEventArgs e)
     {
-        if (sender is DrawerControlBase control)
+        if (sender is not DrawerControlBase control) return;
+        if (control.IsShowAsync is false)
+            e.Handled = true;
+
+        var layer = FindActiveLayer(control);
+        if (layer is null) return;
+        control.RemoveHandler(OverlayFeedbackElement.ClosedEvent, OnDrawerControlClosing);
+        BeginCloseLayer(layer);
+        try
         {
-            if (control.IsShowAsync is false)
-                e.Handled = true;
-
-            var layer = _layers.FirstOrDefault(a => a.Element == control);
-            if (layer is null) return;
-            _layers.Remove(layer);
-            control.RemoveHandler(OverlayFeedbackElement.ClosedEvent, OnDialogControlClosing);
-            control.RemoveHandler(DialogControlBase.LayerChangedEvent, OnDialogLayerChanged);
-            if (layer.Mask is not null)
-            {
-                _modalCount--;
-                SetCurrentValue(IsInModalStatusProperty, _modalCount > 0);
-                layer.Mask.RemoveHandler(PointerPressedEvent, ClickMaskToCloseDialog);
-                layer.Mask.RemoveHandler(PointerReleasedEvent, DragMaskToMoveWindow);
-                if (!IsAnimationDisabled)
-                {
-                    var disappearAnimation = CreateAnimation(control.Bounds.Size, control.Position, false);
-                    await Task.WhenAll(disappearAnimation.RunAsync(control),
-                        MaskDisappearAnimation.RunAsync(layer.Mask));
-                }
-
-                Children.Remove(layer.Mask);
-            }
-            else
-            {
-                if (!IsAnimationDisabled)
-                {
-                    var disappearAnimation = CreateAnimation(control.Bounds.Size, control.Position, false);
-                    await disappearAnimation.RunAsync(control);
-                }
-            }
-
-            Children.Remove(control);
-            ResetZIndices();
+            if (!ShouldAnimateClose) return;
+            var disappear = CreateAnimation(control.Bounds.Size, control.Position, false).RunAsync(control);
+            await (layer.Mask is null
+                ? disappear
+                : Task.WhenAll(disappear, MaskDisappearAnimation.RunAsync(layer.Mask)));
+        }
+        finally
+        {
+            CompleteCloseLayer(layer);
         }
     }
 }
