@@ -5,17 +5,8 @@ using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
 
-public class ColumnWrapPanel : Panel, INavigableContainer
+public partial class ColumnWrapPanel : Panel, INavigableContainer
 {
-    public static readonly StyledProperty<int> ColumnProperty = AvaloniaProperty.Register<ColumnWrapPanel, int>(
-        nameof(Column), int.MaxValue, validate: a => a > 0);
-
-    public int Column
-    {
-        get => GetValue(ColumnProperty);
-        set => SetValue(ColumnProperty, value);
-    }
-
     static ColumnWrapPanel()
     {
         AffectsMeasure<ColumnWrapPanel>(ColumnProperty);

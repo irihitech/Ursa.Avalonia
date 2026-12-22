@@ -10,7 +10,7 @@ namespace Ursa.Controls;
 
 [PseudoClasses(PC_Overflow)]
 [TemplatePart(PART_OverflowPanel, typeof(Panel))]
-public class ToolBar: HeaderedItemsControl
+public partial class ToolBar: HeaderedItemsControl
 {
     public const string PART_OverflowPanel = "PART_OverflowPanel";
     public const string PC_Overflow = ":overflow";
@@ -19,36 +19,6 @@ public class ToolBar: HeaderedItemsControl
     
     private static readonly ITemplate<Panel?> DefaultTemplate =
         new FuncTemplate<Panel?>(() => new ToolBarPanel() { Orientation = Orientation.Horizontal });
-    
-    public static readonly StyledProperty<Orientation> OrientationProperty =
-        StackPanel.OrientationProperty.AddOwner<ToolBar>();
-
-    public Orientation Orientation
-    {
-        get => GetValue(OrientationProperty);
-        set => SetValue(OrientationProperty, value);
-    }
-
-    public static readonly StyledProperty<PlacementMode> PopupPlacementProperty =
-        Popup.PlacementProperty.AddOwner<ToolBar>();
-
-    public PlacementMode PopupPlacement
-    {
-        get => GetValue(PopupPlacementProperty);
-        set => SetValue(PopupPlacementProperty, value);
-    }
-
-    public static readonly AttachedProperty<OverflowMode> OverflowModeProperty =
-        AvaloniaProperty.RegisterAttached<ToolBar, Control, OverflowMode>("OverflowMode");
-
-    public static void SetOverflowMode(Control obj, OverflowMode value) => obj.SetValue(OverflowModeProperty, value);
-    public static OverflowMode GetOverflowMode(Control obj) => obj.GetValue(OverflowModeProperty);
-
-    internal static readonly AttachedProperty<bool> IsOverflowItemProperty =
-        AvaloniaProperty.RegisterAttached<ToolBar, Control, bool>("IsOverflowItem");
-
-    internal static void SetIsOverflowItem(Control obj, bool value) => obj.SetValue(IsOverflowItemProperty, value);
-    internal static bool GetIsOverflowItem(Control obj) => obj.GetValue(IsOverflowItemProperty);
 
     private bool _hasOverflowItems;
     internal bool HasOverflowItems

@@ -5,7 +5,7 @@ using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
 
-public class DialogResizer: TemplatedControl
+public partial class DialogResizer: TemplatedControl
 {
     public const string PART_Top = "PART_Top";
     public const string PART_Bottom = "PART_Bottom";
@@ -24,18 +24,6 @@ public class DialogResizer: TemplatedControl
     private Thumb? _topRight;
     private Thumb? _bottomLeft;
     private Thumb? _bottomRight;
-    
-    public static readonly StyledProperty<ResizeDirection> ResizeDirectionProperty = AvaloniaProperty.Register<DialogResizer, ResizeDirection>(
-        nameof(ResizeDirection), ResizeDirection.All);
-
-    /// <summary>
-    /// Defines what direction the dialog is allowed to be resized.
-    /// </summary>
-    public ResizeDirection ResizeDirection
-    {
-        get => GetValue(ResizeDirectionProperty);
-        set => SetValue(ResizeDirectionProperty, value);
-    }
     
     static DialogResizer()
     {

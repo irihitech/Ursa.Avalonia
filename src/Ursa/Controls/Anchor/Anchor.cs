@@ -2,10 +2,8 @@ using Avalonia;
 using Avalonia.Animation;
 using Avalonia.Animation.Easings;
 using Avalonia.Controls;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Metadata;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -21,19 +19,8 @@ namespace Ursa.Controls;
 ///     The manipulation of container selection should be simplified.
 ///     Scroll event of TargetContainer also triggers selection change.
 /// </summary>
-public class Anchor : ItemsControl
+public partial class Anchor : ItemsControl
 {
-    public static readonly StyledProperty<ScrollViewer?> TargetContainerProperty =
-        AvaloniaProperty.Register<Anchor, ScrollViewer?>(
-            nameof(TargetContainer));
-
-    public static readonly StyledProperty<bool> IsAnimatedProperty =
-        AvaloniaProperty.Register<Anchor, bool>(
-            nameof(IsAnimated), true);
-
-    public static readonly AttachedProperty<string?> IdProperty =
-        AvaloniaProperty.RegisterAttached<Anchor, Visual, string?>("Id");
-
     private CancellationTokenSource _cts = new();
 
     private List<(string, double)> _positions = [];
@@ -41,49 +28,6 @@ public class Anchor : ItemsControl
     private bool _scrollingFromSelection;
 
     private AnchorItem? _selectedContainer;
-
-    public ScrollViewer? TargetContainer
-    {
-        get => GetValue(TargetContainerProperty);
-        set => SetValue(TargetContainerProperty, value);
-    }
-
-    public bool IsAnimated
-    {
-        get => GetValue(IsAnimatedProperty);
-        set => SetValue(IsAnimatedProperty, value);
-    }
-
-    public static void SetId(Visual obj, string? value)
-    {
-        obj.SetValue(IdProperty, value);
-    }
-
-    public static string? GetId(Visual obj)
-    {
-        return obj.GetValue(IdProperty);
-    }
-
-    public static readonly StyledProperty<double> TopOffsetProperty = AvaloniaProperty.Register<Anchor, double>(
-        nameof(TopOffset));
-
-    public double TopOffset
-    {
-        get => GetValue(TopOffsetProperty);
-        set => SetValue(TopOffsetProperty, value);
-    }
-
-    public static readonly StyledProperty<BindingBase?> AnchorIdMemberBindingProperty =
-        AvaloniaProperty.Register<Anchor, BindingBase?>(
-            nameof(AnchorIdMemberBinding));
-
-    [AssignBinding]
-    [InheritDataTypeFromItems(nameof(ItemsSource))]
-    public BindingBase? AnchorIdMemberBinding
-    {
-        get => GetValue(AnchorIdMemberBindingProperty);
-        set => SetValue(AnchorIdMemberBindingProperty, value);
-    }
 
     protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey)
     {

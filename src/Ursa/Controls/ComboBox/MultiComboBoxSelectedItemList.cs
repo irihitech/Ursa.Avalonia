@@ -1,22 +1,12 @@
-﻿using System.Windows.Input;
-using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Layout;
 using Avalonia.Media;
 
 namespace Ursa.Controls;
 
-public class MultiComboBoxSelectedItemList: ItemsControl
+public partial class MultiComboBoxSelectedItemList: ItemsControl
 {
-    public static readonly StyledProperty<ICommand?> RemoveCommandProperty = AvaloniaProperty.Register<MultiComboBoxSelectedItemList, ICommand?>(
-        nameof(RemoveCommand));
-
-    public ICommand? RemoveCommand
-    {
-        get => GetValue(RemoveCommandProperty);
-        set => SetValue(RemoveCommandProperty, value);
-    }
     
     protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey)
     {

@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Notifications;
@@ -17,18 +16,8 @@ namespace Ursa.Controls;
     WindowNotificationManager.PC_TopCenter,
     WindowNotificationManager.PC_BottomCenter
 )]
-public class NotificationCard : MessageCard
+public partial class NotificationCard : MessageCard
 {
-    public NotificationPosition Position
-    {
-        get;
-        set => SetAndRaise(PositionProperty, ref field, value);
-    }
-
-    public static readonly DirectProperty<NotificationCard, NotificationPosition> PositionProperty =
-        AvaloniaProperty.RegisterDirect<NotificationCard, NotificationPosition>(nameof(Position),
-            o => o.Position, (o, v) => o.Position = v);
-
     protected override void OnAttachedToLogicalTree(LogicalTreeAttachmentEventArgs e)
     {
         base.OnAttachedToLogicalTree(e);

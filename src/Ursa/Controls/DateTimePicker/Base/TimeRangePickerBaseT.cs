@@ -1,37 +1,15 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Irihi.Avalonia.Shared.Common;
 using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
-#pragma warning disable AVP1002
 
-public abstract class TimeRangePickerBase<T> : TimeRangePickerBase where T : struct
+public abstract partial class TimeRangePickerBase<T> : TimeRangePickerBase where T : struct
 {
-    public static readonly StyledProperty<T?> SelectedStartTimeProperty =
-        AvaloniaProperty.Register<TimeRangePickerBase<T>, T?>(
-            nameof(SelectedStartTime), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public static readonly StyledProperty<T?> SelectedEndTimeProperty =
-        AvaloniaProperty.Register<TimeRangePickerBase<T>, T?>(
-            nameof(SelectedEndTime), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public T? SelectedStartTime
-    {
-        get => GetValue(SelectedStartTimeProperty);
-        set => SetValue(SelectedStartTimeProperty, value);
-    }
-
-    public T? SelectedEndTime
-    {
-        get => GetValue(SelectedEndTimeProperty);
-        set => SetValue(SelectedEndTimeProperty, value);
-    }
-
     private TimePickerPresenter? _startPresenter;
     private TimePickerPresenter? _endPresenter;
     private TextBox? _startTextBox;

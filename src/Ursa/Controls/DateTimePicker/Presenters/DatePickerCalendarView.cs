@@ -19,7 +19,7 @@ namespace Ursa.Controls;
 [TemplatePart(PART_MonthGrid, typeof(Grid))]
 [TemplatePart(PART_YearGrid, typeof(Grid))]
 [PseudoClasses(PC_Month)]
-public class DatePickerCalendarView : TemplatedControl
+public partial class DatePickerCalendarView : TemplatedControl
 {
     public const string PART_FastNextButton = "PART_FastNextButton";
     public const string PART_FastPreviousButton = "PART_FastPreviousButton";
@@ -33,16 +33,6 @@ public class DatePickerCalendarView : TemplatedControl
     public const string PC_Month = ":month";
 
     private const string ShortestDayName = "ShortestDayName";
-
-    internal static readonly DirectProperty<DatePickerCalendarView, DatePickerCalendarViewMode> ModeProperty =
-        AvaloniaProperty.RegisterDirect<DatePickerCalendarView, DatePickerCalendarViewMode>(
-            nameof(Mode), o => o.Mode, (o, v) => o.Mode = v);
-
-    public static readonly StyledProperty<bool> IsTodayHighlightedProperty =
-        DatePickerBase.IsTodayHighlightedProperty.AddOwner<DatePickerCalendarView>();
-
-    public static readonly StyledProperty<DayOfWeek> FirstDayOfWeekProperty =
-        DatePickerBase.FirstDayOfWeekProperty.AddOwner<DatePickerCalendarView>();
 
     private Button? _fastNextButton;
 
@@ -80,33 +70,6 @@ public class DatePickerCalendarView : TemplatedControl
         {
             ContextDateChanged?.Invoke(this, args.NewValue.Value);
         }
-    }
-
-    internal DatePickerCalendarViewMode Mode
-    {
-        get;
-        set => SetAndRaise(ModeProperty, ref field, value);
-    }
-
-    internal static readonly DirectProperty<DatePickerCalendarView, DatePickerCalendarContext> ContextDateProperty = AvaloniaProperty.RegisterDirect<DatePickerCalendarView, DatePickerCalendarContext>(
-        nameof(ContextDate), o => o.ContextDate, (o, v) => o.ContextDate = v);
-
-    internal DatePickerCalendarContext ContextDate
-    {
-        get;
-        set => SetAndRaise(ContextDateProperty, ref field, value);
-    } = new();
-
-    public bool IsTodayHighlighted
-    {
-        get => GetValue(IsTodayHighlightedProperty);
-        set => SetValue(IsTodayHighlightedProperty, value);
-    }
-
-    public DayOfWeek FirstDayOfWeek
-    {
-        get => GetValue(FirstDayOfWeekProperty);
-        set => SetValue(FirstDayOfWeekProperty, value);
     }
     
     public static readonly RoutedEvent<DatePickerCalendarDayButtonEventArgs> DateSelectedEvent =

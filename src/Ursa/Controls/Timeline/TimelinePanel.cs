@@ -3,17 +3,8 @@ using Avalonia.Controls;
 
 namespace Ursa.Controls;
 
-public class TimelinePanel: Panel
+public partial class TimelinePanel: Panel
 {
-    public static readonly StyledProperty<TimelineDisplayMode> ModeProperty =
-        Timeline.ModeProperty.AddOwner<TimelinePanel>();
-
-    public TimelineDisplayMode Mode
-    {
-        get => GetValue(ModeProperty);
-        set => SetValue(ModeProperty, value);
-    }
-
     static TimelinePanel()
     {
         AffectsMeasure<TimelinePanel>(ModeProperty);

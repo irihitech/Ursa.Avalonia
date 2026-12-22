@@ -1,11 +1,8 @@
-﻿using System.Windows.Input;
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Mixins;
 using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -24,7 +21,7 @@ namespace Ursa.Controls;
     PC_VerticalCollapsed,
     PC_FirstLevel,
     PC_Selector)]
-public class NavMenuItem : HeaderedItemsControl
+public partial class NavMenuItem : HeaderedItemsControl
 {
     public const string PC_Highlighted = ":highlighted";
     public const string PC_FirstLevel = ":first-level";
@@ -32,45 +29,8 @@ public class NavMenuItem : HeaderedItemsControl
     public const string PC_VerticalCollapsed = ":vertical-collapsed";
     public const string PC_Selector = ":selector";
 
-    public static readonly StyledProperty<object?> IconProperty = AvaloniaProperty.Register<NavMenuItem, object?>(
-        nameof(Icon));
-
-    public static readonly StyledProperty<IDataTemplate?> IconTemplateProperty =
-        AvaloniaProperty.Register<NavMenuItem, IDataTemplate?>(
-            nameof(IconTemplate));
-
-    public static readonly StyledProperty<ICommand?> CommandProperty = Button.CommandProperty.AddOwner<NavMenuItem>();
-
-    public static readonly StyledProperty<object?> CommandParameterProperty =
-        Button.CommandParameterProperty.AddOwner<NavMenuItem>();
-
-    public static readonly StyledProperty<bool> IsSelectedProperty =
-        SelectingItemsControl.IsSelectedProperty.AddOwner<NavMenuItem>();
-
     public static readonly RoutedEvent<RoutedEventArgs> IsSelectedChangedEvent =
         RoutedEvent.Register<SelectingItemsControl, RoutedEventArgs>("IsSelectedChanged", RoutingStrategies.Bubble);
-
-    public static readonly DirectProperty<NavMenuItem, bool> IsHighlightedProperty =
-        AvaloniaProperty.RegisterDirect<NavMenuItem, bool>(
-            nameof(IsHighlighted), o => o.IsHighlighted, (o, v) => o.IsHighlighted = v,
-            defaultBindingMode: BindingMode.TwoWay);
-
-    public static readonly StyledProperty<bool> IsHorizontalCollapsedProperty =
-        NavMenu.IsHorizontalCollapsedProperty.AddOwner<NavMenuItem>();
-
-    public static readonly StyledProperty<bool> IsVerticalCollapsedProperty =
-        AvaloniaProperty.Register<NavMenuItem, bool>(
-            nameof(IsVerticalCollapsed));
-
-    public static readonly StyledProperty<double> SubMenuIndentProperty =
-        NavMenu.SubMenuIndentProperty.AddOwner<NavMenuItem>();
-
-    internal static readonly DirectProperty<NavMenuItem, int> LevelProperty =
-        AvaloniaProperty.RegisterDirect<NavMenuItem, int>(
-            nameof(Level), o => o.Level, (o, v) => o.Level = v);
-
-    public static readonly StyledProperty<bool> IsSeparatorProperty = AvaloniaProperty.Register<NavMenuItem, bool>(
-        nameof(IsSeparator));
 
     private Panel? _overflowPanel;
     private bool _isPointerDown;
@@ -88,74 +48,6 @@ public class NavMenuItem : HeaderedItemsControl
         IsSelectedProperty.AffectsPseudoClass<NavMenuItem>(PseudoClassName.PC_Selected, IsSelectedChangedEvent);
         IsHorizontalCollapsedProperty.Changed.AddClassHandler<NavMenuItem, bool>((item, args) =>
             item.OnIsHorizontalCollapsedChanged(args));
-    }
-
-    public object? Icon
-    {
-        get => GetValue(IconProperty);
-        set => SetValue(IconProperty, value);
-    }
-
-    public IDataTemplate? IconTemplate
-    {
-        get => GetValue(IconTemplateProperty);
-        set => SetValue(IconTemplateProperty, value);
-    }
-
-    public ICommand? Command
-    {
-        get => GetValue(CommandProperty);
-        set => SetValue(CommandProperty, value);
-    }
-
-    public object? CommandParameter
-    {
-        get => GetValue(CommandParameterProperty);
-        set => SetValue(CommandParameterProperty, value);
-    }
-
-    public bool IsSelected
-    {
-        get => GetValue(IsSelectedProperty);
-        set => SetValue(IsSelectedProperty, value);
-    }
-
-    public bool IsHighlighted
-    {
-        get;
-        private set => SetAndRaise(IsHighlightedProperty, ref field, value);
-    }
-
-    public bool IsHorizontalCollapsed
-    {
-        get => GetValue(IsHorizontalCollapsedProperty);
-        set => SetValue(IsHorizontalCollapsedProperty, value);
-    }
-
-    public bool IsVerticalCollapsed
-    {
-        get => GetValue(IsVerticalCollapsedProperty);
-        set => SetValue(IsVerticalCollapsedProperty, value);
-    }
-
-    public double SubMenuIndent
-    {
-        get => GetValue(SubMenuIndentProperty);
-        set => SetValue(SubMenuIndentProperty, value);
-    }
-
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("AvaloniaProperty", "AVP1032",
-        Justification = "The AvaloniaProperty is internal plumbing; the public CLR property is the supported surface.")]
-    public int Level
-    {
-        get;
-        set => SetAndRaise(LevelProperty, ref field, value);
-    }
-
-    public bool IsSeparator
-    {
-        get => GetValue(IsSeparatorProperty);
-        set => SetValue(IsSeparatorProperty, value);
     }
 
     internal NavMenu? RootMenu { get; private set; }

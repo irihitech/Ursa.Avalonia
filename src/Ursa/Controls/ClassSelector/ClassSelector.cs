@@ -3,23 +3,12 @@ using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.LogicalTree;
-using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
 
-public class ClassSelector : MultiComboBox
+public partial class ClassSelector : MultiComboBox
 {
     private readonly List<StyledElement> _targets = [];
-
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("AvaloniaProperty", "AVP1010",
-        Justification = "Intentional alias of MultiComboBox.SelectedItemsProperty so both names set the same property.")]
-    public static readonly StyledProperty<IList?> SelectedClassesProperty = SelectedItemsProperty;
-
-    public static readonly StyledProperty<Control?> TargetProperty =
-        AvaloniaProperty.Register<ClassSelector, Control?>(nameof(Target));
-
-    public static readonly AttachedProperty<ClassSelector?> SourceProperty =
-        AvaloniaProperty.RegisterAttached<ClassSelector, StyledElement, ClassSelector?>("Source");
 
     static ClassSelector()
     {
@@ -28,24 +17,6 @@ public class ClassSelector : MultiComboBox
             selector.OnSelectedClassesChanged(args));
         SourceProperty.Changed.AddClassHandler<StyledElement, ClassSelector?>(OnSourceChanged);
     }
-
-    public IList? SelectedClasses
-    {
-        get => GetValue(SelectedClassesProperty);
-        set => SetValue(SelectedClassesProperty, value);
-    }
-
-    public Control? Target
-    {
-        get => GetValue(TargetProperty);
-        set => SetValue(TargetProperty, value);
-    }
-
-    public static void SetSource(StyledElement element, ClassSelector? source) =>
-        element.SetValue(SourceProperty, source);
-
-    public static ClassSelector? GetSource(StyledElement element) =>
-        element.GetValue(SourceProperty);
 
     protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey)
     {
@@ -197,5 +168,4 @@ public class ClassSelector : MultiComboBox
     {
         target.Classes.Replace(SelectedClasses?.OfType<string>().ToList() ?? []);
     }
-
 }

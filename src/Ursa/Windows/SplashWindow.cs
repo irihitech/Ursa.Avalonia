@@ -7,18 +7,9 @@ using Irihi.Avalonia.Shared.Contracts;
 
 namespace Ursa.Controls;
 
-public abstract class SplashWindow: Window
+public abstract partial class SplashWindow: Window
 {
     protected override Type StyleKeyOverride => typeof(SplashWindow);
-
-    public static readonly StyledProperty<TimeSpan?> CountDownProperty = AvaloniaProperty.Register<SplashWindow, TimeSpan?>(
-        nameof(CountDown));
-
-    public TimeSpan? CountDown
-    {
-        get => GetValue(CountDownProperty);
-        set => SetValue(CountDownProperty, value);
-    }
     
     static SplashWindow()
     {

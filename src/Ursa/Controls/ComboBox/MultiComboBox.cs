@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Specialized;
-using System.Diagnostics.CodeAnalysis;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
@@ -9,8 +8,6 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Media;
-using Avalonia.Metadata;
 using Irihi.Avalonia.Shared.Contracts;
 using Irihi.Avalonia.Shared.Helpers;
 
@@ -21,7 +18,7 @@ namespace Ursa.Controls;
 /// </summary>
 [TemplatePart(PART_BackgroundBorder, typeof(Border))]
 [PseudoClasses(PC_DropDownOpen, PC_Empty)]
-public class MultiComboBox : SelectingItemsControl, IInnerContentControl, IPopupInnerContent
+public partial class MultiComboBox : SelectingItemsControl, IInnerContentControl, IPopupInnerContent
 {
     public const string PART_BackgroundBorder = "PART_BackgroundBorder";
     public const string PC_DropDownOpen = ":dropdownopen";
@@ -29,53 +26,6 @@ public class MultiComboBox : SelectingItemsControl, IInnerContentControl, IPopup
 
     private static readonly ITemplate<Panel?> _defaultPanel =
         new FuncTemplate<Panel?>(() => new VirtualizingStackPanel());
-
-    public static readonly StyledProperty<bool> IsDropDownOpenProperty =
-        ComboBox.IsDropDownOpenProperty.AddOwner<MultiComboBox>();
-
-    public static readonly StyledProperty<double> MaxDropDownHeightProperty =
-        AvaloniaProperty.Register<MultiComboBox, double>(
-            nameof(MaxDropDownHeight));
-
-    public static readonly StyledProperty<double> MaxSelectionBoxHeightProperty =
-        AvaloniaProperty.Register<MultiComboBox, double>(
-            nameof(MaxSelectionBoxHeight));
-
-    public new static readonly StyledProperty<IList?> SelectedItemsProperty =
-        AvaloniaProperty.Register<MultiComboBox, IList?>(
-            nameof(SelectedItems));
-
-    public static readonly StyledProperty<object?> InnerLeftContentProperty =
-        AvaloniaProperty.Register<MultiComboBox, object?>(
-            nameof(InnerLeftContent));
-
-    public static readonly StyledProperty<object?> InnerRightContentProperty =
-        AvaloniaProperty.Register<MultiComboBox, object?>(
-            nameof(InnerRightContent));
-
-
-    public static readonly StyledProperty<IDataTemplate?> SelectedItemTemplateProperty =
-        AvaloniaProperty.Register<MultiComboBox, IDataTemplate?>(
-            nameof(SelectedItemTemplate));
-
-    [SuppressMessage("AvaloniaProperty", "AVP1013",
-        Justification = "Obsolete property alias for backward compatibility.")]
-    public static readonly StyledProperty<string?> PlaceholderTextProperty =
-        TextBox.PlaceholderTextProperty.AddOwner<MultiComboBox>();
-
-    public static readonly StyledProperty<IBrush?> PlaceholderForegroundProperty =
-        TextBox.PlaceholderForegroundProperty.AddOwner<MultiComboBox>();
-
-    [Obsolete("Use PlaceholderTextProperty instead.")]
-    public static readonly StyledProperty<string?> WatermarkProperty = PlaceholderTextProperty;
-
-    public static readonly StyledProperty<object?> PopupInnerTopContentProperty =
-        AvaloniaProperty.Register<MultiComboBox, object?>(
-            nameof(PopupInnerTopContent));
-
-    public static readonly StyledProperty<object?> PopupInnerBottomContentProperty =
-        AvaloniaProperty.Register<MultiComboBox, object?>(
-            nameof(PopupInnerBottomContent));
 
     private Border? _rootBorder;
 
@@ -92,82 +42,6 @@ public class MultiComboBox : SelectingItemsControl, IInnerContentControl, IPopup
     {
         SetCurrentValue(SelectedItemsProperty, new AvaloniaList<object>());
         if (SelectedItems is INotifyCollectionChanged c) c.CollectionChanged += OnSelectedItemsCollectionChanged;
-    }
-
-    public bool IsDropDownOpen
-    {
-        get => GetValue(IsDropDownOpenProperty);
-        set => SetValue(IsDropDownOpenProperty, value);
-    }
-
-    public double MaxDropDownHeight
-    {
-        get => GetValue(MaxDropDownHeightProperty);
-        set => SetValue(MaxDropDownHeightProperty, value);
-    }
-
-    public double MaxSelectionBoxHeight
-    {
-        get => GetValue(MaxSelectionBoxHeightProperty);
-        set => SetValue(MaxSelectionBoxHeightProperty, value);
-    }
-
-    public new IList? SelectedItems
-    {
-        get => GetValue(SelectedItemsProperty);
-        set => SetValue(SelectedItemsProperty, value);
-    }
-
-    [InheritDataTypeFromItems(nameof(SelectedItems))]
-    public IDataTemplate? SelectedItemTemplate
-    {
-        get => GetValue(SelectedItemTemplateProperty);
-        set => SetValue(SelectedItemTemplateProperty, value);
-    }
-
-    public string? PlaceholderText
-    {
-        get => GetValue(PlaceholderTextProperty);
-        set => SetValue(PlaceholderTextProperty, value);
-    }
-
-    public IBrush? PlaceholderForeground
-    {
-        get => GetValue(PlaceholderForegroundProperty);
-        set => SetValue(PlaceholderForegroundProperty, value);
-    }
-
-    [Obsolete("Use PlaceholderText instead.")]
-    [SuppressMessage("AvaloniaProperty", "AVP1012",
-        Justification = "Obsolete property alias for backward compatibility.")]
-    public string? Watermark
-    {
-        get => PlaceholderText;
-        set => PlaceholderText = value;
-    }
-
-    public object? InnerLeftContent
-    {
-        get => GetValue(InnerLeftContentProperty);
-        set => SetValue(InnerLeftContentProperty, value);
-    }
-
-    public object? InnerRightContent
-    {
-        get => GetValue(InnerRightContentProperty);
-        set => SetValue(InnerRightContentProperty, value);
-    }
-
-    public object? PopupInnerTopContent
-    {
-        get => GetValue(PopupInnerTopContentProperty);
-        set => SetValue(PopupInnerTopContentProperty, value);
-    }
-
-    public object? PopupInnerBottomContent
-    {
-        get => GetValue(PopupInnerBottomContentProperty);
-        set => SetValue(PopupInnerBottomContentProperty, value);
     }
 
     private void OnSelectedItemsChanged(AvaloniaPropertyChangedEventArgs<IList?> args)

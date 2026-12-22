@@ -9,23 +9,11 @@ using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
 
-public class ClassSelectorItem : ContentControl
+public partial class ClassSelectorItem : ContentControl
 {
     private static readonly Point InvalidPoint = new(double.NaN, double.NaN);
     private Point _pointerDownPoint = InvalidPoint;
     private bool _isUpdatingSelection;
-    private object? _displayContent;
-
-    public static readonly StyledProperty<string?> ClassNameProperty =
-        AvaloniaProperty.Register<ClassSelectorItem, string?>(nameof(ClassName));
-
-    public static readonly StyledProperty<bool> IsSelectedProperty =
-        AvaloniaProperty.Register<ClassSelectorItem, bool>(nameof(IsSelected));
-
-    public static readonly DirectProperty<ClassSelectorItem, object?> DisplayContentProperty =
-        AvaloniaProperty.RegisterDirect<ClassSelectorItem, object?>(
-            nameof(DisplayContent),
-            item => item.DisplayContent);
 
     static ClassSelectorItem()
     {
@@ -36,24 +24,6 @@ public class ClassSelectorItem : ContentControl
         ContentProperty.Changed.AddClassHandler<ClassSelectorItem>((item, _) => item.UpdateDisplayContent());
         PressedMixin.Attach<ClassSelectorItem>();
         FocusableProperty.OverrideDefaultValue<ClassSelectorItem>(true);
-    }
-
-    public string? ClassName
-    {
-        get => GetValue(ClassNameProperty);
-        set => SetValue(ClassNameProperty, value);
-    }
-
-    public bool IsSelected
-    {
-        get => GetValue(IsSelectedProperty);
-        set => SetValue(IsSelectedProperty, value);
-    }
-
-    public object? DisplayContent
-    {
-        get => _displayContent;
-        private set => SetAndRaise(DisplayContentProperty, ref _displayContent, value);
     }
 
     internal string? GetClassName()

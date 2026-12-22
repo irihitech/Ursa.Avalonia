@@ -1,21 +1,12 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Media;
 
 namespace Ursa.Controls;
 
-public class WindowThumb: Control
+public partial class WindowThumb: Control
 {
-    public static readonly StyledProperty<IBrush?> BackgroundProperty =
-        TemplatedControl.BackgroundProperty.AddOwner<WindowThumb>();
-
-    public IBrush? Background
-    {
-        get => GetValue(BackgroundProperty);
-        set => SetValue(BackgroundProperty, value);
-    }
     static WindowThumb()
     {
         IsHitTestVisibleProperty.OverrideDefaultValue<WindowThumb>(true);

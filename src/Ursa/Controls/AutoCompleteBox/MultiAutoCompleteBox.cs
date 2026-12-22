@@ -6,7 +6,6 @@ using System.Collections;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Diagnostics.CodeAnalysis;
 using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
@@ -567,7 +566,6 @@ public partial class MultiAutoCompleteBox : TemplatedControl, IInnerContentContr
 
     public const string PART_SelectedItemsControl = "PART_SelectedItemsControl";
     private ItemsControl? _selectedItemsControl;
-
 
     /// <inheritdoc />
     protected override void OnLoaded(RoutedEventArgs e)
@@ -1816,16 +1814,8 @@ public partial class MultiAutoCompleteBox : TemplatedControl, IInnerContentContr
     ///     context leaf node.
     /// </summary>
     /// <typeparam name="T">The type of dynamic binding to return.</typeparam>
-    public class BindingEvaluator<T> : StyledElement
+    public partial class BindingEvaluator<T> : StyledElement
     {
-        /// <summary>
-        ///     Identifies the Value dependency property.
-        /// </summary>
-        [SuppressMessage("AvaloniaProperty", "AVP1002:AvaloniaProperty objects should not be owned by a generic type",
-            Justification = "This property is not supposed to be used from XAML.")]
-        public static readonly StyledProperty<T> ValueProperty =
-            AvaloniaProperty.Register<BindingEvaluator<T>, T>(nameof(Value));
-
         /// <summary>
         ///     Gets or sets the string value binding used by the control.
         /// </summary>
@@ -1847,15 +1837,6 @@ public partial class MultiAutoCompleteBox : TemplatedControl, IInnerContentContr
             : this()
         {
             ValueBinding = binding;
-        }
-
-        /// <summary>
-        ///     Gets or sets the data item value.
-        /// </summary>
-        public T Value
-        {
-            get => GetValue(ValueProperty);
-            set => SetValue(ValueProperty, value);
         }
 
         /// <summary>

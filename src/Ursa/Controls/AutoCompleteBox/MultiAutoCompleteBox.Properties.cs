@@ -555,4 +555,24 @@ public partial class MultiAutoCompleteBox
             get => GetValue(PopupInnerBottomContentProperty);
             set => SetValue(PopupInnerBottomContentProperty, value);
         }
+
+        public partial class BindingEvaluator<T>
+        {
+            /// <summary>
+            ///     Identifies the Value dependency property.
+            /// </summary>
+            [SuppressMessage("AvaloniaProperty", "AVP1002:AvaloniaProperty objects should not be owned by a generic type",
+                Justification = "This property is not supposed to be used from XAML.")]
+            public static readonly StyledProperty<T> ValueProperty =
+                AvaloniaProperty.Register<BindingEvaluator<T>, T>(nameof(Value));
+
+            /// <summary>
+            ///     Gets or sets the data item value.
+            /// </summary>
+            public T Value
+            {
+                get => GetValue(ValueProperty);
+                set => SetValue(ValueProperty, value);
+            }
+        }
     }

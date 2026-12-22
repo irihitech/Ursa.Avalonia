@@ -13,38 +13,24 @@ namespace Ursa.Controls;
 [TemplatePart(PART_CloseButton, typeof(Button))]
 [TemplatePart(PART_TitleArea, typeof(Panel))]
 [PseudoClasses(PC_Modal, PC_FullScreen)]
-public abstract class DialogControlBase : OverlayFeedbackElement
+public abstract partial class DialogControlBase : OverlayFeedbackElement
 {
     public const string PART_CloseButton = "PART_CloseButton";
     public const string PART_TitleArea = "PART_TitleArea";
     public const string PC_Modal = ":modal";
     public const string PC_FullScreen = ":full-screen";
 
-    public static readonly DirectProperty<DialogControlBase, bool> IsFullScreenProperty =
-        AvaloniaProperty.RegisterDirect<DialogControlBase, bool>(
-            nameof(IsFullScreen), o => o.IsFullScreen, (o, v) => o.IsFullScreen = v);
-
-    public static readonly StyledProperty<bool> CanResizeProperty = AvaloniaProperty.Register<DialogControlBase, bool>(
-        nameof(CanResize));
-
     protected internal Button? _closeButton;
 
     private Panel? _titleArea;
     private bool _moveDragging;
     private Point _moveDragStartPoint;
-    
 
     static DialogControlBase()
     {
         CanDragMoveProperty.Changed.AddClassHandler<InputElement, bool>(OnCanDragMoveChanged);
         CanCloseProperty.Changed.AddClassHandler<InputElement, bool>(OnCanCloseChanged);
         IsFullScreenProperty.AffectsPseudoClass<DialogControlBase>(PC_FullScreen);
-    }
-
-    public bool CanResize
-    {
-        get => GetValue(CanResizeProperty);
-        set => SetValue(CanResizeProperty, value);
     }
 
     internal HorizontalPosition HorizontalAnchor { get; set; } = HorizontalPosition.Center;
@@ -57,12 +43,6 @@ public abstract class DialogControlBase : OverlayFeedbackElement
     internal double? VerticalOffsetRatio { get; set; }
     internal bool CanLightDismiss { get; set; }
     internal bool? IsCloseButtonVisible { get; set; }
-
-    public bool IsFullScreen
-    {
-        get;
-        set => SetAndRaise(IsFullScreenProperty, ref field, value);
-    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -158,23 +138,9 @@ public abstract class DialogControlBase : OverlayFeedbackElement
     {
         if (o is DialogLayerChangeType t) RaiseEvent(new DialogLayerChangeEventArgs(LayerChangedEvent, t));
     }
-
     #endregion
 
     #region DragMove AttachedPropert
-
-    public static readonly AttachedProperty<bool> CanDragMoveProperty =
-        AvaloniaProperty.RegisterAttached<DialogControlBase, InputElement, bool>("CanDragMove");
-
-    public static void SetCanDragMove(InputElement obj, bool value)
-    {
-        obj.SetValue(CanDragMoveProperty, value);
-    }
-
-    public static bool GetCanDragMove(InputElement obj)
-    {
-        return obj.GetValue(CanDragMoveProperty);
-    }
 
     private static void OnCanDragMoveChanged(InputElement arg1, AvaloniaPropertyChangedEventArgs<bool> arg2)
     {
@@ -209,23 +175,9 @@ public abstract class DialogControlBase : OverlayFeedbackElement
                 dialog.OnDraggableAreaPointerRelease(sender, e);
         }
     }
-
     #endregion
 
     #region Close AttachedProperty
-
-    public static readonly AttachedProperty<bool> CanCloseProperty =
-        AvaloniaProperty.RegisterAttached<DialogControlBase, InputElement, bool>("CanClose");
-
-    public static void SetCanClose(InputElement obj, bool value)
-    {
-        obj.SetValue(CanCloseProperty, value);
-    }
-
-    public static bool GetCanClose(InputElement obj)
-    {
-        return obj.GetValue(CanCloseProperty);
-    }
 
     private static void OnCanCloseChanged(InputElement arg1, AvaloniaPropertyChangedEventArgs<bool> arg2)
     {

@@ -4,10 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
-using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.VisualTree;
 
@@ -26,7 +24,7 @@ public enum IPv4BoxInputMode
 [TemplatePart(PART_SecondTextPresenter, typeof(TextPresenter))]
 [TemplatePart(PART_ThirdTextPresenter, typeof(TextPresenter))]
 [TemplatePart(PART_FourthTextPresenter, typeof(TextPresenter))]
-public class IPv4Box : TemplatedControl
+public partial class IPv4Box : TemplatedControl
 {
     public const string PART_FirstTextPresenter = "PART_FirstTextPresenter";
     public const string PART_SecondTextPresenter = "PART_SecondTextPresenter";
@@ -42,61 +40,6 @@ public class IPv4Box : TemplatedControl
     private byte? _fourthByte;
     private readonly TextPresenter?[] _presenters = new TextPresenter?[4];
     private TextPresenter? _currentActivePresenter;
-
-    public static readonly StyledProperty<IPAddress?> IPAddressProperty = AvaloniaProperty.Register<IPv4Box, IPAddress?>(
-        nameof(IPAddress), defaultBindingMode: BindingMode.TwoWay);
-    public IPAddress? IPAddress
-    {
-        get => GetValue(IPAddressProperty);
-        set => SetValue(IPAddressProperty, value);
-    }
-
-    public static readonly StyledProperty<TextAlignment> TextAlignmentProperty =
-        TextBox.TextAlignmentProperty.AddOwner<IPv4Box>();
-    public TextAlignment TextAlignment
-    {
-        get => GetValue(TextAlignmentProperty);
-        set => SetValue(TextAlignmentProperty, value);
-    }
-
-    public static readonly StyledProperty<IBrush?> SelectionBrushProperty =
-        TextBox.SelectionBrushProperty.AddOwner<IPv4Box>();
-    public IBrush? SelectionBrush
-    {
-        get => GetValue(SelectionBrushProperty);
-        set => SetValue(SelectionBrushProperty, value);
-    }
-
-    public static readonly StyledProperty<IBrush?> SelectionForegroundBrushProperty =
-        TextBox.SelectionForegroundBrushProperty.AddOwner<IPv4Box>();
-    public IBrush? SelectionForegroundBrush
-    {
-        get => GetValue(SelectionForegroundBrushProperty);
-        set => SetValue(SelectionForegroundBrushProperty, value);
-    }
-
-    public static readonly StyledProperty<IBrush?> CaretBrushProperty = TextBox.CaretBrushProperty.AddOwner<IPv4Box>();
-    public IBrush? CaretBrush
-    {
-        get => GetValue(CaretBrushProperty);
-        set => SetValue(CaretBrushProperty, value);
-    }
-
-    public static readonly StyledProperty<bool> ShowLeadingZeroProperty = AvaloniaProperty.Register<IPv4Box, bool>(
-        nameof(ShowLeadingZero));
-    public bool ShowLeadingZero
-    {
-        get => GetValue(ShowLeadingZeroProperty);
-        set => SetValue(ShowLeadingZeroProperty, value);
-    }
-
-    public static readonly StyledProperty<IPv4BoxInputMode> InputModeProperty = AvaloniaProperty.Register<IPv4Box, IPv4BoxInputMode>(
-        nameof(InputMode));
-    public IPv4BoxInputMode InputMode
-    {
-        get => GetValue(InputModeProperty);
-        set => SetValue(InputModeProperty, value);
-    }
     private readonly IPv4BoxInputMethodClient _imClient = new IPv4BoxInputMethodClient();
     static IPv4Box()
     {
@@ -351,7 +294,6 @@ public class IPv4Box : TemplatedControl
         SetIPAddressInternal();
     }
 
-
     protected override void OnGotFocus(FocusChangedEventArgs e)
     {
         _currentActivePresenter = _firstText;
@@ -418,8 +360,6 @@ public class IPv4Box : TemplatedControl
         if (_thirdText != null) _thirdText.Text = _thirdByte?.ToString(format);
         if (_fourthText != null) _fourthText.Text = _fourthByte?.ToString(format);
     }
-
-
 
     private bool MoveToNextPresenter(TextPresenter? presenter, bool selectAllAfterMove)
     {

@@ -11,7 +11,7 @@ namespace Ursa.Controls;
 
 [TemplatePart(PART_CloseButton, typeof(Button))]
 [TemplatePart(PART_TitleArea, typeof(Panel))]
-public class CustomDialogWindow : Window
+public partial class CustomDialogWindow : Window
 {
     public const string PART_CloseButton = "PART_CloseButton";
     public const string PART_TitleArea = "PART_TitleArea";
@@ -19,15 +19,6 @@ public class CustomDialogWindow : Window
     protected internal Button? _closeButton;
 
     private Panel? _titleArea;
-
-    public static readonly StyledProperty<bool> IsManagedResizerVisibleProperty = AvaloniaProperty.Register<CustomDialogWindow, bool>(
-        nameof(IsManagedResizerVisible));
-
-    public bool IsManagedResizerVisible
-    {
-        get => GetValue(IsManagedResizerVisibleProperty);
-        set => SetValue(IsManagedResizerVisibleProperty, value);
-    }
 
     static CustomDialogWindow()
     {
@@ -39,7 +30,6 @@ public class CustomDialogWindow : Window
     internal bool? IsCloseButtonVisible { get; set; }
 
     protected override Type StyleKeyOverride { get; } = typeof(CustomDialogWindow);
-
 
     private void OnDataContextChange(AvaloniaPropertyChangedEventArgs<object?> args)
     {

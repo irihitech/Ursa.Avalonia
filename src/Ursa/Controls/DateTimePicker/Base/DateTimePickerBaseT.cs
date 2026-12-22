@@ -1,27 +1,15 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Irihi.Avalonia.Shared.Common;
 using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
-#pragma warning disable AVP1002
 
-public abstract class DateTimePickerBase<T> : DateTimePickerBase where T : struct
+public abstract partial class DateTimePickerBase<T> : DateTimePickerBase where T : struct
 {
-    public static readonly StyledProperty<T?> SelectedDateProperty =
-        AvaloniaProperty.Register<DateTimePickerBase<T>, T?>(
-            nameof(SelectedDate), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public T? SelectedDate
-    {
-        get => GetValue(SelectedDateProperty);
-        set => SetValue(SelectedDateProperty, value);
-    }
-
     protected TextBox? _textBox;
     protected DatePickerCalendarView? _calendar;
     protected Popup? _popup;

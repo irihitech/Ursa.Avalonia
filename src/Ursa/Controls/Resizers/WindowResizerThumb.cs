@@ -1,22 +1,12 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 
 namespace Ursa.Controls;
 
-public class WindowResizerThumb: Thumb
+public partial class WindowResizerThumb: Thumb
 {
     private Window? _window;
-    
-    public static readonly StyledProperty<ResizeDirection> ResizeDirectionProperty = AvaloniaProperty.Register<WindowResizerThumb, ResizeDirection>(
-        nameof(ResizeDirection));
-
-    public ResizeDirection ResizeDirection
-    {
-        get => GetValue(ResizeDirectionProperty);
-        set => SetValue(ResizeDirectionProperty, value);
-    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {

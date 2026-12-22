@@ -2,7 +2,6 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -15,27 +14,9 @@ namespace Ursa.Controls;
 /// Label part is recommended to be Label control for accessibility.
 /// </summary>
 [TemplatePart(PART_Label, typeof(Label))]
-public abstract class LabeledContentControl: ContentControl
+public abstract partial class LabeledContentControl: ContentControl
 {
     public const string PART_Label = "PART_Label";
-    
-    public static readonly StyledProperty<object?> LabelProperty = AvaloniaProperty.Register<LabeledContentControl, object?>(
-        nameof(Label));
-
-    public object? Label
-    {
-        get => GetValue(LabelProperty);
-        set => SetValue(LabelProperty, value);
-    }
-
-    public static readonly StyledProperty<IDataTemplate?> LabelTemplateProperty = AvaloniaProperty.Register<LabeledContentControl, IDataTemplate?>(
-        nameof(LabelTemplate));
-
-    public IDataTemplate? LabelTemplate
-    {
-        get => GetValue(LabelTemplateProperty);
-        set => SetValue(LabelTemplateProperty, value);
-    }
     
     public Label? LabelHost
     {

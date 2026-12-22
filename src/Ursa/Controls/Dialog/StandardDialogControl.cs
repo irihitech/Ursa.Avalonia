@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -12,48 +11,18 @@ namespace Ursa.Controls;
 [TemplatePart(PART_CancelButton, typeof(Button))]
 [TemplatePart(PART_YesButton, typeof(Button))]
 [TemplatePart(PART_NoButton, typeof(Button))]
-public class StandardDialogControl : DialogControlBase
+public partial class StandardDialogControl : DialogControlBase
 {
     public const string PART_OKButton = "PART_OKButton";
     public const string PART_CancelButton = "PART_CancelButton";
     public const string PART_YesButton = "PART_YesButton";
     public const string PART_NoButton = "PART_NoButton";
 
-    public static readonly StyledProperty<string?> TitleProperty =
-        AvaloniaProperty.Register<StandardDialogControl, string?>(
-            nameof(Title));
-
-    public static readonly StyledProperty<DialogButton> ButtonsProperty =
-        AvaloniaProperty.Register<StandardDialogControl, DialogButton>(
-            nameof(Buttons));
-
-    public static readonly StyledProperty<DialogMode> ModeProperty =
-        AvaloniaProperty.Register<StandardDialogControl, DialogMode>(
-            nameof(Mode));
-
     private Button? _cancelButton;
     private Button? _noButton;
 
     private Button? _okButton;
     private Button? _yesButton;
-
-    public string? Title
-    {
-        get => GetValue(TitleProperty);
-        set => SetValue(TitleProperty, value);
-    }
-
-    public DialogButton Buttons
-    {
-        get => GetValue(ButtonsProperty);
-        set => SetValue(ButtonsProperty, value);
-    }
-
-    public DialogMode Mode
-    {
-        get => GetValue(ModeProperty);
-        set => SetValue(ModeProperty, value);
-    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -66,7 +35,6 @@ public class StandardDialogControl : DialogControlBase
         Button.ClickEvent.AddHandler(DefaultButtonsClose, _okButton, _cancelButton, _yesButton, _noButton);
         SetButtonVisibility();
     }
-
 
     private void SetButtonVisibility()
     {

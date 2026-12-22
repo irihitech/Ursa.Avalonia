@@ -1,19 +1,9 @@
 using System.Globalization;
-using Avalonia;
 
 namespace Ursa.Controls;
 
-public class DateRangePicker : DateRangePickerBase<DateTime>
+public partial class DateRangePicker : DateRangePickerBase<DateTime>
 {
-    public static readonly StyledProperty<DateTimeKind> DefaultDateKindProperty =
-        AvaloniaProperty.Register<DateRangePicker, DateTimeKind>(nameof(DefaultDateKind), DateTimeKind.Unspecified);
-
-    public DateTimeKind DefaultDateKind
-    {
-        get => GetValue(DefaultDateKindProperty);
-        set => SetValue(DefaultDateKindProperty, value);
-    }
-
     protected override Type StyleKeyOverride { get; } = typeof(DateRangePickerBase);
 
     protected override DateOnly? ToDateOnly(DateTime? value) => value?.ToDateOnly();

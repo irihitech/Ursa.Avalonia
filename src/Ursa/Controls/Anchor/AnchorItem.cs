@@ -8,20 +8,10 @@ using Ursa.Common;
 
 namespace Ursa.Controls;
 
-public class AnchorItem : HeaderedItemsControl, ISelectable
+public partial class AnchorItem : HeaderedItemsControl, ISelectable
 {
-    public static readonly StyledProperty<string?> AnchorIdProperty = AvaloniaProperty.Register<AnchorItem, string?>(
-        nameof(AnchorId));
-
-    public static readonly StyledProperty<bool> IsSelectedProperty =
-        SelectingItemsControl.IsSelectedProperty.AddOwner<AnchorItem>();
-
     private static readonly FuncTemplate<Panel?> DefaultPanel =
         new(() => new StackPanel());
-
-    internal static readonly DirectProperty<AnchorItem, int> LevelProperty =
-        AvaloniaProperty.RegisterDirect<AnchorItem, int>(
-            nameof(Level), o => o.Level, (o, v) => o.Level = v);
 
     private Anchor? _root;
 
@@ -30,26 +20,6 @@ public class AnchorItem : HeaderedItemsControl, ISelectable
         SelectableMixin.Attach<AnchorItem>(IsSelectedProperty);
         PressedMixin.Attach<AnchorItem>();
         ItemsPanelProperty.OverrideDefaultValue<AnchorItem>(DefaultPanel);
-    }
-
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("AvaloniaProperty", "AVP1032",
-        Justification = "The AvaloniaProperty is internal plumbing; the public CLR property is the supported surface.")]
-    public int Level
-    {
-        get;
-        set => SetAndRaise(LevelProperty, ref field, value);
-    }
-
-    public string? AnchorId
-    {
-        get => GetValue(AnchorIdProperty);
-        set => SetValue(AnchorIdProperty, value);
-    }
-
-    public bool IsSelected
-    {
-        get => GetValue(IsSelectedProperty);
-        set => SetValue(IsSelectedProperty, value);
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)

@@ -3,9 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Input;
-using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.VisualTree;
 using Irihi.Avalonia.Shared.Helpers;
@@ -38,7 +36,7 @@ public enum TimeBoxDragOrientation
 [TemplatePart(PART_MinuteDragPanel, typeof(Panel))]
 [TemplatePart(PART_SecondDragPanel, typeof(Panel))]
 [TemplatePart(PART_MilliSecondDragPanel, typeof(Panel))]
-public class TimeBox : TemplatedControl
+public partial class TimeBox : TemplatedControl
 {
     public const string PART_HoursTextPresenter = "PART_HourTextPresenter";
     public const string PART_MinuteTextPresenter = "PART_MinuteTextPresenter";
@@ -75,97 +73,6 @@ public class TimeBox : TemplatedControl
     private bool _isDragging;
     private Point _pressedPosition;
     private Point? _lastDragPoint;
-
-    public static readonly StyledProperty<TimeSpan?> TimeProperty = AvaloniaProperty.Register<TimeBox, TimeSpan?>(
-        nameof(Time), defaultBindingMode: BindingMode.TwoWay);
-
-    public TimeSpan? Time
-    {
-        get => GetValue(TimeProperty);
-        set => SetValue(TimeProperty, value);
-    }
-
-    public static readonly StyledProperty<TextAlignment> TextAlignmentProperty =
-        TextBox.TextAlignmentProperty.AddOwner<TimeBox>();
-
-    public TextAlignment TextAlignment
-    {
-        get => GetValue(TextAlignmentProperty);
-        set => SetValue(TextAlignmentProperty, value);
-    }
-
-    public static readonly StyledProperty<IBrush?> SelectionBrushProperty =
-        TextBox.SelectionBrushProperty.AddOwner<TimeBox>();
-
-    public IBrush? SelectionBrush
-    {
-        get => GetValue(SelectionBrushProperty);
-        set => SetValue(SelectionBrushProperty, value);
-    }
-
-    public static readonly StyledProperty<IBrush?> SelectionForegroundBrushProperty =
-        TextBox.SelectionForegroundBrushProperty.AddOwner<TimeBox>();
-
-    public IBrush? SelectionForegroundBrush
-    {
-        get => GetValue(SelectionForegroundBrushProperty);
-        set => SetValue(SelectionForegroundBrushProperty, value);
-    }
-
-    public static readonly StyledProperty<IBrush?> CaretBrushProperty = TextBox.CaretBrushProperty.AddOwner<TimeBox>();
-
-    public IBrush? CaretBrush
-    {
-        get => GetValue(CaretBrushProperty);
-        set => SetValue(CaretBrushProperty, value);
-    }
-
-    public static readonly StyledProperty<bool> ShowLeadingZeroProperty = AvaloniaProperty.Register<TimeBox, bool>(
-        nameof(ShowLeadingZero));
-
-    public bool ShowLeadingZero
-    {
-        get => GetValue(ShowLeadingZeroProperty);
-        set => SetValue(ShowLeadingZeroProperty, value);
-    }
-
-    public static readonly StyledProperty<TimeBoxInputMode> InputModeProperty =
-        AvaloniaProperty.Register<TimeBox, TimeBoxInputMode>(
-            nameof(InputMode));
-
-    public TimeBoxInputMode InputMode
-    {
-        get => GetValue(InputModeProperty);
-        set => SetValue(InputModeProperty, value);
-    }
-
-    public static readonly StyledProperty<bool> AllowDragProperty = AvaloniaProperty.Register<TimeBox, bool>(
-        nameof(AllowDrag), defaultBindingMode: BindingMode.TwoWay);
-
-    public bool AllowDrag
-    {
-        get => GetValue(AllowDragProperty);
-        set => SetValue(AllowDragProperty, value);
-    }
-
-    public static readonly StyledProperty<TimeBoxDragOrientation> DragOrientationProperty
-        = AvaloniaProperty.Register<TimeBox, TimeBoxDragOrientation>(nameof(DragOrientation),
-            defaultValue: TimeBoxDragOrientation.Horizontal);
-
-    public TimeBoxDragOrientation DragOrientation
-    {
-        get => GetValue(DragOrientationProperty);
-        set => SetValue(DragOrientationProperty, value);
-    }
-
-    public static readonly StyledProperty<bool> IsTimeLoopProperty = AvaloniaProperty.Register<TimeBox, bool>(
-        nameof(IsTimeLoop), defaultBindingMode: BindingMode.TwoWay);
-
-    public bool IsTimeLoop
-    {
-        get => GetValue(IsTimeLoopProperty);
-        set => SetValue(IsTimeLoopProperty, value);
-    }
 
     static TimeBox()
     {
