@@ -1,0 +1,5 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="KeyGestureInputBackgroundSpacing" ResourceKey="{x:Static semi:VariableKeys.SpacingExtraTight}" />
+    <Thickness x:Key="KeyGestureInputPadding">8,0</Thickness>
+</ResourceDictionary>

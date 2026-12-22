@@ -7,7 +7,7 @@
         <Setter Property="Indicator">
             <Template>
                 <Border
-                    Margin="2"
+                    Margin="{DynamicResource SelectionListBorderMargin}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     Background="{DynamicResource SelectionListIndicatorBackground}"
@@ -39,7 +39,7 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="8" />
+        <Setter Property="Padding" Value="{DynamicResource SelectionListItemPadding}" />
         <Setter Property="Template">
             <ControlTemplate TargetType="u:SelectionListItem">
                 <ContentPresenter

@@ -1,4 +1,14 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <CornerRadius x:Key="ToolBarBackgroundBorderCornerRadius">4</CornerRadius>
+    <StaticResource x:Key="ToolBarCompactButtonPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessSuperTight}" />
     <StreamGeometry x:Key="ToolBarHorizontalMoreGlyph">M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z</StreamGeometry>
+    <StaticResource x:Key="ToolBarIconSize" ResourceKey="{x:Static semi:VariableKeys.WidthIconSmall}" />
+    <Thickness x:Key="ToolBarItemMargin">8,0</Thickness>
+    <Thickness x:Key="ToolBarItemPadding">8,0</Thickness>
+    <StaticResource x:Key="ToolBarSeparatorMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessExtraTight}" />
+    <x:Double x:Key="ToolBarSeparatorThickness">1</x:Double>
+    <Thickness x:Key="ToolBarVerticalHeaderMargin">0,8</Thickness>
+    <Thickness x:Key="ToolBarVerticalItemPadding">0,8</Thickness>
     <StreamGeometry x:Key="ToolBarVerticalMoreGlyph">M16,12A2,2 0 0,1 18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14A2,2 0 0,1 16,12M10,12A2,2 0 0,1 12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12M4,12A2,2 0 0,1 6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14A2,2 0 0,1 4,12Z</StreamGeometry>
 </ResourceDictionary>

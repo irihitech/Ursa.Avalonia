@@ -1,32 +1,58 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="ButtonGroupSeparatorForeground" ResourceKey="SemiColorButtonText" />
-    <!--  Light  -->
-    <StaticResource x:Key="ButtonGroupDefaultPrimaryForeground" ResourceKey="SemiColorButtonText" />
-    <StaticResource x:Key="ButtonGroupDefaultDisabledForeground" ResourceKey="SemiColorGrayText" />
-
-    <StaticResource x:Key="ButtonGroupDefaultBackground" ResourceKey="ButtonFaceColor" />
-    <StaticResource x:Key="ButtonGroupDefaultPointeroverBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="ButtonGroupDefaultPressedBackground" ResourceKey="SemiColorHighlight" />
-
-    <StaticResource x:Key="ButtonGroupDefaultBorderBrush" ResourceKey="SemiColorButtonText" />
-    <StaticResource x:Key="ButtonGroupDefaultPointeroverBorderBrush" ResourceKey="SemiColorHighlight" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="ButtonGroupSeparatorForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupDefaultPrimaryForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupDefaultSecondaryForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="ButtonGroupDefaultTertiaryForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="ButtonGroupDefaultSuccessForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="ButtonGroupDefaultWarningForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="ButtonGroupDefaultDangerForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="ButtonGroupDefaultDisabledForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorGrayText}" />
+    <StaticResource x:Key="ButtonGroupDefaultBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonFace}" />
+    <StaticResource x:Key="ButtonGroupDefaultPointeroverBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupDefaultPressedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupDefaultDisabledBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonFace}" />
+    <StaticResource x:Key="ButtonGroupDefaultBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupDefaultPointeroverBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
     <SolidColorBrush x:Key="ButtonGroupDefaultPressedBorderBrush" Color="Transparent" />
-    <StaticResource x:Key="ButtonGroupDefaultDisabledBorderBrush" ResourceKey="SemiColorGrayText" />
-
-    <!--  end Light  -->
-
-    <!--  Solid  -->
-    <StaticResource x:Key="ButtonGroupSolidForeground" ResourceKey="SemiColorHighlightText" />
-    <StaticResource x:Key="ButtonGroupSolidDisabledForeground" ResourceKey="SemiColorGrayText" />
-
-    <StaticResource x:Key="ButtonGroupSolidPrimaryBackground" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="ButtonGroupSolidPrimaryPointeroverBackground" ResourceKey="SemiColorButtonText" />
-    <StaticResource x:Key="ButtonGroupSolidPrimaryPressedBackground" ResourceKey="SemiColorHighlight" />
-
-    <StaticResource x:Key="ButtonGroupSolidPrimaryBorderBrush" ResourceKey="SemiColorHighlight" />
-    <StaticResource x:Key="ButtonGroupSolidPrimaryPointeroverBorderBrush" ResourceKey="SemiColorButtonText" />
-    <StaticResource x:Key="ButtonGroupSolidPrimaryPressedBorderBrush" ResourceKey="SemiColorHighlight" />
-
-    <StaticResource x:Key="ButtonGroupSolidDisabledBorderBrush" ResourceKey="SemiColorGrayText" />
-    <!--  end Solid  -->
+    <StaticResource x:Key="ButtonGroupDefaultDisabledBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorGrayText}" />
+    <StaticResource x:Key="ButtonGroupSolidForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlightText}" />
+    <StaticResource x:Key="ButtonGroupSolidPrimaryBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidPrimaryPointeroverBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidPrimaryPressedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidSecondaryBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidSecondaryPointeroverBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidSecondaryPressedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidTertiaryBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidTertiaryPointeroverBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidTertiaryPressedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidSuccessBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidSuccessPointeroverBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidSuccessPressedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidWarningBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidWarningPointeroverBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidWarningPressedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidDangerBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidDangerPointeroverBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidDangerPressedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidPrimaryBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidPrimaryPointeroverBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidPrimaryPressedBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
+    <StaticResource x:Key="ButtonGroupSolidSecondaryBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidSecondaryPointeroverBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidSecondaryPressedBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidTertiaryBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidTertiaryPointeroverBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidTertiaryPressedBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidSuccessBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidSuccessPointeroverBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidSuccessPressedBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidWarningBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidWarningPointeroverBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidWarningPressedBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidDangerBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidDangerPointeroverBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidDangerPressedBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorButtonText}" />
+    <StaticResource x:Key="ButtonGroupSolidDisabledBorderBrush" ResourceKey="{x:Static semi:HighContrastKeys.ColorGrayText}" />
+    <StaticResource x:Key="ButtonGroupSolidDisabledForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorGrayText}" />
 </ResourceDictionary>

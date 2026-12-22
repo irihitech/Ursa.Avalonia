@@ -1,4 +1,4 @@
-﻿<ResourceDictionary
+<ResourceDictionary
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa">
@@ -40,7 +40,7 @@
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_HoursTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"
@@ -56,7 +56,7 @@
                         </Border>
                         <TextBlock
                             Grid.Column="1"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Focusable="False"
                             Text=":" />
@@ -70,7 +70,7 @@
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_MinuteTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"
@@ -86,7 +86,7 @@
                         </Border>
                         <TextBlock
                             Grid.Column="3"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Focusable="False"
                             Text=":" />
@@ -100,7 +100,7 @@
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_SecondTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"
@@ -116,7 +116,7 @@
                         </Border>
                         <TextBlock
                             Grid.Column="5"
-                            Margin="0,4"
+                            Margin="{DynamicResource SegmentedInputPartMargin}"
                             VerticalAlignment="Center"
                             Focusable="False"
                             Text="." />
@@ -130,7 +130,7 @@
                             <Grid>
                                 <TextPresenter
                                     Name="{x:Static u:TimeBox.PART_MillisecondTextPresenter}"
-                                    MinWidth="8"
+                                    MinWidth="{DynamicResource SegmentedInputPartMinWidth}"
                                     VerticalAlignment="Center"
                                     CaretBrush="{TemplateBinding CaretBrush}"
                                     Cursor="IBeam"

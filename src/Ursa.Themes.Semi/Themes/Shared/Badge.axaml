@@ -1,14 +1,13 @@
-<ResourceDictionary
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:common="clr-namespace:Ursa.Common;assembly=Ursa">
-    <x:Double x:Key="BadgeMinWidth">18</x:Double>
-    <x:Double x:Key="BadgeMinHeight">18</x:Double>
-    <x:Double x:Key="BadgeDotWidth">8</x:Double>
-    <x:Double x:Key="BadgeDotHeight">8</x:Double>
-    <Thickness x:Key="BadgePadding">4,0</Thickness>
-    <Thickness x:Key="BadgeBorderThickness">1</Thickness>
-    <x:Double x:Key="BadgeFontSize">12</x:Double>
-    <CornerRadius x:Key="BadgeCornerRadius">100</CornerRadius>
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:common="clr-namespace:Ursa.Common;assembly=Ursa"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="BadgeBorderThickness" ResourceKey="{x:Static semi:VariableKeys.BorderThicknessControl}" />
     <common:CornerPosition x:Key="BadgeCornerPosition">TopRight</common:CornerPosition>
+    <CornerRadius x:Key="BadgeCornerRadius">100</CornerRadius>
+    <x:Double x:Key="BadgeDotHeight">8</x:Double>
+    <x:Double x:Key="BadgeDotWidth">8</x:Double>
+    <StaticResource x:Key="BadgeFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeSmall}" />
+    <x:Double x:Key="BadgeMinHeight">18</x:Double>
+    <x:Double x:Key="BadgeMinWidth">18</x:Double>
+    <Thickness x:Key="BadgePadding">4,0</Thickness>
 </ResourceDictionary>

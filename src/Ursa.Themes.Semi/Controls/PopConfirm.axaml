@@ -51,7 +51,7 @@
                                 <StackPanel
                                     Grid.Row="0"
                                     Grid.Column="1"
-                                    Spacing="8">
+                                    Spacing="{DynamicResource PopConfirmPopupSpacing}">
                                     <ContentPresenter
                                         Content="{TemplateBinding PopupHeader}"
                                         ContentTemplate="{TemplateBinding PopupHeaderTemplate}"
@@ -77,8 +77,8 @@
                                     Grid.Row="1"
                                     Grid.Column="0"
                                     Grid.ColumnSpan="3"
-                                    Margin="0 25 0 0"
-                                    Spacing="8"
+                                    Margin="{DynamicResource PopConfirmPopupMargin}"
+                                    Spacing="{DynamicResource PopConfirmPopupSpacing}"
                                     Orientation="Horizontal"
                                     HorizontalAlignment="Right">
                                     <Button

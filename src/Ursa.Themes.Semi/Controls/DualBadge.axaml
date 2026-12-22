@@ -2,11 +2,11 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:u="https://irihi.tech/ursa"
-    xmlns:iri="https://irihi.tech/shared">
+    xmlns:iri="https://irihi.tech/shared" xmlns:semi="https://irihi.tech/semi">
     <Design.PreviewWith>
         <StackPanel>
             <u:DualBadge
-                Icon="{StaticResource SemiIconDownload}"
+                Icon="{StaticResource {x:Static semi:IconKeys.Download}}"
                 Header="downloads"
                 Content="35k" />
         </StackPanel>

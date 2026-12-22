@@ -1,7 +1,9 @@
-﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="AnchorPipeBackground" ResourceKey="GrayTextColor" />
-    <StaticResource x:Key="AnchorForeground" ResourceKey="WindowTextColor" />
-    <StaticResource x:Key="AnchorSelectedForeground" ResourceKey="HotlightColor" />
-    <StaticResource x:Key="AnchorPipeSelectedBackground" ResourceKey="HotlightColor" />
-    <StaticResource x:Key="AnchorPipeSelectedPrimaryBackground" ResourceKey="HotlightColor" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="AnchorPipeBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorGrayText}" />
+    <StaticResource x:Key="AnchorForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorWindowText}" />
+    <StaticResource x:Key="AnchorSelectedForeground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="AnchorPipeSelectedBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="AnchorPipeSelectedPrimaryBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHotlight}" />
+    <StaticResource x:Key="AnchorPipeSelectedTertiaryBackground" ResourceKey="{x:Static semi:HighContrastKeys.ColorHighlight}" />
 </ResourceDictionary>

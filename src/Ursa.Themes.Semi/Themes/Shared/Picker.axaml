@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <Thickness x:Key="PickerAccessoryMargin">8,0</Thickness>
+    <StaticResource x:Key="PickerCalendarMargin" ResourceKey="{x:Static semi:VariableKeys.ThicknessTight}" />
+    <StaticResource x:Key="PickerPopupContentPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessTight}" />
+    <Thickness x:Key="PickerPopupFooterMargin">8,0,8,8</Thickness>
+    <Thickness x:Key="PickerPopupHeaderMargin">8,8,8,0</Thickness>
+    <x:Double x:Key="PickerPopupHorizontalOffset">-4</x:Double>
+    <Thickness x:Key="PickerTextPadding">8,0</Thickness>
+</ResourceDictionary>

@@ -1,0 +1,6 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <Thickness x:Key="ClassSelectorContentPresenterMargin">12,4</Thickness>
+    <StaticResource x:Key="ClassSelectorHeaderFontWeight" ResourceKey="{x:Static semi:VariableKeys.FontWeightBold}" />
+    <Thickness x:Key="ClassSelectorStackPanelMargin">0,4</Thickness>
+</ResourceDictionary>

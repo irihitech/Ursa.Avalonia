@@ -1,0 +1,7 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Thickness x:Key="RangeSliderBottomTickMargin">0,4,0,0</Thickness>
+    <Thickness x:Key="RangeSliderLeftTickMargin">0,0,4,0</Thickness>
+    <Thickness x:Key="RangeSliderRightTickMargin">4,0,0,0</Thickness>
+    <Thickness x:Key="RangeSliderTopTickMargin">0,0,0,4</Thickness>
+    <CornerRadius x:Key="RangeSliderTrackCornerRadius">100</CornerRadius>
+</ResourceDictionary>

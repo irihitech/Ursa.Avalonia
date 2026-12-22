@@ -51,7 +51,7 @@
                     <Rectangle
                         Name="PART_Separator"
                         DockPanel.Dock="Right"
-                        Width="1"
+                        Width="{DynamicResource ButtonGroupSeparatorWidth}"
                         Height="{DynamicResource ButtonGroupSeparatorHeight}"
                         Fill="{DynamicResource ButtonGroupSeparatorForeground}" />
                     <Border

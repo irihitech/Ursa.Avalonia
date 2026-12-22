@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="SettingsCardAccessorySpacing" ResourceKey="{x:Static semi:VariableKeys.SpacingBaseTight}" />
+    <StaticResource x:Key="SettingsCardContentSpacing" ResourceKey="{x:Static semi:VariableKeys.SpacingTight}" />
+    <StaticResource x:Key="SettingsCardDescriptionFontSize" ResourceKey="{x:Static semi:VariableKeys.FontSizeSmall}" />
+    <Thickness x:Key="SettingsCardDetailHostBorderThickness">0,1,0,0</Thickness>
+    <x:Double x:Key="SettingsCardDisabledOpacity">0.55</x:Double>
+    <StaticResource x:Key="SettingsCardHeaderSpacing" ResourceKey="{x:Static semi:VariableKeys.SpacingExtraTight}" />
+    <Thickness x:Key="SettingsCardIconMargin">0,0,16,0</Thickness>
+    <StaticResource x:Key="SettingsCardIconSize" ResourceKey="{x:Static semi:VariableKeys.WidthIconLarge}" />
+    <x:Double x:Key="SettingsCardMinHeight">44</x:Double>
+    <Thickness x:Key="SettingsCardPadding">16,10</Thickness>
+    <Thickness x:Key="SettingsCardRootMargin">0,0,12,0</Thickness>
+    <StaticResource x:Key="SettingsCardTitleSpacing" ResourceKey="{x:Static semi:VariableKeys.SpacingSuperTight}" />
+</ResourceDictionary>

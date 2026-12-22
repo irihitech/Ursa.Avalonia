@@ -1,6 +1,12 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Thickness x:Key="UrsaWindowTitleBarPadding">0</Thickness>
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="TitleBarMinHeight" ResourceKey="{x:Static semi:VariableKeys.HeightControlDefault}" />
+    <StaticResource x:Key="UrsaWindowDefaultFrameThickness" ResourceKey="{x:Static semi:VariableKeys.ThicknessExtraTight}" />
+    <StaticResource x:Key="UrsaWindowDefaultTitleBarHeight" ResourceKey="{x:Static semi:VariableKeys.HeightControlDefault}" />
+    <Thickness x:Key="UrsaWindowFrameTitleBarMargin">1,1,1,0</Thickness>
     <Thickness x:Key="UrsaWindowMacTitleBarPadding">72,0,0,0</Thickness>
-    <StaticResource x:Key="TitleBarMinHeight" ResourceKey="SemiHeightControlDefault" />
+    <Thickness x:Key="UrsaWindowMargin">0 36 0 0</Thickness>
+    <Thickness x:Key="UrsaWindowOverlayPanelMargin">0,1,1,0</Thickness>
+    <Thickness x:Key="UrsaWindowTextBlockMargin">12,0,0,0</Thickness>
+    <StaticResource x:Key="UrsaWindowTitleBarPadding" ResourceKey="{x:Static semi:VariableKeys.ThicknessNone}" />
 </ResourceDictionary>

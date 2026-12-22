@@ -1,12 +1,13 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StaticResource x:Key="BannerInformationBackground" ResourceKey="SemiColorPrimaryLight" />
-    <StaticResource x:Key="BannerInformationBorderBrush" ResourceKey="SemiColorPrimary" />
-    <StaticResource x:Key="BannerSuccessBackground" ResourceKey="SemiColorSuccessLight" />
-    <StaticResource x:Key="BannerSuccessBorderBrush" ResourceKey="SemiColorSuccess" />
-    <StaticResource x:Key="BannerWarningBackground" ResourceKey="SemiColorWarningLight" />
-    <StaticResource x:Key="BannerWarningBorderBrush" ResourceKey="SemiColorWarning" />
-    <StaticResource x:Key="BannerErrorBackground" ResourceKey="SemiColorDangerLight" />
-    <StaticResource x:Key="BannerErrorBorderBrush" ResourceKey="SemiColorDanger" />
-    <StaticResource x:Key="BannerCloseButtonForeground" ResourceKey="SemiColorText2" />
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:semi="https://irihi.tech/semi">
+    <StaticResource x:Key="BannerInformationBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimaryLight}" />
+    <StaticResource x:Key="BannerInformationBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorPrimary}" />
+    <StaticResource x:Key="BannerSuccessBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorSuccessLight}" />
+    <StaticResource x:Key="BannerSuccessBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorSuccess}" />
+    <StaticResource x:Key="BannerWarningBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorWarningLight}" />
+    <StaticResource x:Key="BannerWarningBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorWarning}" />
+    <StaticResource x:Key="BannerErrorBackground" ResourceKey="{x:Static semi:PaletteKeys.ColorDangerLight}" />
+    <StaticResource x:Key="BannerErrorBorderBrush" ResourceKey="{x:Static semi:PaletteKeys.ColorDanger}" />
+    <StaticResource x:Key="BannerCloseButtonForeground" ResourceKey="{x:Static semi:PaletteKeys.ColorText2}" />
     <SolidColorBrush x:Key="BannerBorderBrush" Color="Transparent" />
 </ResourceDictionary>

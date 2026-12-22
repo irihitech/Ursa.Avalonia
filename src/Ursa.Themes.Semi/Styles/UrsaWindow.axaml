@@ -3,10 +3,10 @@
         xmlns:u="https://irihi.tech/ursa">
     <Style Selector=":is(u|UrsaWindow)[ExtendClientAreaToDecorationsHint=True] u|WindowNotificationManager">
         <Style Selector="^:topright">
-            <Setter Property="Margin" Value="0 36 0 0" />
+            <Setter Property="Margin" Value="{DynamicResource UrsaWindowMargin}" />
         </Style>
     </Style>
     <Style Selector=":is(u|UrsaWindow)[ExtendClientAreaToDecorationsHint=True] u|WindowToastManager">
-        <Setter Property="Margin" Value="0 36 0 0" />
+        <Setter Property="Margin" Value="{DynamicResource UrsaWindowMargin}" />
     </Style>
 </Styles>
