@@ -7,11 +7,9 @@ namespace Ursa.Controls;
 
 public partial class ImageViewerPresenter
 {
-    /// <summary>Defines the <see cref="Source"/> property.</summary>
     public static readonly StyledProperty<IImage?> SourceProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, IImage?>(nameof(Source));
 
-    /// <summary>Gets or sets the image to display.</summary>
     [Content]
     public IImage? Source
     {
@@ -19,50 +17,38 @@ public partial class ImageViewerPresenter
         set => SetValue(SourceProperty, value);
     }
 
-    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
     public static readonly StyledProperty<Stretch> StretchProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, Stretch>(
             nameof(Stretch),
             Stretch.Uniform);
 
-    /// <summary>
-    /// Gets or sets a value controlling how the image will be stretched
-    /// for the initial fit-to-view and automatic resizing.
-    /// </summary>
+    /// <summary>Stretch mode used for the initial fit.</summary>
     public Stretch Stretch
     {
         get => GetValue(StretchProperty);
         set => SetValue(StretchProperty, value);
     }
 
-    /// <summary>Defines the <see cref="StretchDirection"/> property.</summary>
     public static readonly StyledProperty<StretchDirection> StretchDirectionProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, StretchDirection>(
             nameof(StretchDirection),
             StretchDirection.Both);
 
-    /// <summary>
-    /// Gets or sets a value controlling in what direction the image will be
-    /// stretched when <see cref="Stretch"/> is applied.
-    /// </summary>
     public StretchDirection StretchDirection
     {
         get => GetValue(StretchDirectionProperty);
         set => SetValue(StretchDirectionProperty, value);
     }
 
-    /// <summary>Defines the <see cref="BlendMode"/> property.</summary>
     public static readonly StyledProperty<BitmapBlendingMode> BlendModeProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, BitmapBlendingMode>(nameof(BlendMode));
 
-    /// <summary>Gets or sets the blend mode used when drawing the image.</summary>
     public BitmapBlendingMode BlendMode
     {
         get => GetValue(BlendModeProperty);
         set => SetValue(BlendModeProperty, value);
     }
 
-    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
     public static readonly StyledProperty<double> ZoomProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, double>(
             nameof(Zoom),
@@ -70,8 +56,8 @@ public partial class ImageViewerPresenter
             coerce: CoerceZoom);
 
     /// <summary>
-    /// Gets or sets the current zoom level.  1.0 = native pixel size.
-    /// Clamped between <see cref="MinZoom"/> and <see cref="MaxZoom"/>.
+    /// A zoom of 1 displays the image at native size. Values are clamped between <see cref="MinZoom"/> and
+    /// <see cref="MaxZoom"/>.
     /// </summary>
     public double Zoom
     {
@@ -79,58 +65,42 @@ public partial class ImageViewerPresenter
         set => SetValue(ZoomProperty, value);
     }
 
-    /// <summary>Defines the <see cref="MinZoom"/> property.</summary>
     public static readonly StyledProperty<double> MinZoomProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, double>(
             nameof(MinZoom),
             0.1);
 
-    /// <summary>
-    /// Gets or sets the minimum allowed zoom level (default 0.1).
-    /// </summary>
     public double MinZoom
     {
         get => GetValue(MinZoomProperty);
         set => SetValue(MinZoomProperty, value);
     }
 
-    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
     public static readonly StyledProperty<double> MaxZoomProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, double>(
             nameof(MaxZoom),
             10.0);
 
-    /// <summary>
-    /// Gets or sets the maximum allowed zoom level (default 10.0).
-    /// </summary>
     public double MaxZoom
     {
         get => GetValue(MaxZoomProperty);
         set => SetValue(MaxZoomProperty, value);
     }
 
-    /// <summary>Defines the <see cref="OffsetX"/> property.</summary>
     public static readonly StyledProperty<double> OffsetXProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, double>(nameof(OffsetX));
 
-    /// <summary>
-    /// Gets or sets the horizontal pixel offset applied after centering.
-    /// Positive values shift the image to the right.
-    /// </summary>
+    /// <summary>Horizontal offset from center. Positive values move the image right.</summary>
     public double OffsetX
     {
         get => GetValue(OffsetXProperty);
         set => SetValue(OffsetXProperty, value);
     }
 
-    /// <summary>Defines the <see cref="OffsetY"/> property.</summary>
     public static readonly StyledProperty<double> OffsetYProperty =
         AvaloniaProperty.Register<ImageViewerPresenter, double>(nameof(OffsetY));
 
-    /// <summary>
-    /// Gets or sets the vertical pixel offset applied after centering.
-    /// Positive values shift the image downward.
-    /// </summary>
+    /// <summary>Vertical offset from center. Positive values move the image down.</summary>
     public double OffsetY
     {
         get => GetValue(OffsetYProperty);

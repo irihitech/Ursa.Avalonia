@@ -67,9 +67,7 @@ public partial class NavMenu
     public static readonly StyledProperty<IDataTemplate?> HeaderTemplateProperty =
         AvaloniaProperty.Register<NavMenu, IDataTemplate?>(nameof(HeaderTemplate));
 
-    /// <summary>
-    ///     Header Template is used for MenuItem headers, not menu header.
-    /// </summary>
+    /// <summary>Applies to individual menu item headers.</summary>
     public IDataTemplate? HeaderTemplate
     {
         get => GetValue(HeaderTemplateProperty);

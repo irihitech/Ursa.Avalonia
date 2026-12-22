@@ -11,10 +11,8 @@ public partial class Form
         AvaloniaProperty.Register<Form, GridLength>(nameof(LabelWidth));
 
     /// <summary>
-    /// Behavior:
-    /// <para>Fixed Width: all labels are with fixed length. </para>
-    /// <para>Star: all labels are aligned by max length. </para>
-    /// <para>Auto: labels are not aligned. </para>
+    /// A fixed width applies to every label. Star sizing aligns labels to the widest one. Auto sizes each
+    /// label independently.
     /// </summary>
     public GridLength LabelWidth
     {

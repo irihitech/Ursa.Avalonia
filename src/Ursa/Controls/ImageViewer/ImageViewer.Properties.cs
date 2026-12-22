@@ -10,11 +10,9 @@ public partial class ImageViewer
 {
     // These properties are mirrored on the internal ImageViewerPresenter.
 
-    /// <summary>Defines the <see cref="Source"/> property.</summary>
     public static readonly StyledProperty<IImage?> SourceProperty =
         AvaloniaProperty.Register<ImageViewer, IImage?>(nameof(Source));
 
-    /// <summary>Gets or sets the image to display.</summary>
     [Content]
     public IImage? Source
     {
@@ -22,44 +20,38 @@ public partial class ImageViewer
         set => SetValue(SourceProperty, value);
     }
 
-    /// <summary>Defines the <see cref="Stretch"/> property.</summary>
     public static readonly StyledProperty<Stretch> StretchProperty =
         AvaloniaProperty.Register<ImageViewer, Stretch>(
             nameof(Stretch),
             Stretch.Uniform);
 
-    /// <summary>Gets or sets the stretch mode for the initial fit-to-view.</summary>
+    /// <summary>Stretch mode used for the initial fit.</summary>
     public Stretch Stretch
     {
         get => GetValue(StretchProperty);
         set => SetValue(StretchProperty, value);
     }
 
-    /// <summary>Defines the <see cref="StretchDirection"/> property.</summary>
     public static readonly StyledProperty<StretchDirection> StretchDirectionProperty =
         AvaloniaProperty.Register<ImageViewer, StretchDirection>(
             nameof(StretchDirection),
             StretchDirection.Both);
 
-    /// <summary>Gets or sets the stretch direction.</summary>
     public StretchDirection StretchDirection
     {
         get => GetValue(StretchDirectionProperty);
         set => SetValue(StretchDirectionProperty, value);
     }
 
-    /// <summary>Defines the <see cref="BlendMode"/> property.</summary>
     public static readonly StyledProperty<BitmapBlendingMode> BlendModeProperty =
         AvaloniaProperty.Register<ImageViewer, BitmapBlendingMode>(nameof(BlendMode));
 
-    /// <summary>Gets or sets the blend mode used when drawing the image.</summary>
     public BitmapBlendingMode BlendMode
     {
         get => GetValue(BlendModeProperty);
         set => SetValue(BlendModeProperty, value);
     }
 
-    /// <summary>Defines the <see cref="Zoom"/> property.</summary>
     public static readonly StyledProperty<double> ZoomProperty =
         AvaloniaProperty.Register<ImageViewer, double>(
             nameof(Zoom),
@@ -67,8 +59,8 @@ public partial class ImageViewer
             coerce: CoerceZoom);
 
     /// <summary>
-    /// Gets or sets the current zoom level.  1.0 = native pixel size.
-    /// Clamped between <see cref="MinZoom"/> and <see cref="MaxZoom"/>.
+    /// A zoom of 1 displays the image at native size. Values are clamped between <see cref="MinZoom"/> and
+    /// <see cref="MaxZoom"/>.
     /// </summary>
     public double Zoom
     {
@@ -76,48 +68,42 @@ public partial class ImageViewer
         set => SetValue(ZoomProperty, value);
     }
 
-    /// <summary>Defines the <see cref="MinZoom"/> property.</summary>
     public static readonly StyledProperty<double> MinZoomProperty =
         AvaloniaProperty.Register<ImageViewer, double>(
             nameof(MinZoom),
             0.1);
 
-    /// <summary>Gets or sets the minimum allowed zoom level (default 0.1).</summary>
     public double MinZoom
     {
         get => GetValue(MinZoomProperty);
         set => SetValue(MinZoomProperty, value);
     }
 
-    /// <summary>Defines the <see cref="MaxZoom"/> property.</summary>
     public static readonly StyledProperty<double> MaxZoomProperty =
         AvaloniaProperty.Register<ImageViewer, double>(
             nameof(MaxZoom),
             10.0);
 
-    /// <summary>Gets or sets the maximum allowed zoom level (default 10.0).</summary>
     public double MaxZoom
     {
         get => GetValue(MaxZoomProperty);
         set => SetValue(MaxZoomProperty, value);
     }
 
-    /// <summary>Defines the <see cref="OffsetX"/> property.</summary>
     public static readonly StyledProperty<double> OffsetXProperty =
         AvaloniaProperty.Register<ImageViewer, double>(nameof(OffsetX));
 
-    /// <summary>Gets or sets the horizontal pixel offset (positive = right).</summary>
+    /// <summary>Horizontal offset from center. Positive values move the image right.</summary>
     public double OffsetX
     {
         get => GetValue(OffsetXProperty);
         set => SetValue(OffsetXProperty, value);
     }
 
-    /// <summary>Defines the <see cref="OffsetY"/> property.</summary>
     public static readonly StyledProperty<double> OffsetYProperty =
         AvaloniaProperty.Register<ImageViewer, double>(nameof(OffsetY));
 
-    /// <summary>Gets or sets the vertical pixel offset (positive = down).</summary>
+    /// <summary>Vertical offset from center. Positive values move the image down.</summary>
     public double OffsetY
     {
         get => GetValue(OffsetYProperty);
@@ -193,34 +179,24 @@ public partial class ImageViewer
         set => SetValue(OffsetYProperty, value);
     }
 
-    /// <summary>
-    /// Defines the <see cref="SmallChange"/> property.
-    /// </summary>
     public static readonly StyledProperty<double> SmallChangeProperty =
         AvaloniaProperty.Register<ImageViewer, double>(
             nameof(SmallChange),
             defaultValue: 1);
 
-    /// <summary>
-    /// Gets or sets the amount to pan when the arrow keys are pressed without Ctrl.
-    /// </summary>
+    /// <summary>Pan distance for an arrow key press.</summary>
     public double SmallChange
     {
         get => GetValue(SmallChangeProperty);
         set => SetValue(SmallChangeProperty, value);
     }
 
-    /// <summary>
-    /// Defines the <see cref="LargeChange"/> property.
-    /// </summary>
     public static readonly StyledProperty<double> LargeChangeProperty =
         AvaloniaProperty.Register<ImageViewer, double>(
             nameof(LargeChange),
             defaultValue: 10);
 
-    /// <summary>
-    /// Gets or sets the amount to pan when the arrow keys are pressed with Ctrl.
-    /// </summary>
+    /// <summary>Pan distance for Ctrl plus an arrow key.</summary>
     public double LargeChange
     {
         get => GetValue(LargeChangeProperty);

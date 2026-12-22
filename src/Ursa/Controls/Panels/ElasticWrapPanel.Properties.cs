@@ -6,8 +6,8 @@ namespace Ursa.Controls;
 public partial class ElasticWrapPanel
 {
     /// <summary>
-    /// Fixed to [Right (Horizontal Mode) | Bottom (Vertical Mode)]
-    /// which will cause line breaks
+    /// Ends the line with this child at the right edge in horizontal layout or the bottom edge in vertical
+    /// layout.
     /// </summary>
     public static readonly AttachedProperty<bool> FixToRBProperty =
         AvaloniaProperty.RegisterAttached<ElasticWrapPanel, Control, bool>("FixToRB");

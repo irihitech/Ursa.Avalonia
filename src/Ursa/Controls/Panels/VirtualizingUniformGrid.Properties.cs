@@ -5,7 +5,6 @@ namespace Ursa.Controls;
 
 public partial class VirtualizingUniformGrid
 {
-    /// <summary>Defines the <see cref="Columns"/> property.</summary>
     public static readonly StyledProperty<int> ColumnsProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, int>(
             nameof(Columns),
@@ -18,7 +17,6 @@ public partial class VirtualizingUniformGrid
         set => SetValue(ColumnsProperty, value);
     }
 
-    /// <summary>Defines the <see cref="ItemWidth"/> property.</summary>
     public static readonly StyledProperty<double> ItemWidthProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
             nameof(ItemWidth),
@@ -30,7 +28,6 @@ public partial class VirtualizingUniformGrid
         set => SetValue(ItemWidthProperty, value);
     }
 
-    /// <summary>Defines the <see cref="ItemHeight"/> property.</summary>
     public static readonly StyledProperty<double> ItemHeightProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
             nameof(ItemHeight),
@@ -42,40 +39,27 @@ public partial class VirtualizingUniformGrid
         set => SetValue(ItemHeightProperty, value);
     }
 
-    /// <summary>Defines the <see cref="CacheLength"/> property.</summary>
-    /// <remarks>
-    /// Buffer factor applied to the viewport size on each side.  A value of 0.5
-    /// means the panel keeps half a viewport's worth of extra rows above and
-    /// below the visible area.  Range: 0 to 2.
-    /// </remarks>
     public static readonly StyledProperty<double> CacheLengthProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
             nameof(CacheLength),
             0.5,
             validate: static v => v is >= 0 and <= 2);
 
+    /// <summary>
+    /// Extra space cached on each side, in viewport lengths. Accepts 0 to 2 and defaults to 0.5.
+    /// </summary>
     public double CacheLength
     {
         get => GetValue(CacheLengthProperty);
         set => SetValue(CacheLengthProperty, value);
     }
 
-    /// <summary>Defines the <see cref="UniformItemHeight"/> property.</summary>
-    /// <remarks>
-    /// When <see langword="true"/> (default), all items share the same cell height
-    /// and the grid extent is <c>Rows * CellHeight</c>.  When <see langword="false"/>,
-    /// each row takes the height of its tallest item — useful for text blocks or
-    /// cards whose content varies in length.
-    /// </remarks>
     public static readonly StyledProperty<bool> UniformItemHeightProperty =
         AvaloniaProperty.Register<VirtualizingUniformGrid, bool>(
             nameof(UniformItemHeight),
             defaultValue: true);
 
-    /// <summary>
-    /// Gets or sets whether all rows share the same height (default <see langword="true"/>).
-    /// When <see langword="false"/>, each row height is determined by its tallest item.
-    /// </summary>
+    /// <summary>By default all rows share one height. When disabled, each row uses its tallest item.</summary>
     public bool UniformItemHeight
     {
         get => GetValue(UniformItemHeightProperty);

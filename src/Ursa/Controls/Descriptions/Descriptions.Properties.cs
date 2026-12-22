@@ -34,9 +34,7 @@ public partial class Descriptions
     public static readonly StyledProperty<Position> LabelPositionProperty =
         DescriptionsItem.LabelPositionProperty.AddOwner<Descriptions>();
 
-    /// <summary>
-    /// The position of the header relative to the content. Only Top and Left are supported.
-    /// </summary>
+    /// <summary>Supports labels above or to the left of the content.</summary>
     public Position LabelPosition
     {
         get => GetValue(LabelPositionProperty);

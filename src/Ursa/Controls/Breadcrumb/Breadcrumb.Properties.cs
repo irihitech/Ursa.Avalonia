@@ -43,10 +43,7 @@ public partial class Breadcrumb
     public static readonly StyledProperty<object?> SeparatorProperty =
         AvaloniaProperty.Register<Breadcrumb, object?>(nameof(Separator));
 
-    /// <summary>
-    /// Separator between items.
-    /// Usage: Separator can only be raw string or ITemplate&lt;Control&gt;.
-    /// </summary>
+    /// <summary>Accepts a string or an <c>ITemplate&lt;Control&gt;</c> between items.</summary>
     public object? Separator
     {
         get => GetValue(SeparatorProperty);

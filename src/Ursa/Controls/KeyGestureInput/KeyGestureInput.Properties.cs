@@ -23,12 +23,7 @@ public partial class KeyGestureInput
             o => o.Keys,
             (o, v) => o.Keys = v);
 
-    /// <summary>
-    /// Gets the platform-styled display strings of the current gesture, one per key, in
-    /// the same order as <see cref="KeyGesture.ToString(string,System.IFormatProvider)"/> ("p" format).
-    /// Modifier keys are always displayed as their platform modifier strings (e.g. ⇧ on macOS,
-    /// "Shift" elsewhere) instead of raw key names like "LeftShift".
-    /// </summary>
+    /// <summary>One display label per key, in platform order and using platform modifier names.</summary>
     public IReadOnlyList<string> Keys
     {
         get;
@@ -58,9 +53,7 @@ public partial class KeyGestureInput
     public static readonly StyledProperty<bool> IsReadOnlyProperty =
         AvaloniaProperty.Register<KeyGestureInput, bool>(nameof(IsReadOnly));
 
-    /// <summary>
-    /// Gets or sets whether the control only displays the current gesture and ignores key input.
-    /// </summary>
+    /// <summary>Displays the gesture without recording key presses.</summary>
     public bool IsReadOnly
     {
         get => GetValue(IsReadOnlyProperty);
@@ -70,10 +63,7 @@ public partial class KeyGestureInput
     public static readonly StyledProperty<bool> RequireModifierProperty =
         AvaloniaProperty.Register<KeyGestureInput, bool>(nameof(RequireModifier));
 
-    /// <summary>
-    /// Gets or sets whether a gesture is only accepted when at least one modifier key is held,
-    /// so plain keys like single letters are not recorded.
-    /// </summary>
+    /// <summary>Rejects gestures without a modifier key.</summary>
     public bool RequireModifier
     {
         get => GetValue(RequireModifierProperty);
@@ -86,9 +76,8 @@ public partial class KeyGestureInput
             true);
 
     /// <summary>
-    /// Gets or sets whether a pending modifier-only recording follows the modifiers as
-    /// they are released, dropping each one from the display and clearing the gesture
-    /// once none is held anymore. Turn off to keep the recorded modifier-only gesture.
+    /// Removes each released modifier from a modifier-only gesture. Releasing the last modifier clears the
+    /// gesture.
     /// </summary>
     public bool ClearOnModifierRelease
     {
@@ -110,11 +99,7 @@ public partial class KeyGestureInput
             nameof(AllowClear),
             true);
 
-    /// <summary>
-    /// Gets or sets whether the built-in clear button is available on focus/hover.
-    /// Unlike text inputs, a gesture cannot be removed by backspace, so clearing is on
-    /// by default.
-    /// </summary>
+    /// <summary>Shows the clear button on focus or hover. Backspace can itself be part of a gesture.</summary>
     public bool AllowClear
     {
         get => GetValue(AllowClearProperty);
@@ -125,9 +110,7 @@ public partial class KeyGestureInput
         AvaloniaProperty.Register<KeyGestureInput, string?>(nameof(FocusedPlaceholderText));
 
     /// <summary>
-    /// Gets or sets the hint shown while the control is focused and empty, e.g. an
-    /// "enter a shortcut" prompt. When null, the unfocused <see cref="PlaceholderText"/>
-    /// is hidden on focus without a replacement.
+    /// Replaces <see cref="PlaceholderText"/> while focused. A null value hides the hint on focus.
     /// </summary>
     public string? FocusedPlaceholderText
     {

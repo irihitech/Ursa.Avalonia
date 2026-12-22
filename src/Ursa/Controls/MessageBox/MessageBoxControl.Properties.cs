@@ -32,28 +32,25 @@ public partial class MessageBoxControl
         set => SetValue(TitleProperty, value);
     }
 
-    /// <summary>
-    /// Observable source for the message title. When set, the control subscribes to this
-    /// observable and forwards each value to the <see cref="Title"/> property.
-    /// The previous subscription is automatically disposed.
-    /// </summary>
     public static readonly StyledProperty<IObservable<string>?> TitleSourceProperty =
         AvaloniaProperty.Register<MessageBoxControl, IObservable<string>?>(nameof(TitleSource));
 
+    /// <summary>
+    /// Updates the message title on each emission. Replacing the source disposes the previous subscription.
+    /// </summary>
     public IObservable<string>? TitleSource
     {
         get => GetValue(TitleSourceProperty);
         set => SetValue(TitleSourceProperty, value);
     }
 
-    /// <summary>
-    /// Observable source for the message content. When set, the control subscribes to this
-    /// observable and forwards each value to the <see cref="ContentControl.Content"/> property.
-    /// The previous subscription is automatically disposed.
-    /// </summary>
     public static readonly StyledProperty<IObservable<string>?> ContentSourceProperty =
         AvaloniaProperty.Register<MessageBoxControl, IObservable<string>?>(nameof(ContentSource));
 
+    /// <summary>
+    /// Updates the message content on each emission. Replacing the source disposes the previous
+    /// subscription.
+    /// </summary>
     public IObservable<string>? ContentSource
     {
         get => GetValue(ContentSourceProperty);

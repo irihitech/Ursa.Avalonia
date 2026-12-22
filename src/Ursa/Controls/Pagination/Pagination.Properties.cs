@@ -41,9 +41,6 @@ public partial class Pagination
     public static readonly StyledProperty<int> TotalCountProperty =
         AvaloniaProperty.Register<Pagination, int>(nameof(TotalCount));
 
-    /// <summary>
-    ///     Total count of items.
-    /// </summary>
     public int TotalCount
     {
         get => GetValue(TotalCountProperty);
@@ -55,9 +52,6 @@ public partial class Pagination
             nameof(PageSize),
             10);
 
-    /// <summary>
-    ///     Page size.
-    /// </summary>
     public int PageSize
     {
         get => GetValue(PageSizeProperty);
@@ -70,9 +64,6 @@ public partial class Pagination
             o => o.PageCount,
             (o, e) => o.PageCount = e);
 
-    /// <summary>
-    ///     Page count.
-    /// </summary>
     public int PageCount
     {
         get;

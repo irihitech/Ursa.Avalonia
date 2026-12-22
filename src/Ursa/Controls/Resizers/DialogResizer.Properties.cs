@@ -9,9 +9,6 @@ public partial class DialogResizer
             nameof(ResizeDirection),
             ResizeDirection.All);
 
-    /// <summary>
-    /// Defines what direction the dialog is allowed to be resized.
-    /// </summary>
     public ResizeDirection ResizeDirection
     {
         get => GetValue(ResizeDirectionProperty);

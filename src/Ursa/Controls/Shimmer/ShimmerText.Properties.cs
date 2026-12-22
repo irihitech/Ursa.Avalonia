@@ -5,59 +5,49 @@ namespace Ursa.Controls;
 
 public partial class ShimmerText
 {
-    /// <summary>Defines the <see cref="BaseColor" /> property (shared with <see cref="Shimmer" />).</summary>
     public static readonly AttachedProperty<Color?> BaseColorProperty =
         Shimmer.BaseColorProperty.AddOwner<ShimmerText>();
 
-    /// <summary>Gets or sets the resting text color (defaults to the current foreground).</summary>
+    /// <summary>Resting text color. Defaults to the current foreground.</summary>
     public Color? BaseColor
     {
         get => GetValue(BaseColorProperty);
         set => SetValue(BaseColorProperty, value);
     }
 
-    /// <summary>Defines the <see cref="HighlightColor" /> property (shared with <see cref="Shimmer" />).</summary>
     public static readonly AttachedProperty<Color?> HighlightColorProperty =
         Shimmer.HighlightColorProperty.AddOwner<ShimmerText>();
 
-    /// <summary>Gets or sets the sweeping highlight color (defaults to the theme accent).</summary>
+    /// <summary>Highlight color. Defaults to the theme accent.</summary>
     public Color? HighlightColor
     {
         get => GetValue(HighlightColorProperty);
         set => SetValue(HighlightColorProperty, value);
     }
 
-    /// <summary>Defines the <see cref="Duration" /> property (shared with <see cref="Shimmer" />).</summary>
     public static readonly AttachedProperty<TimeSpan> DurationProperty =
         Shimmer.DurationProperty.AddOwner<ShimmerText>();
 
-    /// <summary>Gets or sets the duration of one sweep (default 1.5 s).</summary>
+    /// <summary>Duration of one sweep. Defaults to 1.5 seconds.</summary>
     public TimeSpan Duration
     {
         get => GetValue(DurationProperty);
         set => SetValue(DurationProperty, value);
     }
 
-    /// <summary>Defines the <see cref="IsActive" /> property (shared with <see cref="Shimmer" />).</summary>
     public static readonly AttachedProperty<bool> IsActiveProperty =
         Shimmer.IsActiveProperty.AddOwner<ShimmerText>();
 
-    /// <summary>Gets or sets whether the shimmer animation runs (default <see langword="true" />).</summary>
     public bool IsActive
     {
         get => GetValue(IsActiveProperty);
         set => SetValue(IsActiveProperty, value);
     }
 
-    /// <summary>
-    ///     Defines the <see cref="ShimmerOffset" /> property.  This is the internal
-    ///     animation driver: the gradient's relative start point (and end point,
-    ///     offset by one) follow this value.
-    /// </summary>
     public static readonly AttachedProperty<double> ShimmerOffsetProperty =
         Shimmer.OffsetProperty.AddOwner<ShimmerText>();
 
-    /// <summary>Gets or sets the internal gradient offset (-1 … 2), normally driven by the animation.</summary>
+    /// <summary>The animation moves the gradient offset from -1 to 2.</summary>
     public double ShimmerOffset
     {
         get => GetValue(ShimmerOffsetProperty);
