@@ -1,31 +1,10 @@
 using System.Globalization;
-using Avalonia;
 
 namespace Ursa.Controls;
 
-public class TimeRangePicker : TimeRangePickerBase<TimeSpan>
+public partial class TimeRangePicker : TimeRangePickerBase<TimeSpan>
 {
     protected override Type StyleKeyOverride { get; } = typeof(TimeRangePickerBase);
-
-    [Obsolete("Use SelectedStartTimeProperty instead.")]
-    public static readonly StyledProperty<TimeSpan?> StartTimeProperty = SelectedStartTimeProperty;
-
-    [Obsolete("Use SelectedEndTimeProperty instead.")]
-    public static readonly StyledProperty<TimeSpan?> EndTimeProperty = SelectedEndTimeProperty;
-
-    [Obsolete("Use SelectedStartTime instead.")]
-    public TimeSpan? StartTime
-    {
-        get => SelectedStartTime;
-        set => SelectedStartTime = value;
-    }
-
-    [Obsolete("Use SelectedEndTime instead.")]
-    public TimeSpan? EndTime
-    {
-        get => SelectedEndTime;
-        set => SelectedEndTime = value;
-    }
 
     protected override TimeOnly? ToTimeOnly(TimeSpan? value) => value.HasValue ? TimeOnly.FromTimeSpan(value.Value) : null;
 

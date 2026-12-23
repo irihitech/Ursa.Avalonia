@@ -11,11 +11,8 @@ using Ursa.EventArgs;
 
 namespace Ursa.Controls.OverlayShared;
 
-public abstract class OverlayFeedbackElement : ContentControl
+public abstract partial class OverlayFeedbackElement : ContentControl
 {
-    public static readonly StyledProperty<bool> IsClosedProperty =
-        AvaloniaProperty.Register<OverlayFeedbackElement, bool>(nameof(IsClosed), true);
-
     public static readonly RoutedEvent<ResultEventArgs> ClosedEvent =
         RoutedEvent.Register<DrawerControlBase, ResultEventArgs>(
             nameof(Closed), RoutingStrategies.Bubble);
@@ -34,12 +31,6 @@ public abstract class OverlayFeedbackElement : ContentControl
         DataContextProperty.Changed.AddClassHandler<OverlayFeedbackElement, object?>((o, e) =>
             o.OnDataContextChange(e));
         ClosedEvent.AddClassHandler<OverlayFeedbackElement>((o, e) => o.OnClosed(e));
-    }
-
-    public bool IsClosed
-    {
-        get => GetValue(IsClosedProperty);
-        set => SetValue(IsClosedProperty, value);
     }
 
     private void OnClosed(ResultEventArgs args)

@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
@@ -6,23 +5,19 @@ using Avalonia.Controls.Mixins;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Shapes;
 using Avalonia.Controls.Templates;
-using Avalonia.Data;
 using Avalonia.Input;
-using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.Metadata;
 using Avalonia.VisualTree;
 using Irihi.Avalonia.Shared.Common;
 using Irihi.Avalonia.Shared.Contracts;
 using Irihi.Avalonia.Shared.Helpers;
 using Size = Avalonia.Size;
 
-
 namespace Ursa.Controls;
 
 [TemplatePart(PartNames.PART_Popup, typeof(Popup))]
 [PseudoClasses(PC_DropdownOpen)]
-public class TreeComboBox: ItemsControl, IClearControl, IInnerContentControl, IPopupInnerContent
+public partial class TreeComboBox: ItemsControl, IClearControl, IInnerContentControl, IPopupInnerContent
 {
     public const string PC_DropdownOpen = ":dropdownopen";
     
@@ -30,138 +25,6 @@ public class TreeComboBox: ItemsControl, IClearControl, IInnerContentControl, IP
     
     private static readonly FuncTemplate<Panel?> DefaultPanel =
         new FuncTemplate<Panel?>(() => new VirtualizingStackPanel());
-
-    public static readonly StyledProperty<double> MaxDropDownHeightProperty =
-        ComboBox.MaxDropDownHeightProperty.AddOwner<TreeComboBox>();
-
-    public double MaxDropDownHeight
-    {
-        get => GetValue(MaxDropDownHeightProperty);
-        set => SetValue(MaxDropDownHeightProperty, value);
-    }
-
-    [SuppressMessage("AvaloniaProperty", "AVP1013",
-        Justification = "Obsolete property alias for backward compatibility.")]
-    public static readonly StyledProperty<string?> PlaceholderTextProperty =
-        TextBox.PlaceholderTextProperty.AddOwner<TreeComboBox>();
-
-    public static readonly StyledProperty<IBrush?> PlaceholderForegroundProperty =
-        TextBox.PlaceholderForegroundProperty.AddOwner<TreeComboBox>();
-
-    [Obsolete("Use PlaceholderTextProperty instead.")]
-    public static readonly StyledProperty<string?> WatermarkProperty = PlaceholderTextProperty;
-
-    public string? PlaceholderText
-    {
-        get => GetValue(PlaceholderTextProperty);
-        set => SetValue(PlaceholderTextProperty, value);
-    }
-
-    public IBrush? PlaceholderForeground
-    {
-        get => GetValue(PlaceholderForegroundProperty);
-        set => SetValue(PlaceholderForegroundProperty, value);
-    }
-
-    [Obsolete("Use PlaceholderText instead.")]
-    public string? Watermark
-    {
-        get => GetValue(PlaceholderTextProperty);
-        set => SetValue(PlaceholderTextProperty, value);
-    }
-    
-    public static readonly StyledProperty<bool> IsDropDownOpenProperty =
-        ComboBox.IsDropDownOpenProperty.AddOwner<TreeComboBox>();
-    
-    public bool IsDropDownOpen
-    {
-        get => GetValue(IsDropDownOpenProperty);
-        set => SetValue(IsDropDownOpenProperty, value);
-    }
-
-    public static readonly StyledProperty<HorizontalAlignment> HorizontalContentAlignmentProperty =
-        ContentControl.HorizontalContentAlignmentProperty.AddOwner<TreeComboBox>();
-
-    public HorizontalAlignment HorizontalContentAlignment
-    {
-        get => GetValue(HorizontalContentAlignmentProperty);
-        set => SetValue(HorizontalContentAlignmentProperty, value);
-    }
-    
-    public static readonly StyledProperty<VerticalAlignment> VerticalContentAlignmentProperty =
-        ContentControl.VerticalContentAlignmentProperty.AddOwner<TreeComboBox>();
-    
-    public VerticalAlignment VerticalContentAlignment
-    {
-        get => GetValue(VerticalContentAlignmentProperty);
-        set => SetValue(VerticalContentAlignmentProperty, value);
-    }
-
-    public static readonly StyledProperty<IDataTemplate?> SelectedItemTemplateProperty =
-        AvaloniaProperty.Register<TreeComboBox, IDataTemplate?>(nameof(SelectedItemTemplate));
-
-    [InheritDataTypeFromItems(nameof(ItemsSource))]
-    public IDataTemplate? SelectedItemTemplate
-    {
-        get => GetValue(SelectedItemTemplateProperty);
-        set => SetValue(SelectedItemTemplateProperty, value);
-    }
-
-    public static readonly DirectProperty<TreeComboBox, object?> SelectionBoxItemProperty = AvaloniaProperty.RegisterDirect<TreeComboBox, object?>(
-        nameof(SelectionBoxItem), o => o.SelectionBoxItem);
-
-    public object? SelectionBoxItem
-    {
-        get;
-        protected set => SetAndRaise(SelectionBoxItemProperty, ref field, value);
-    }
-
-    public static readonly DirectProperty<TreeComboBox, object?> SelectedItemProperty =
-        AvaloniaProperty.RegisterDirect<TreeComboBox, object?>(
-            nameof(SelectedItem), o => o.SelectedItem, (o, v) => o.SelectedItem = v,
-            defaultBindingMode: BindingMode.TwoWay);
-
-    public object? SelectedItem
-    {
-        get;
-        set => SetAndRaise(SelectedItemProperty, ref field, value);
-    }
-
-    public static readonly StyledProperty<object?> InnerLeftContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(InnerLeftContent));
-
-    public object? InnerLeftContent
-    {
-        get => GetValue(InnerLeftContentProperty);
-        set => SetValue(InnerLeftContentProperty, value);
-    }
-
-    public static readonly StyledProperty<object?> InnerRightContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(InnerRightContent));
-
-    public object? InnerRightContent
-    {
-        get => GetValue(InnerRightContentProperty);
-        set => SetValue(InnerRightContentProperty, value);
-    }
-
-    public static readonly StyledProperty<object?> PopupInnerTopContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(PopupInnerTopContent));
-
-    public object? PopupInnerTopContent
-    {
-        get => GetValue(PopupInnerTopContentProperty);
-        set => SetValue(PopupInnerTopContentProperty, value);
-    }
-
-    public static readonly StyledProperty<object?> PopupInnerBottomContentProperty = AvaloniaProperty.Register<TreeComboBox, object?>(
-        nameof(PopupInnerBottomContent));
-
-    public object? PopupInnerBottomContent
-    {
-        get => GetValue(PopupInnerBottomContentProperty);
-        set => SetValue(PopupInnerBottomContentProperty, value);
-    }
     
     static TreeComboBox()
     {

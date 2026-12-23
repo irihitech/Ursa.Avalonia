@@ -13,7 +13,7 @@ namespace Ursa.Controls;
 /// An <see cref="INotificationManager"/> that displays notifications in a <see cref="Window"/>.
 /// </summary>
 [PseudoClasses(PC_TopLeft, PC_TopRight, PC_BottomLeft, PC_BottomRight, PC_TopCenter, PC_BottomCenter)]
-public class WindowNotificationManager : WindowMessageManager, INotificationManager
+public partial class WindowNotificationManager : WindowMessageManager, INotificationManager
 {
     public const string PC_TopLeft = ":topleft";
     public const string PC_TopRight = ":topright";
@@ -21,23 +21,6 @@ public class WindowNotificationManager : WindowMessageManager, INotificationMana
     public const string PC_BottomRight = ":bottomright";
     public const string PC_TopCenter = ":topcenter";
     public const string PC_BottomCenter = ":bottomcenter";
-
-    /// <summary>
-    /// Defines the <see cref="Position"/> property.
-    /// </summary>
-    public static readonly StyledProperty<NotificationPosition> PositionProperty =
-        AvaloniaProperty.Register<WindowNotificationManager, NotificationPosition>(nameof(Position),
-            NotificationPosition.TopRight);
-
-    /// <summary>
-    /// Defines which corner of the screen notifications can be displayed in.
-    /// </summary>
-    /// <seealso cref="NotificationPosition"/>
-    public NotificationPosition Position
-    {
-        get => GetValue(PositionProperty);
-        set => SetValue(PositionProperty, value);
-    }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="WindowNotificationManager"/> class.

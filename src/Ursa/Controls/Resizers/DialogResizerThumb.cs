@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -7,18 +6,9 @@ using Ursa.Controls.OverlayShared;
 
 namespace Ursa.Controls;
 
-public class DialogResizerThumb: Thumb
+public partial class DialogResizerThumb: Thumb
 {
     private OverlayFeedbackElement? _dialog;
-    
-    public static readonly StyledProperty<ResizeDirection> ResizeDirectionProperty = AvaloniaProperty.Register<DialogResizerThumb, ResizeDirection>(
-        nameof(ResizeDirection));
-
-    public ResizeDirection ResizeDirection
-    {
-        get => GetValue(ResizeDirectionProperty);
-        set => SetValue(ResizeDirectionProperty, value);
-    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {

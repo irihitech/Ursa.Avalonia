@@ -5,32 +5,12 @@ using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
 
-public class WrapPanelWithTrailingItem : Panel
+public partial class WrapPanelWithTrailingItem : Panel
 {
-    public static readonly StyledProperty<Layoutable?> TrailingItemProperty =
-        AvaloniaProperty.Register<WrapPanelWithTrailingItem, Layoutable?>(
-            nameof(TrailingItem));
-
-    public static readonly StyledProperty<double> TrailingWrapWidthProperty =
-        AvaloniaProperty.Register<WrapPanelWithTrailingItem, double>(
-            nameof(TrailingWrapWidth));
-
     static WrapPanelWithTrailingItem()
     {
         AffectsMeasure<WrapPanelWithTrailingItem>(TrailingItemProperty);
         AffectsArrange<WrapPanelWithTrailingItem>(TrailingItemProperty);
-    }
-
-    public Layoutable? TrailingItem
-    {
-        get => GetValue(TrailingItemProperty);
-        set => SetValue(TrailingItemProperty, value);
-    }
-
-    public double TrailingWrapWidth
-    {
-        get => GetValue(TrailingWrapWidthProperty);
-        set => SetValue(TrailingWrapWidthProperty, value);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

@@ -9,21 +9,12 @@ using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
 
-public class MultiComboBoxItem: ContentControl
+public partial class MultiComboBoxItem: ContentControl
 {
     private MultiComboBox? _parent;
     private static readonly Point s_invalidPoint = new (double.NaN, double.NaN);
     private Point _pointerDownPoint = s_invalidPoint;
     private bool _updateInternal;
-
-    public static readonly StyledProperty<bool> IsSelectedProperty = AvaloniaProperty.Register<MultiComboBoxItem, bool>(
-        nameof(IsSelected));
-
-    public bool IsSelected
-    {
-        get => GetValue(IsSelectedProperty);
-        set => SetValue(IsSelectedProperty, value);
-    }
 
     static MultiComboBoxItem()
     {

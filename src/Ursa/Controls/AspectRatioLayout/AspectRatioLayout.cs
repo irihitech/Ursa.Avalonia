@@ -2,25 +2,12 @@
 using Avalonia.Animation;
 using Avalonia.Animation.Easings;
 using Avalonia.Controls;
-using Avalonia.Metadata;
 using Avalonia.Styling;
 
 namespace Ursa.Controls;
 
-public class AspectRatioLayout : TransitioningContentControl
+public partial class AspectRatioLayout : TransitioningContentControl
 {
-    public static readonly StyledProperty<List<AspectRatioLayoutItem>> ItemsProperty =
-        AvaloniaProperty.Register<AspectRatioLayout, List<AspectRatioLayoutItem>>(
-            nameof(Items));
-
-    public static readonly StyledProperty<double> AspectRatioToleranceProperty =
-        AvaloniaProperty.Register<AspectRatioLayout, double>(
-            nameof(AspectRatioTolerance), 0.2);
-
-    public static readonly DirectProperty<AspectRatioLayout, AspectRatioMode> CurrentAspectRatioModeProperty =
-        AvaloniaProperty.RegisterDirect<AspectRatioLayout, AspectRatioMode>(
-            nameof(CurrentAspectRatioMode), o => o.CurrentAspectRatioMode);
-
     private readonly Queue<bool> _history = new();
 
     static AspectRatioLayout()
@@ -39,36 +26,7 @@ public class AspectRatioLayout : TransitioningContentControl
         SetCurrentValue(ItemsProperty, []);
     }
 
-    public AspectRatioMode CurrentAspectRatioMode
-    {
-        get;
-        set => SetAndRaise(CurrentAspectRatioModeProperty, ref field, value);
-    }
-
-    public static readonly StyledProperty<double> AspectRatioValueProperty =
-        AvaloniaProperty.Register<AspectRatioLayout, double>(
-            nameof(AspectRatioValue));
-
-    public double AspectRatioValue
-    {
-        get => GetValue(AspectRatioValueProperty);
-        set => SetValue(AspectRatioValueProperty, value);
-    }
-
     protected override Type StyleKeyOverride => typeof(TransitioningContentControl);
-
-    [Content]
-    public List<AspectRatioLayoutItem> Items
-    {
-        get => GetValue(ItemsProperty);
-        set => SetValue(ItemsProperty, value);
-    }
-
-    public double AspectRatioTolerance
-    {
-        get => GetValue(AspectRatioToleranceProperty);
-        set => SetValue(AspectRatioToleranceProperty, value);
-    }
 
     private void UpdateHistory(bool value)
     {

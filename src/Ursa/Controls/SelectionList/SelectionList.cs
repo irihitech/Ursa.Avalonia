@@ -13,13 +13,9 @@ using Irihi.Avalonia.Shared.Helpers;
 namespace Ursa.Controls;
 
 [TemplatePart(PART_Indicator, typeof(ContentPresenter))]
-public class SelectionList : SelectingItemsControl
+public partial class SelectionList : SelectingItemsControl
 {
     public const string PART_Indicator = "PART_Indicator";
-
-    public static readonly StyledProperty<Control?> IndicatorProperty =
-        AvaloniaProperty.Register<SelectionList, Control?>(
-            nameof(Indicator));
 
     private ImplicitAnimationCollection? _implicitAnimations;
     private ContentPresenter? _indicator;
@@ -33,12 +29,6 @@ public class SelectionList : SelectingItemsControl
         );
         SelectedItemProperty.Changed.AddClassHandler<SelectionList, object?>((list, args) =>
             list.OnSelectedItemChanged(args));
-    }
-
-    public Control? Indicator
-    {
-        get => GetValue(IndicatorProperty);
-        set => SetValue(IndicatorProperty, value);
     }
 
     private void OnSelectedItemChanged(AvaloniaPropertyChangedEventArgs<object?> args)

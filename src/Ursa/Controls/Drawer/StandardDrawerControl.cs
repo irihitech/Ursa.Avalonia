@@ -1,5 +1,4 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
@@ -13,48 +12,18 @@ namespace Ursa.Controls;
 [TemplatePart(PART_NoButton, typeof(Button))]
 [TemplatePart(PART_OKButton, typeof(Button))]
 [TemplatePart(PART_CancelButton, typeof(Button))]
-public class StandardDrawerControl : DrawerControlBase
+public partial class StandardDrawerControl : DrawerControlBase
 {
     public const string PART_YesButton = "PART_YesButton";
     public const string PART_NoButton = "PART_NoButton";
     public const string PART_OKButton = "PART_OKButton";
     public const string PART_CancelButton = "PART_CancelButton";
 
-    public static readonly StyledProperty<DialogButton> ButtonsProperty =
-        AvaloniaProperty.Register<StandardDrawerControl, DialogButton>(
-            nameof(Buttons), DialogButton.OKCancel);
-
-    public static readonly StyledProperty<DialogMode> ModeProperty =
-        AvaloniaProperty.Register<StandardDrawerControl, DialogMode>(
-            nameof(Mode), DialogMode.None);
-
-    public static readonly StyledProperty<string?> TitleProperty =
-        AvaloniaProperty.Register<StandardDrawerControl, string?>(
-            nameof(Title));
-
     private Button? _cancelButton;
     private Button? _noButton;
     private Button? _okButton;
 
     private Button? _yesButton;
-
-    public DialogButton Buttons
-    {
-        get => GetValue(ButtonsProperty);
-        set => SetValue(ButtonsProperty, value);
-    }
-
-    public DialogMode Mode
-    {
-        get => GetValue(ModeProperty);
-        set => SetValue(ModeProperty, value);
-    }
-
-    public string? Title
-    {
-        get => GetValue(TitleProperty);
-        set => SetValue(TitleProperty, value);
-    }
 
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {

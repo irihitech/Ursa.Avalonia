@@ -1,37 +1,15 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Irihi.Avalonia.Shared.Common;
 using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
-#pragma warning disable AVP1002
 
-public abstract class DateRangePickerBase<T> : DateRangePickerBase where T : struct
+public abstract partial class DateRangePickerBase<T> : DateRangePickerBase where T : struct
 {
-    public static readonly StyledProperty<T?> SelectedStartDateProperty =
-        AvaloniaProperty.Register<DateRangePickerBase<T>, T?>(
-            nameof(SelectedStartDate), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public static readonly StyledProperty<T?> SelectedEndDateProperty =
-        AvaloniaProperty.Register<DateRangePickerBase<T>, T?>(
-            nameof(SelectedEndDate), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public T? SelectedStartDate
-    {
-        get => GetValue(SelectedStartDateProperty);
-        set => SetValue(SelectedStartDateProperty, value);
-    }
-
-    public T? SelectedEndDate
-    {
-        get => GetValue(SelectedEndDateProperty);
-        set => SetValue(SelectedEndDateProperty, value);
-    }
-
     private DatePickerCalendarView? _startCalendar;
     private DatePickerCalendarView? _endCalendar;
     private TextBox? _startTextBox;

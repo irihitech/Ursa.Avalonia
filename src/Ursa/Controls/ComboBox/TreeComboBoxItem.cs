@@ -1,4 +1,3 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Mixins;
@@ -12,46 +11,10 @@ using Irihi.Avalonia.Shared.Helpers;
 namespace Ursa.Controls;
 
 [TemplatePart(PartNames.PART_Header, typeof(Control))]
-public class TreeComboBoxItem: HeaderedItemsControl, ISelectable
+public partial class TreeComboBoxItem: HeaderedItemsControl, ISelectable
 {
     private TreeComboBox? _treeComboBox;
     public TreeComboBox? Owner => _treeComboBox;
-    
-    public static readonly StyledProperty<bool> IsSelectedProperty = TreeViewItem.IsSelectedProperty.AddOwner<TreeComboBoxItem>();
-
-    public bool IsSelected
-    {
-        get => GetValue(IsSelectedProperty);
-        set => SetValue(IsSelectedProperty, value);
-    }
-    
-    public static readonly StyledProperty<bool> IsExpandedProperty = TreeViewItem.IsExpandedProperty.AddOwner<TreeComboBoxItem>();
-    
-    public bool IsExpanded
-    {
-        get => GetValue(IsExpandedProperty);
-        set => SetValue(IsExpandedProperty, value);
-    }
-
-    public static readonly StyledProperty<bool> IsSelectableProperty = AvaloniaProperty.Register<TreeComboBoxItem, bool>(
-        nameof(IsSelectable), true);
-
-    public bool IsSelectable
-    {
-        get => GetValue(IsSelectableProperty);
-        set => SetValue(IsSelectableProperty, value);
-    }
-
-    
-
-    public static readonly DirectProperty<TreeComboBoxItem, int> LevelProperty = AvaloniaProperty.RegisterDirect<TreeComboBoxItem, int>(
-        nameof(Level), o => o.Level, (o, v) => o.Level = v);
-
-    public int Level
-    {
-        get;
-        protected set => SetAndRaise(LevelProperty, ref field, value);
-    }
 
     static TreeComboBoxItem()
     {

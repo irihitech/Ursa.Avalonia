@@ -21,7 +21,7 @@ namespace Ursa.Controls;
 [TemplatePart(PART_FirstSeparator, typeof(Control))]
 [TemplatePart(PART_SecondSeparator, typeof(Control))]
 [TemplatePart(PART_ThirdSeparator, typeof(Control))]
-public class TimePickerPresenter : TemplatedControl
+public partial class TimePickerPresenter : TemplatedControl
 {
     public const string PART_HourSelector = "PART_HourSelector";
     public const string PART_MinuteSelector = "PART_MinuteSelector";
@@ -37,19 +37,6 @@ public class TimePickerPresenter : TemplatedControl
     public const string PART_FirstSeparator = "PART_FirstSeparator";
     public const string PART_SecondSeparator = "PART_SecondSeparator";
     public const string PART_ThirdSeparator = "PART_ThirdSeparator";
-
-
-    public static readonly StyledProperty<int> MinuteIncrementProperty =
-        AvaloniaProperty.Register<TimePickerPresenter, int>(
-            nameof(MinuteIncrement), 1);
-
-    public static readonly StyledProperty<int> SecondIncrementProperty =
-        AvaloniaProperty.Register<TimePickerPresenter, int>(
-            nameof(SecondIncrement), 1);
-
-    public static readonly StyledProperty<string> PanelFormatProperty =
-        AvaloniaProperty.Register<TimePickerPresenter, string>(
-            nameof(PanelFormat), "HH mm ss t");
 
     public static readonly RoutedEvent<TimeChangedEventArgs> SelectedTimeChangedEvent =
         RoutedEvent.Register<TimePickerPresenter, TimeChangedEventArgs>(
@@ -85,24 +72,6 @@ public class TimePickerPresenter : TemplatedControl
         get => false;
         [Obsolete("NeedsConfirmation on TimePickerPresenter is obsolete. Set NeedConfirmation on the picker control instead.")]
         set { }
-    }
-
-    public int MinuteIncrement
-    {
-        get => GetValue(MinuteIncrementProperty);
-        set => SetValue(MinuteIncrementProperty, value);
-    }
-
-    public int SecondIncrement
-    {
-        get => GetValue(SecondIncrementProperty);
-        set => SetValue(SecondIncrementProperty, value);
-    }
-
-    public string PanelFormat
-    {
-        get => GetValue(PanelFormatProperty);
-        set => SetValue(PanelFormatProperty, value);
     }
 
     public event EventHandler<TimeChangedEventArgs> SelectedTimeChanged

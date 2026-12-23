@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Irihi.Avalonia.Shared.Common;
@@ -9,20 +8,9 @@ using Irihi.Avalonia.Shared.Contracts;
 using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
-#pragma warning disable AVP1002
 
-public abstract class DatePickerBase<T> : DatePickerBase, IClearControl where T : struct
+public abstract partial class DatePickerBase<T> : DatePickerBase, IClearControl where T : struct
 {
-    public static readonly StyledProperty<T?> SelectedDateProperty =
-        AvaloniaProperty.Register<DatePickerBase<T>, T?>(
-            nameof(SelectedDate), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public T? SelectedDate
-    {
-        get => GetValue(SelectedDateProperty);
-        set => SetValue(SelectedDateProperty, value);
-    }
-
     protected TextBox? _textBox;
     protected DatePickerCalendarView? _calendar;
     protected Popup? _popup;

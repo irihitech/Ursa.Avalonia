@@ -1,5 +1,4 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
@@ -10,7 +9,7 @@ namespace Ursa.Controls;
 
 [TemplatePart(PART_ThemeButton, typeof(Button))]
 [PseudoClasses(PC_Dark, PC_Light, PC_Default)]
-public class ThemeToggleButton: ThemeSelectorBase
+public partial class ThemeToggleButton: ThemeSelectorBase
 {
     public const string PART_ThemeButton = "PART_ThemeButton";
     
@@ -20,15 +19,6 @@ public class ThemeToggleButton: ThemeSelectorBase
     
     private Button? _button;
     private bool? _state;
-
-    public static readonly StyledProperty<bool> IsThreeStateProperty = AvaloniaProperty.Register<ThemeToggleButton, bool>(
-        nameof(IsThreeState));
-
-    public bool IsThreeState
-    {
-        get => GetValue(IsThreeStateProperty);
-        set => SetValue(IsThreeStateProperty, value);
-    }
     
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {

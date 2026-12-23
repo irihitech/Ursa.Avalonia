@@ -1,5 +1,4 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
@@ -10,39 +9,12 @@ namespace Ursa.Controls;
 
 [PseudoClasses(PC_Selected)]
 [TemplatePart(PART_IconBorder, typeof(Border))]
-public class RatingCharacter : TemplatedControl
+public partial class RatingCharacter : TemplatedControl
 {
     public const string PART_IconBorder = "PART_IconBorder";
     protected const string PC_Selected = ":selected";
 
     private Border? _icon;
-
-    public static readonly StyledProperty<bool> AllowHalfProperty =
-        Rating.AllowHalfProperty.AddOwner<RatingCharacter>();
-
-    public static readonly StyledProperty<object> CharacterProperty =
-        Rating.CharacterProperty.AddOwner<RatingCharacter>();
-
-    public static readonly StyledProperty<double> SizeProperty =
-        Rating.SizeProperty.AddOwner<RatingCharacter>();
-
-    public bool AllowHalf
-    {
-        get => GetValue(AllowHalfProperty);
-        set => SetValue(AllowHalfProperty, value);
-    }
-
-    public object Character
-    {
-        get => GetValue(CharacterProperty);
-        set => SetValue(CharacterProperty, value);
-    }
-
-    public double Size
-    {
-        get => GetValue(SizeProperty);
-        set => SetValue(SizeProperty, value);
-    }
 
     internal bool IsLast { get; set; }
 

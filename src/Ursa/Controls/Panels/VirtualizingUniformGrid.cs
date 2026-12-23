@@ -10,7 +10,6 @@ using Avalonia.VisualTree;
 
 namespace Ursa.Controls;
 
-
 /// <summary>
 /// A virtualizing panel that arranges items in a uniform grid with a fixed number
 /// of columns. Only items that are currently visible (plus a buffer area) are
@@ -21,50 +20,8 @@ namespace Ursa.Controls;
 /// <see cref="ScrollViewer"/>.  Works together with the owning
 /// <see cref="ItemsControl"/> to generate, recycle, and prepare item containers.
 /// </remarks>
-public class VirtualizingUniformGrid : VirtualizingPanel, IScrollSnapPointsInfo
+public partial class VirtualizingUniformGrid : VirtualizingPanel, IScrollSnapPointsInfo
 {
-    // ─────────────────────────────────────────────────────────────
-    //  Styled properties
-    // ─────────────────────────────────────────────────────────────
-
-    /// <summary>Defines the <see cref="Columns"/> property.</summary>
-    public static readonly StyledProperty<int> ColumnsProperty =
-        AvaloniaProperty.Register<VirtualizingUniformGrid, int>(
-            nameof(Columns), defaultValue: 4,
-            validate: static v => v > 0);
-
-    /// <summary>Defines the <see cref="ItemWidth"/> property.</summary>
-    public static readonly StyledProperty<double> ItemWidthProperty =
-        AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
-            nameof(ItemWidth), defaultValue: double.NaN);
-
-    /// <summary>Defines the <see cref="ItemHeight"/> property.</summary>
-    public static readonly StyledProperty<double> ItemHeightProperty =
-        AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
-            nameof(ItemHeight), defaultValue: double.NaN);
-
-    /// <summary>Defines the <see cref="CacheLength"/> property.</summary>
-    /// <remarks>
-    /// Buffer factor applied to the viewport size on each side.  A value of 0.5
-    /// means the panel keeps half a viewport's worth of extra rows above and
-    /// below the visible area.  Range: 0 to 2.
-    /// </remarks>
-    public static readonly StyledProperty<double> CacheLengthProperty =
-        AvaloniaProperty.Register<VirtualizingUniformGrid, double>(
-            nameof(CacheLength), 0.5,
-            validate: static v => v is >= 0 and <= 2);
-
-    /// <summary>Defines the <see cref="UniformItemHeight"/> property.</summary>
-    /// <remarks>
-    /// When <see langword="true"/> (default), all items share the same cell height
-    /// and the grid extent is <c>Rows * CellHeight</c>.  When <see langword="false"/>,
-    /// each row takes the height of its tallest item — useful for text blocks or
-    /// cards whose content varies in length.
-    /// </remarks>
-    public static readonly StyledProperty<bool> UniformItemHeightProperty =
-        AvaloniaProperty.Register<VirtualizingUniformGrid, bool>(
-            nameof(UniformItemHeight), defaultValue: true);
-
     // ─────────────────────────────────────────────────────────────
     //  Snap-point routed events
     // ─────────────────────────────────────────────────────────────
@@ -76,13 +33,6 @@ public class VirtualizingUniformGrid : VirtualizingPanel, IScrollSnapPointsInfo
     public static readonly RoutedEvent<RoutedEventArgs> VerticalSnapPointsChangedEvent =
         RoutedEvent.Register<VirtualizingUniformGrid, RoutedEventArgs>(
             nameof(VerticalSnapPointsChanged), RoutingStrategies.Bubble);
-
-    // ─────────────────────────────────────────────────────────────
-    //  Recycle-key attached property (marks container reuse key)
-    // ─────────────────────────────────────────────────────────────
-
-    private static readonly AttachedProperty<object?> RecycleKeyProperty =
-        AvaloniaProperty.RegisterAttached<VirtualizingUniformGrid, Control, object?>("RecycleKey");
 
     private static readonly object s_itemIsItsOwnContainer = new();
 
@@ -143,34 +93,6 @@ public class VirtualizingUniformGrid : VirtualizingPanel, IScrollSnapPointsInfo
         EffectiveViewportChanged += OnEffectiveViewportChanged;
     }
 
-    // ─────────────────────────────────────────────────────────────
-    //  CLR properties
-    // ─────────────────────────────────────────────────────────────
-
-    public int Columns
-    {
-        get => GetValue(ColumnsProperty);
-        set => SetValue(ColumnsProperty, value);
-    }
-
-    public double ItemWidth
-    {
-        get => GetValue(ItemWidthProperty);
-        set => SetValue(ItemWidthProperty, value);
-    }
-
-    public double ItemHeight
-    {
-        get => GetValue(ItemHeightProperty);
-        set => SetValue(ItemHeightProperty, value);
-    }
-
-    public double CacheLength
-    {
-        get => GetValue(CacheLengthProperty);
-        set => SetValue(CacheLengthProperty, value);
-    }
-
     /// <summary>
     /// Gets the effective number of columns, clamped to at least 1.
     /// The public <see cref="Columns"/> property is validated to be positive,
@@ -178,16 +100,6 @@ public class VirtualizingUniformGrid : VirtualizingPanel, IScrollSnapPointsInfo
     /// validation. Layout math must never divide by this value.
     /// </summary>
     private int EffectiveColumns => Math.Max(1, Columns);
-
-    /// <summary>
-    /// Gets or sets whether all rows share the same height (default <see langword="true"/>).
-    /// When <see langword="false"/>, each row height is determined by its tallest item.
-    /// </summary>
-    public bool UniformItemHeight
-    {
-        get => GetValue(UniformItemHeightProperty);
-        set => SetValue(UniformItemHeightProperty, value);
-    }
 
     public int FirstRealizedIndex => _realizedElements?.FirstIndex ?? -1;
     public int LastRealizedIndex => _realizedElements?.LastIndex ?? -1;

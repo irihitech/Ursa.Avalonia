@@ -6,38 +6,10 @@ using Avalonia.Styling;
 
 namespace Ursa.Controls;
 
-public abstract class ThemeSelectorBase: TemplatedControl
+public abstract partial class ThemeSelectorBase: TemplatedControl
 {
     private bool _syncFromScope;
     private Application? _application;
-    
-    public static readonly StyledProperty<ThemeVariant?> SelectedThemeProperty = AvaloniaProperty.Register<ThemeSelectorBase, ThemeVariant?>(
-        nameof(SelectedTheme));
-
-    public ThemeVariant? SelectedTheme
-    {
-        get => GetValue(SelectedThemeProperty);
-        set => SetValue(SelectedThemeProperty, value);
-    }
-
-    public static readonly StyledProperty<ThemeSelectorMode> ModeProperty = AvaloniaProperty.Register<ThemeSelectorBase, ThemeSelectorMode>(
-        nameof(Mode));
-
-    public ThemeSelectorMode Mode
-    {
-        get => GetValue(ModeProperty);
-        set => SetValue(ModeProperty, value);
-    }
-
-    public static readonly StyledProperty<ThemeVariantScope?> TargetScopeProperty =
-        AvaloniaProperty.Register<ThemeSelectorBase, ThemeVariantScope?>(
-            nameof(TargetScope));
-
-    public ThemeVariantScope? TargetScope
-    {
-        get => GetValue(TargetScopeProperty);
-        set => SetValue(TargetScopeProperty, value);
-    }
 
     static ThemeSelectorBase()
     {

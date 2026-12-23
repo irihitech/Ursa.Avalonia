@@ -1,27 +1,15 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Irihi.Avalonia.Shared.Common;
 using Irihi.Avalonia.Shared.Helpers;
 
 namespace Ursa.Controls;
-#pragma warning disable AVP1002
 
-public abstract class TimePickerBase<T> : TimePickerBase where T : struct
+public abstract partial class TimePickerBase<T> : TimePickerBase where T : struct
 {
-    public static readonly StyledProperty<T?> SelectedTimeProperty =
-        AvaloniaProperty.Register<TimePickerBase<T>, T?>(
-            nameof(SelectedTime), defaultBindingMode: BindingMode.TwoWay, enableDataValidation: true);
-
-    public T? SelectedTime
-    {
-        get => GetValue(SelectedTimeProperty);
-        set => SetValue(SelectedTimeProperty, value);
-    }
-
     protected Popup? _popup;
     protected TimePickerPresenter? _presenter;
     protected TextBox? _textBox;

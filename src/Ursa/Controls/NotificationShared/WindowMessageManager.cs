@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -12,26 +11,11 @@ namespace Ursa.Controls;
 /// An <see cref="WindowMessageManager"/> that displays messages in a <see cref="Window"/>.
 /// </summary>
 [TemplatePart(PART_Items, typeof(Panel))]
-public abstract class WindowMessageManager : TemplatedControl
+public abstract partial class WindowMessageManager : TemplatedControl
 {
     public const string PART_Items = "PART_Items";
 
     protected IList? _items;
-
-    /// <summary>
-    /// Defines the <see cref="MaxItems"/> property.
-    /// </summary>
-    public static readonly StyledProperty<int> MaxItemsProperty =
-        AvaloniaProperty.Register<WindowMessageManager, int>(nameof(MaxItems), 5);
-
-    /// <summary>
-    /// Defines the maximum number of messages visible at once.
-    /// </summary>
-    public int MaxItems
-    {
-        get => GetValue(MaxItemsProperty);
-        set => SetValue(MaxItemsProperty, value);
-    }
 
     static WindowMessageManager()
     {

@@ -8,18 +8,9 @@ using Avalonia.LogicalTree;
 namespace Ursa.Controls;
 
 [PseudoClasses(PC_Vertical)]
-public class ToolBarSeparator: TemplatedControl
+public partial class ToolBarSeparator: TemplatedControl
 {
     public const string PC_Vertical = ":vertical";
-    
-    public static readonly StyledProperty<Orientation> OrientationProperty =
-        ToolBar.OrientationProperty.AddOwner<ToolBarSeparator>();
-
-    public Orientation Orientation
-    {
-        get => GetValue(OrientationProperty);
-        set => SetValue(OrientationProperty, value);
-    }
 
     static ToolBarSeparator()
     {
