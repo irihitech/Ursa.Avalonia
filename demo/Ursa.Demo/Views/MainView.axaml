@@ -2,7 +2,7 @@
     x:Class="Ursa.Demo.Views.MainView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:dataTemplates="clr-namespace:Ursa.Demo.DataTemplates"
+    xmlns:lab="using:Irihi.Iconica.Semi.Lab"
     xmlns:branding="clr-namespace:Irihi.Branding;assembly=Irihi.Branding"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -38,10 +38,7 @@
                         Padding="8"
                         HorizontalAlignment="Left">
                         <ContentPresenter.Content>
-                            <PathIcon
-                                Width="16"
-                                Height="16"
-                                Data="{DynamicResource SemiIconSetting}" />
+                            <lab:Config Width="20" Height="20" />
                         </ContentPresenter.Content>
                     </ContentPresenter>
                     <ContentPresenter
@@ -83,7 +80,7 @@
                     ExpandWidth="300"
                     SubMenuBinding="{Binding Children}"
                     HeaderBinding="{Binding}"
-                    IconBinding="{Binding MenuHeader^}"
+                    IconBinding="{Binding Icon}"
                     SelectedItem="{Binding SelectedMenuItem, Mode=TwoWay}"
                     ItemsSource="{Binding Menus.MenuItems}">
                     <u:NavMenu.Styles>
@@ -96,19 +93,6 @@
                                     Value="{Binding IsVisible, Mode=TwoWay}" />
                         </Style>
                     </u:NavMenu.Styles>
-                    <u:NavMenu.IconTemplate>
-                        <DataTemplate x:DataType="x:String">
-                            <u:TwoTonePathIcon
-                                Width="16"
-                                Height="16"
-                                ActiveForeground="{DynamicResource SemiBlue5}"
-                                ActiveStrokeBrush="{DynamicResource SemiBlue5}"
-                                Data="{Binding Converter={dataTemplates:IconNameToPathConverter}}"
-                                Foreground="{DynamicResource SemiGrey5}"
-                                IsActive="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=u:NavMenuItem}, Path=IsHighlighted, Mode=TwoWay}"
-                                StrokeBrush="{DynamicResource SemiGrey5}" />
-                        </DataTemplate>
-                    </u:NavMenu.IconTemplate>
                     <u:NavMenu.HeaderTemplate>
                         <DataTemplate
                             x:DataType="vm:MenuItemViewModel">

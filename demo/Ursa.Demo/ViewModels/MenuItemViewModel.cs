@@ -1,6 +1,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Irihi.Dogma.Docs;
 using Ursa.Demo.Localizations;
@@ -11,6 +12,7 @@ public partial class MenuItemViewModel: ViewModelBase
 {
     public IObservable<string?>? MenuHeader { get; set; }
     public string? Key { get; set; }
+    public Control Icon => NavigationIcons.Create(Key);
     public string? Status { get; set; }
     public DocCategoryNode Node { get; }
     
